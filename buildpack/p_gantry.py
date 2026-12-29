@@ -42,7 +42,8 @@ def page_upright(num, total):
     dv(ax, 108, 138, 700, '30', ext_from=665, right=True, fs=6)
     dv(ax, 112, 160, 730, '48', ext_from=665, right=True, fs=6)
     ld(ax, (506, 138), (395, 235), '4× Ø8.5 M8 outrigger bolts', fs=6.2)
-    ld(ax, (630.5, 160), (535, 245), '4× Ø10.5 M10 tie rods\nY = 608.5, 630.5; Z = 112, 160', fs=6.2)
+    ld(ax, (630.5, 160), (535, 245), '4× Ø9 M8 tie rods\nY = 608.5, 630.5; Z = 112, 160', fs=6.2)
+    ld(ax, (430, 112), (346, 40), '1× Ø50 lightening hole\ncentre Y 448.5, Z 130', fs=6.0)
 
     # right outside with window
     ax = fig.add_axes([0.02, 0.06, 0.40, 0.38]); clean(ax)

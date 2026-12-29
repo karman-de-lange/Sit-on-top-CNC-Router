@@ -459,5 +459,37 @@
         "Z": 0.0078
       }
     }
+  },
+  "v6_1_angle_carriage": {
+    "bit_mm": [
+      510.0,
+      441.5,
+      -75.0
+    ],
+    "v6_1": {
+      "100N": {
+        "X": 0.0031,
+        "Y": 0.034,
+        "Z": 0.0105
+      },
+      "200N": {
+        "X": 0.0063,
+        "Y": 0.0681,
+        "Z": 0.0209
+      }
+    },
+    "v6_0": {
+      "100N": {
+        "X": 0.0027,
+        "Y": 0.037,
+        "Z": 0.0111
+      },
+      "200N": {
+        "X": 0.0054,
+        "Y": 0.074,
+        "Z": 0.0222
+      }
+    },
+    "note": "Beam model of Z slide B on the X carriage; excludes gantry, guides, screws and joints. Sleeves replace spacers without changing stiffness."
   }
 }

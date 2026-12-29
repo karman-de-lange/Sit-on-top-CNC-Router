@@ -431,3 +431,22 @@ if __name__ == "__main__":
     _data["zslide_B_two_angle"] = zslide_b_results()
     _p.write_text(json.dumps(_data, indent=2))
     print("Z slide B", json.dumps(_data["zslide_B_two_angle"]))
+
+
+# ---------------------------------------------------------------------------------------------
+# v6.1: X carriage horizontal bars replaced by two own 100x75x6 angles (Layout A of the X-bar study),
+# with the Z assembly 4 mm closer to the gantry. Same beam model as the study (Z slide B + angle carriage).
+# ---------------------------------------------------------------------------------------------
+V61_ANGLE_CARRIAGE = {
+    "bit_mm": [510.0, 441.5, -75.0],
+    "v6_1": {"100N": {"X": 0.0031, "Y": 0.0340, "Z": 0.0105}, "200N": {"X": 0.0063, "Y": 0.0681, "Z": 0.0209}},
+    "v6_0": {"100N": {"X": 0.0027, "Y": 0.0370, "Z": 0.0111}, "200N": {"X": 0.0054, "Y": 0.0740, "Z": 0.0222}},
+    "note": "Beam model of Z slide B on the X carriage; excludes gantry, guides, screws and joints. Sleeves replace spacers without changing stiffness.",
+}
+
+if __name__ == "__main__":
+    _p = Path(__file__).with_name("steel-calcs.json")
+    _data = json.loads(_p.read_text())
+    _data["v6_1_angle_carriage"] = V61_ANGLE_CARRIAGE
+    _p.write_text(json.dumps(_data, indent=2))
+    print("v6.1 angle carriage", json.dumps(V61_ANGLE_CARRIAGE["v6_1"]))

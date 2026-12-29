@@ -7,7 +7,7 @@ from raster import render_ortho, project_point
 def page_cover(num, total):
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'geometry-check-report.json')) as fh:
         report = json.load(fh)
-    fig = new_page('Open-Bottom Sit-on-Top CNC Router — Build Pack', 'v6.0 audited bolted rebuild · Z slide B · gantry option A: monolithic 100×75×6 (own stock) angle uprights + 4× M10 tie rods', num, total)
+    fig = new_page('Open-Bottom Sit-on-Top CNC Router — Build Pack', 'v6.1 audited bolted rebuild · angle X carriage · Z slide B · gantry option A: monolithic 100×75×6 (own stock) angle uprights + 4× M8 tie rods', num, total)
     parts = [p for p in PARTS if p['group'] != 'reference']
     img, proj = render(parts, elev=27, azim=-125, width=2200)
     ax = fig.add_axes([0.01, 0.20, 0.70, 0.72])
@@ -59,7 +59,7 @@ def page_cover(num, total):
     txt = [
         'The machine sits on top of the workpiece: the frame bottom is flush at Z = 0 and nothing hangs below it, so the work can be any size and the router reaches 75 mm below the frame bottom.',
         'Tools assumed: angle grinder, drill press, taps, Sieg X2L mini mill. Every joint, including the one-piece laser angle bracket, is bolted, with 19×2.0 crush sleeves inside the tubes so the bolts cannot crush them.',
-        'Gantry A (your pick): each side is one piece of 100×75×6 (own stock) angle (upright + foot, no joint), clamped to the 100×50×2 beam ends by 4 full-length M10 class 8.8 tie rods running through the beam.',
+        'Gantry A (your pick): each side is one piece of 100×75×6 (own stock) angle (upright + foot, no joint), clamped to the 100×50×2 beam ends by 4 full-length M8 class 8.8 tie rods running through the beam.',
         'Hole sizes: drawings give the modelled hole diameter. Clearance holes are drawn at Ø10.5 (M10), Ø8.5 (M8), Ø6.5 (M6), Ø5.5 (M5), Ø4.5 (M4). Tapped holes are drawn at the tap drill: Ø5.0 (M6), Ø4.2 (M5), Ø3.3 (M4).',
     ]
     yy = 0.88

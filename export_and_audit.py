@@ -1,4 +1,4 @@
-"""Export v6.0 main model (Option A) + all 3 gantry variants, and run FULL intra-group & 27-corner inter-group audit."""
+"""Export v6.1 main model (Option A) + all 3 gantry variants, and run FULL intra-group & 27-corner inter-group audit."""
 import csv, json, os, time
 import numpy as np
 import trimesh
@@ -9,9 +9,9 @@ OPT_DIR = os.path.join(OUT, "gantry-options")
 os.makedirs(OPT_DIR, exist_ok=True)
 
 OPT_META = {
-    "A": ("gantry-option-A-angle-tierods.glb", "Option A: Monolithic 100x75x6 Angle + 4x M10 Tie Rods + Bolted Outrigger"),
+    "A": ("gantry-option-A-angle-tierods.glb", "Option A: Monolithic 100x75x6 Angle + 4x M8 Tie Rods + Bolted Outrigger"),
     "B": ("gantry-option-B-beam-on-risers.glb", "Option B: Beam-on-Top Saddle + Vertical M10 Through-Bolts/Crush Sleeves"),
-    "C": ("gantry-option-C-deep-plate-tierods.glb", "Option C: Deep 10 mm Side Plate + Twin 100x75x6 Cleats + 4x M10 Tie Rods"),
+    "C": ("gantry-option-C-deep-plate-tierods.glb", "Option C: Deep 10 mm Side Plate + Twin 100x75x6 Cleats + 4x M8 Tie Rods"),
 }
 
 def make_scene(parts, scale=1.0):
@@ -244,7 +244,7 @@ for opt in ("A", "B", "C"):
                             for p in parts if p["group"] == "gantry"), 2)
 
     rep = dict(
-        version=f"v6.0-audited-option-{opt}",
+        version=f"v6.1-audited-option-{opt}",
         label=label,
         parts_count=len(parts),
         machine_bbox_mm=dict(min=mmin, max=mmax, size=msize),
@@ -281,7 +281,7 @@ for opt in ("A", "B", "C"):
         for p in parts:
             mats.setdefault(p["material"], p["color"])
         with open(os.path.join(OUT, "open-bottom-cnc-router.mtl"), "w") as f:
-            f.write("# open-bottom CNC router v6.0 materials\n")
+            f.write("# open-bottom CNC router v6.1 materials\n")
             for k, c in mats.items():
                 f.write(f"newmtl {k}\nKd {c[0]/255:.4f} {c[1]/255:.4f} {c[2]/255:.4f}\nKa 0.1 0.1 0.1\nKs 0.3 0.3 0.3\nd {c[3]/255:.3f}\nillum 2\n\n")
         with open(os.path.join(OUT, "geometry-check-report.json"), "w") as f:

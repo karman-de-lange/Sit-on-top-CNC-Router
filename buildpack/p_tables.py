@@ -35,11 +35,13 @@ def table(fig, rect, cols, rows, widths, fs=7.0, header_fc='#16243d', title=None
 CUT = [
     ['Y side tubes', '50×50×3 SHS', '1120', '2', ('Buy #1 (1× 6 m)', '#b00020')],
     ['Front / rear cross tubes', '50×50×3 SHS', '920', '2', ('Buy #1 (same 6 m)', '#b00020')],
-    ['X carriage horizontal bars', '100×10 flat', '230', '2', ('Buy #2 (1× 6 m)', '#b00020')],
-    ['Y rail backing strips', '20×6 flat', '1020', '2', ('Buy #3 (1× 6 m)', '#b00020')],
-    ['X rail backing strips', '20×6 flat', '1012', '2', ('Buy #3 (same 6 m; notch ends 2 mm)', '#b00020')],
-    ['Gantry rear shear stops', '20×6 flat', '52', '2', ('Buy #3 (same 6 m)', '#b00020')],
-    ['Anti-crush sleeves (corners + clamp)', '19×2.0 round tube', '44', '24', ('Buy #4 (1× 6 m)', '#b00020')],
+    ['X carriage horizontal angles', '100×75×6 angle', '230', '2', ('Own stock — 100 face vertical, 75 return leg back', '#1d6b2f')],
+    ['Y rail backing strips', '20×6 flat', '1020', '2', ('Buy #2 (1× 6 m)', '#b00020')],
+    ['X rail backing strips', '20×6 flat', '1012', '2', ('Buy #2 (same 6 m; notch ends 2 mm)', '#b00020')],
+    ['Gantry rear shear stops', '20×6 flat', '52', '2', ('Buy #2 (same 6 m)', '#b00020')],
+    ['Anti-crush sleeves (corners + clamp)', '19×2.0 round tube', '44', '24', ('Buy #3 (1× 6 m)', '#b00020')],
+    ['X carriage spacer sleeves (1 per X-block bolt)', '19×2.0 round tube', '15', '16', ('Buy #3 (same 6 m)', '#b00020')],
+    ['Y-nut drive spacer sleeves (1 per M5 bolt)', '19×2.0 round tube', '29', '8', ('Buy #3 (same 6 m)', '#b00020')],
     ['Gantry beam', '100×50×2 RHS', '1020', '1', ('Own stock', '#1d6b2f')],
     ['Gantry uprights A (L & R)', '100×75×6 angle', '270', '2', ('Own stock — 100 vert, 75 horiz', '#1d6b2f')],
     ['Combined Y screw + hold-down angles', '100×75×6 angle', '282', '4', ('Own stock — trim vert leg to 48', '#1d6b2f')],
@@ -55,35 +57,32 @@ CUT = [
     ['Z router front strap with bent ears', '75×6 flat', '169', '1', ('Own stock — trim to 38 wide, bend ears 90°', '#1d6b2f')],
     ['Z lower tie behind router', '75×6 flat', '65', '1', ('Own stock — trim to 20 wide', '#1d6b2f')],
     ['Z upper tie / nut bridge', '75×6 flat', '65', '1', ('Own stock — trim to 46 wide', '#1d6b2f')],
-    ['X carriage spacers', '75×15 flat', '38', '4', ('Own stock', '#1d6b2f')],
-    ['Y-nut drive spacers (15 + 14 mm)', '75×15 flat', '52 × 40', '4', ('Own stock — mill 1 mm off 2 pcs', '#1d6b2f')],
 ]
 
 def page_cut(num, total):
-    fig = new_page('Cut List — Steel (4 Bought Sizes + Own Stock)', 'All bought steel comes from 4 full 6 m lengths. No sheet or plate; narrow pieces are trimmed locally from own stock. Zero welding.', num, total)
+    fig = new_page('Cut List — Steel (3 Bought Sizes + Own Stock)', 'All bought steel comes from 3 full 6 m lengths. No sheet or plate; narrow pieces are trimmed locally from own stock. Zero welding.', num, total)
     table(fig, [0.03, 0.10, 0.94, 0.81], ['Part', 'Stock size', 'Length (mm)', 'Qty', 'Source'], CUT, [0.27, 0.17, 0.11, 0.05, 0.40], fs=6.9)
-    fig.text(0.03, 0.055, 'Own stock used (incl. 3 mm kerf): 100×50×2 RHS 1.02 m | 100×75×6 angle 2.61 m | 75×6 flat 1.51 m | 75×15 flat 0.34 m. No purchased router mount: the front strap clamps the router between the angle legs.', fontsize=7.0, color='#333')
+    fig.text(0.03, 0.055, 'Own stock used (incl. 3 mm kerf): 100×50×2 RHS 1.02 m | 100×75×6 angle 3.08 m | 75×6 flat 1.51 m | 75×15 flat: none in v6.1. No purchased router mount: the front strap clamps the router between the angle legs.', fontsize=7.0, color='#333')
     return fig
 
 def page_shop(num, total):
     import json, os
     prices = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'steel_prices.json')))
-    fig = new_page('Shopping List & 6 m Nesting Plan — 4 Steel Sizes Only', 'Suppliers sell full 6 m lengths only. Prices: Macsteel Nov 2026 list, incl. VAT (Hermanus prices may differ; excl. cutting & delivery).', num, total)
+    fig = new_page('Shopping List & 6 m Nesting Plan — 3 Steel Sizes Only', 'SA steel merchants sell full 6 m lengths only. Prices: November 2026 SA steel merchant list, incl. VAT (branch prices may differ; excl. cutting & delivery).', num, total)
 
     bought_rows = [
         [('1 × 6 m', '#b00020'), 'SHS 50×50×3', '2×1120 + 2×920 (4 cuts)', '4,092 mm', '1,908 mm', f"R{prices['SHS 50×50×3']['len_6m_inc']:,.2f}"],
-        [('1 × 6 m', '#b00020'), 'Flat 100×10', '2×230 X carriage bars (2 cuts)', '466 mm', '5,534 mm', f"R{prices['Flat 100×10']['len_6m_inc']:,.2f}"],
         [('1 × 6 m', '#b00020'), 'Flat 20×6', '2×1020 + 2×1012 + 2×52 (6 cuts)', '4,186 mm', '1,814 mm', f"R{prices['Flat 20×6']['len_6m_inc']:,.2f}"],
-        [('1 × 6 m', '#b00020'), 'Round tube 19×2.0', '24×44 crush sleeves (24 cuts)', '1,128 mm', '4,872 mm', f"R{prices['Round tube 19×2.0']['len_6m_inc']:,.2f}"],
-        [('Total', '#16243d'), ('4 full 6 m lengths', '#16243d'), 'Zero plate/sheet, zero odd offcuts', '', '', (f"R{sum(v['len_6m_inc'] for v in prices.values()):,.2f}", '#16243d')],
+        [('1 × 6 m', '#b00020'), 'Round tube 19×2.0', '24×44 crush + 16×15 X-carriage + 8×29 Y-nut sleeves (48 cuts)', '1,672 mm', '4,328 mm', f"R{prices['Round tube 19×2.0']['len_6m_inc']:,.2f}"],
+        [('Total', '#16243d'), ('3 full 6 m lengths', '#16243d'), 'Zero plate/sheet, zero odd offcuts', '', '', (f"R{sum(v['len_6m_inc'] for k, v in prices.items() if k != 'Flat 100×10'):,.2f}", '#16243d')],
     ]
-    table(fig, [0.03, 0.635, 0.94, 0.255], ['Buy', 'Stock size', 'Nested pieces (3 mm saw kerf)', 'Used', 'Leftover', '6 m incl. VAT'], bought_rows, [0.09, 0.16, 0.37, 0.11, 0.12, 0.15], fs=7.0, title='BOUGHT STEEL (4 STOCK SIZES ONLY — FULL 6 m LENGTHS)')
+    table(fig, [0.03, 0.635, 0.94, 0.255], ['Buy', 'Stock size', 'Nested pieces (3 mm saw kerf)', 'Used', 'Leftover', '6 m incl. VAT'], bought_rows, [0.09, 0.16, 0.37, 0.11, 0.12, 0.15], fs=7.0, title='BOUGHT STEEL (3 STOCK SIZES ONLY — FULL 6 m LENGTHS)')
 
     own_rows = [
         ['100×50×2 RHS', '1×1020 gantry beam (1 cut)', '1,023 mm', 'Already owned'],
-        ['100×75×6 angle', '2×270 uprights + 4×282 Y-angles + 4×48 P1 + 2×52 outriggers + 1×100 laser + 2×250 Z angles (15 cuts)', '2,609 mm', 'Already owned'],
+        ['100×75×6 angle', '2×270 uprights + 4×282 Y-angles + 4×48 P1 + 2×52 outriggers + 1×100 laser + 2×250 Z + 2×230 X carriage (17 cuts)', '3,075 mm', 'Already owned'],
         ['75×6 flat', '4×50 P3 + 28 + 32 X-back + 2×202 X-side + 1×407 spine + 2×49 ext. + 169 strap + 2×65 ties (14 cuts)', '1,510 mm', 'Already owned'],
-        ['75×15 flat', '4×38 X-spacers + 4×40 Y-nut spacers (8 cuts)', '336 mm', 'Already owned'],
+        ['75×15 flat', 'not used in v6.1 (spacers replaced by 19×2 tube sleeves)', '0 mm', 'Already owned'],
     ]
     table(fig, [0.03, 0.35, 0.94, 0.25], ['Own stock size', 'Nested pieces (3 mm saw kerf)', 'Total used', 'Status'], own_rows, [0.16, 0.57, 0.12, 0.15], fs=7.0, title='OWNED STEEL USED (NO PURCHASE NEEDED)')
 
@@ -91,13 +90,13 @@ def page_shop(num, total):
     tb.add_patch(plt.Rectangle((0, 0), 1, 1, fc='#fff9ec', ec='#e0c98a', lw=0.7, transform=tb.transAxes))
     notes = [
         'Cancellations & hardware notes:',
-        '• CANCEL from earlier Steel & Pipes quote / earlier lists: 16×3 round tube, 100×8 flat, 80×8 flat, 70×8 flat, 40×8 flat, 50×6 flat, 25×6 flat, 60×6 flat,',
+        '• CANCEL from earlier SA steel merchant quote / earlier lists: 16×3 round tube, 100×8 flat, 80×8 flat, 70×8 flat, 40×8 flat, 50×6 flat, 25×6 flat, 60×6 flat,',
         '   100×100×8 equal angle, 25×25 square bar, 17.1×3.2 seamless pipe, 4 mm plate and 10 mm plate. NONE of these are needed anymore.',
-        '• Hardware (separate from steel): 2 × 3 m M10 Class 8.8 threaded rod (4×1066 tie rods — confirm grade 8.8), no router mount (strap clamps the router),',
+        '• Hardware (separate from steel): 2 × 3 m M8 Class 8.8 threaded rod (4×1066 tie rods — confirm grade 8.8), no router mount (strap clamps the router),',
         '   2× steel spacer sleeves for laser (8 OD × 4.5 ID × 12 long), plus fasteners on page 13.',
         '• Motion parts: 4× HGR20 rails 1000 + 8× HGH20CA, 2× HGR15 rails 250 + 4× HGH15CA, 3× SFU1605 1000 + 1× SFU1605 300, BK12/BF12, 4× NEMA 23.',
-        '• 100×10 is used only for the two X carriage bars (466 mm). 20×6 is still needed for the four X/Y rail backing strips and two shear stops.',
-        '• Leftover 100×10 flat (5.5 m) and 19×2.0 tube (4.9 m) are useful general workshop stock; all 4 sizes are standard at Steel & Pipes and Macsteel.',
+        '• No 100×10 is bought in v6.1: the X carriage bars are now own 100×75×6 angle. 20×6 is still needed for the four X/Y rail backing strips and two shear stops.',
+        '• Leftover 19×2.0 tube (4.3 m) is useful general workshop stock; all 3 sizes are standard at SA steel merchants.',
     ]
     y = 0.96
     for i, l in enumerate(notes):
@@ -109,19 +108,19 @@ FAST = [
     ['Combined angles, corner end (Y tube)', 'M10 hex bolt', '8.8', '75', '8', 'head inside on P1; 2 mm washer + nyloc outside'],
     ['Frame corners, cross tube (X tube)', 'M10 hex bolt', '8.8', '85', '8', 'DIN 7349 washers 16, M10 nyloc 8'],
     ['Combined angles, clamp end (Y tube)', 'M10 hex bolt', '8.8', '70', '8', 'head + 2 mm washer inside; washer + nyloc outside'],
-    ['Gantry tie rods', 'M10 threaded rod', '8.8', '1066', '4', '8 washers + 8 nylocs. Torque 35 N·m'],
+    ['Gantry tie rods', 'M8 threaded rod', '8.8', '1066', '4', '8 washers + 8 nylocs. Torque 18 N·m'],
     ['Outrigger to upright', 'M8 socket cap', '—', '25', '8', 'M8×25 + washer + M8 nyloc each'],
     ['Shear stop to upright foot', 'M6 socket cap', '—', '12', '4', 'tapped directly into 6 mm leg (flush at Z=80)'],
     ['Y blocks to upright, front', 'M5 socket cap', '—', '12', '8', 'from top of 6 mm leg'],
     ['Y blocks to upright, rear', 'M5 countersunk', '—', '12', '8', 'DIN 7991 FHCS flush under beam'],
-    ['Y nut drive', 'M5 socket cap', '—', '42', '8', 'through outrigger + 29 mm spacer'],
+    ['Y nut drive', 'M5 socket cap', '—', '42', '8', 'through outrigger + 29 mm tube sleeve'],
     ['Y rails', 'M5 socket cap', '—', '20', '34', 'into 20×6 internal strips'],
     ['X rails', 'M5 socket cap', '—', '18', '34', 'into 20×6 internal strips'],
     ['Y BF12 / BK12', 'M6 socket cap', '—', '40 / 35', '4 / 4', 'tapped into combined angle foot'],
     ['X BF12 / BK12', 'M6 socket cap', '—', '40 / 38', '2 / 2', 'into own 75×6 backing plates'],
-    ['Carriage to X-block holes (all 16)', 'M5 low-head', '—', '35', '16', 'cbore 3.5 in 75×6; through 75×6 + 100×10 + 15 spacer'],
-    ['Carriage ties, vertical to horizontal', 'M5 low-head', '8.8', '20', '8', 'cbore 3.5; through 16 mm; washer + nyloc'],
-    ['Carriage to X nut housing', 'M5 low-head', '—', '20', '4', 'cbore 3.5; 7.5 mm into housing'],
+    ['Carriage to X-block holes (all 16)', 'M5 low-head', '—', '30', '16', 'cbore 3.5 in 75×6; through 75×6 + 6 angle + 15 tube sleeve'],
+    ['Carriage ties, vertical to angle', 'M5 low-head', '8.8', '16', '8', 'cbore 3.5; through 12 mm; washer + nyloc'],
+    ['Carriage to X nut housing', 'M5 low-head', '—', '16', '4', 'cbore 3.5; housing backed by the angle face; 7.5 mm into housing'],
     ['Z blocks to Z angle back legs, outer', 'M4 socket cap', '—', '12', '8', '2 outer bolts per block, from the front; 6 mm into block'],
     ['Z blocks to Z angle back legs, inner', 'M4 low-head', '—', '10', '8', '2 inner bolts per block; cbore 2.5 deep; do not use M4×12'],
     ['Z BF12 / BK12', 'M6 socket cap', '—', '60 / 50', '2 / 2', 'washer + nyloc behind spine'],
@@ -136,22 +135,22 @@ FAST = [
 ]
 
 def page_fast(num, total):
-    fig = new_page('Fastener Schedule', 'All fasteners for option A (consolidated 4-stock-size build). Lengths in mm. Buy stainless or class 8.8 zinc-plated; tie rods must be class 8.8.', num, total)
+    fig = new_page('Fastener Schedule', 'All fasteners for option A (3 bought steel sizes). Lengths in mm. Buy stainless or class 8.8 zinc-plated; tie rods must be class 8.8.', num, total)
     table(fig, [0.03, 0.06, 0.94, 0.86], ['Joint', 'Fastener', 'Grade', 'Length', 'Qty', 'Notes'], FAST, [0.27, 0.14, 0.06, 0.08, 0.06, 0.39], fs=6.6)
     return fig
 
 def page_assembly(num, total):
     fig = new_page('Assembly Order and Practical Checks', 'Follow this order so every bolt stays reachable. Zero welding.', num, total)
     steps = [
-        ('1', 'Cut, drill and tap all steel', 'Cut the 4 bought 6 m lengths and your own stock per pages 11–12. Tap the four 20×6 rail strips (M5), the two X backing plates (28 and 32 × 60×6, M6), the combined Y angles (M6), the two 100×75×6 gantry uprights (M6 shear stops), the X carriage verticals and lower extensions (M4, Z rails), the Z angle legs and ties (M5).'),
+        ('1', 'Cut, drill and tap all steel', 'Cut the 3 bought 6 m lengths and your own stock per pages 11–12. Cut the 16×15 and 8×29 sleeves from the 19×2 tube, and one Ø50 lightening hole in the front web of each gantry upright. Tap the four 20×6 rail strips (M5), the two X backing plates (28 and 32 × 60×6, M6), the combined Y angles (M6), the two 100×75×6 gantry uprights (M6 shear stops), the X carriage verticals and lower extensions (M4, Z rails), the Z angle legs and ties (M5).'),
         ('2', 'Fit internal backing strips', 'Slide a 20×6 strip into each 50×50×3 Y tube (Z=41…47), hold it up with two temporary M5 screws through the top wall. Slide two 20×6 strips and the two X backing plates (28 and 32 × 60×6) into the 100×50×2 beam.'),
         ('3', 'Fit Y-tube corner & hold-down bolts', 'Fit the 19×2.0 crush sleeves (44 mm) inside the tubes. Insert the Y-tube M10×75 (corner) and M10×70 (clamp) bolts with HEX HEADS INSIDE and nyloc nuts outside — this gives full clearance for the Z slide at ±X/-Z travel.'),
         ('4', 'Bolt the frame corners square', 'Fit P1 cleats inside, P3 cheeks (own 75×6) on cross tubes and the combined 282 mm angles outside Y tubes. Use M10×85 on cross tubes. Measure diagonals before tightening all 16 corner bolts.'),
         ('5', 'Level and bolt the Y rails', 'Check tube top flatness with a straightedge; skim epoxy if needed. Bolt both 1000 mm HGR20 rails into the 20×6 strips with M5×20. Fit 2 HGH20CA blocks per rail.'),
         ('6', 'Fit Y screws, motors and BF12/BK12', 'Bolt Y BF12 (M6×40) and Y BK12 (M6×35) into the tapped combined angle feet. Fit shafts, couplers and NEMA 23 motors.'),
-        ('7', 'Build the gantry', 'Bolt the two own 100×75×6 uprights onto the Y blocks (front M5×12 SHCS; rear M5×12 DIN 7991 countersunk flush). Set the beam on the relieved seats, slide the 4 M10×1066 class 8.8 tie rods through, torque to 35 N·m. Bolt the 20×6 shear stops (M6×12 tapped) and 100×75×6 outriggers (M8×25).'),
-        ('8', 'Fit X rails and X screw', 'Bolt the two X HGR20 rails into the 20×6 beam strips (M5×18). Bolt X BF12/BK12 into the internal plates (M6). Fit 4 HGH20CA blocks and the 15 mm own 75×15 spacers.'),
-        ('9', 'Assemble the steel X carriage', 'Bolt all three 75×6 vertical bars onto the two 100×10 horizontal bars (8× M5×20 ties) and onto the X blocks (16× M5×35 low-head) and rotated X nut housing (4× M5×20). Thread the Z nut housing onto the screw, then fit Z BF12/BK12, screw and motor.'),
+        ('7', 'Build the gantry', 'Bolt the two own 100×75×6 uprights onto the Y blocks (front M5×12 SHCS; rear M5×12 DIN 7991 countersunk flush). Set the beam on the relieved seats, slide the 4 M8×1066 class 8.8 tie rods through, torque to 18 N·m. Bolt the 20×6 shear stops (M6×12 tapped) and 100×75×6 outriggers (M8×25).'),
+        ('8', 'Fit X rails and X screw', 'Bolt the two X HGR20 rails into the 20×6 beam strips (M5×18). Bolt X BF12/BK12 into the internal plates (M6). Fit 4 HGH20CA blocks and the sixteen 15 mm sleeves (19×2 tube), one on each block bolt. Fit the eight 29 mm Y-nut sleeves.'),
+        ('9', 'Assemble the steel X carriage', 'Bolt all three 75×6 vertical bars onto the two own 100×75×6 carriage angles (8× M5×16 ties; upper centre pair at Z 232) and onto the X blocks (16× M5×30 low-head) and rotated X nut housing (4× M5×16). The return legs point back, below and above the beam. Thread the Z nut housing onto the screw, then fit Z BF12/BK12, screw and motor.'),
         ('10', 'Assemble the Z slide', 'Fit both 75×6 lower extensions under the side bars, flush with them and with the narrow edges outward. Bolt on both Z HGR15 rails with 8× M4×16 (first rail hole 31 mm from the lower end). Slide on the 4 HGH15CA blocks, facing forward, and bolt on the two Z angles: 8× M4×12 outer and 8× M4×10 low-head inner. Add both ties (6× M5×16), then attach the Z nut housing (4× M5×16 low-head).'),
         ('11', 'Fit router strap and laser bracket', 'Slide the router between the forward angle legs and clamp it with the front strap (4× M5×12 through the bent ears). Bolt the laser bracket to the left back leg (3× M5×10 low-head), then fit the laser with 2× M4×22 + 12 mm sleeves.'),
         ('12', 'Final checks', 'Roll every axis full travel by hand (682 × 738.5 × 100 mm). Confirm frame sits flat at Z=0 on a level surface. Measure real bit deflection with a dial gauge.'),

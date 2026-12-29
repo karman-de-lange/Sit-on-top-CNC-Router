@@ -1,12 +1,50 @@
-# Open-Bottom CNC Router — v6.0 Audited Bolted Rebuild Notes
+# Open-Bottom CNC Router — v6.1 Audited Bolted Rebuild Notes
 
-The current design is **v6.0**. It combines the original bolted audit rebuild and all subsequent revisions. The sections below include earlier revisions; actual backup folder names are unchanged. Later tweaks will be v6.1, v6.2 and so on.
+The current design is **v6.1** (see the v6.1 section below). v6.0 combined the original bolted audit rebuild and all subsequent revisions. The sections below include earlier revisions; actual backup folder names are unchanged. Later tweaks will be v6.2, v6.3 and so on.
 
 **Revision:** 29 December 2026 — Z slide B with two bolted 100×75×6 angles; all fabricated parts in steel; combined Y screw and hold-down angles retained; one-piece bolted laser angle bracket.  
 **Backup before combining the angles:** previous model saved locally as `cnc-backup-v4-pre-merged-angles`.  
 **Main rebuilt model (Option A):** `open-bottom-cnc-router.glb`  
 **All 3 gantry variants:** `gantry-options/`  
 **Verification:** 0 intra-group mesh clashes, 0 inter-group collisions across all 27 travel corners, flush bottom (`min Z = 0.0 mm`) across **all 3 options**.
+
+---
+
+
+## v6.1 — Lighter X Carriage and Gantry (29 December 2026)
+
+The current design is **v6.1**. Sections further down describe v6.0 and earlier revisions.
+
+### Changes
+- X carriage: two owned **100×75×6 mm angles, 230 mm long**, replace the two 100×10 mm bars. The 100 mm faces stay at Z 51–151 and 153–253 with the same holes. The 75 mm return legs point back toward the gantry: the lower leg at Z 51–57 and the upper leg at Z 247–253, reaching Y 615.5, below and above the beam (Y 591.5–641.5, Z 86–186).
+- The three 75×6 mm verticals and their lower extensions are kept and moved 4 mm back. The Z assembly moves 4 mm closer to the gantry; the bit is now at Y 441.5.
+- Four solid 75×15 mm X spacers replaced by **16 × 15 mm sleeves** from 19×2 mm tube, one per X-block M5 bolt. X-block bolts are **M5×30** (6.5 mm engagement in the block). The X nut housing front face is at Y 546.5, flush with the back of the angle face, so the angle itself backs the housing; **4× M5×16** give 7.5 mm engagement.
+- The two upper centre carriage tie holes moved down 4 mm (Z 236 → 232) so the rear nut and washer clear the upper angle root fillet.
+- Y nut drive spacer stacks (15 + 14 mm solid) replaced by **8 × 29 mm sleeves** from 19×2 mm tube, same bolt pattern.
+- **One Ø50 mm lightening hole** in the front web of each gantry upright, centre Y 448.5, Z 130. Edges: 28.5 mm to the front end (Y 395), 28.25 mm to the first outrigger bolt hole (Y 501.75), 25 mm to the top and bottom of the web. Three holes per side do not fit: the clear web in front of the outrigger bolts is only about 107 mm long.
+- Four tie rods changed from M10 to **M8 class 8.8**; upright clearance holes Ø9.
+
+### Return-leg clearance (all travel corners)
+Closest gaps: 2.0 mm to the rear P1 inside cleats at the X travel ends and rear Y; 4.12 mm to the Y side tubes; 29.0 mm to the beam; 27.5 mm to the X rails; 12.15 mm to the X screw; 13.15 mm (lower) and 54 mm (upper) to the uprights. No collisions.
+
+### M8 tie-rod preload (same method as section 3A)
+- M8 tensile stress area 36.6 mm²; proof load `36.6 × 600 MPa = 21.96 kN` per rod.
+- Assembly torque (lightly oiled, `K ≈ 0.20`): **`T = 18 N·m`**.
+- Preload per rod: `F_i = T / (K · d) = 18 / (0.20 × 0.008) = 11.25 kN` = 51% of proof.
+- Total clamp across 4 rods: **45.0 kN**; beam section 584 mm² → compressive stress **77 MPa**.
+- Friction shear at the beam ends (`μ = 0.20`): **9.0 kN**, about 45× a 200 N cutting load, backed up by the bolted rear shear stops. v6.0 M10 at 35 N·m gave 70.0 kN clamp and 14.0 kN friction.
+
+### Results
+| Load | v6.1: X | Y | Z | v6.0: X | Y | Z |
+|---|---:|---:|---:|---:|---:|---:|
+| 100 N | 0.0031 mm | 0.0340 mm | 0.0105 mm | 0.0027 mm | 0.0370 mm | 0.0111 mm |
+| 200 N | 0.0063 mm | 0.0681 mm | 0.0209 mm | 0.0054 mm | 0.0740 mm | 0.0222 mm |
+
+- Mass: 97.31 kg total, 235 modelled parts. Groups: frame 47.152 kg, gantry 26.452 kg, X carriage 14.643 kg, Z slide 9.059 kg.
+- Drive margins: Z 7.33×, X 5.52×, Y 7.17×.
+- Bought steel: 3 × 6 m — 50×50×3 SHS R748.65, 20×6 flat R136.28, 19×2.0 tube R112.95; total **R997.88 incl. VAT**.
+- 19×2 nesting (3 mm kerf): 24×44 crush + 16×15 + 8×29 = 1,672 mm of 6,000 mm.
+- Owned 100×75×6 angle used: 3,075 mm incl. kerf (v6.0: 2,609 mm). Owned 75×6 used: 1,510 mm. 75×15 no longer used.
 
 ---
 

@@ -66,6 +66,6 @@ def page_outrig(num, total):
     ax.set_aspect('equal')
     dh(ax, 591.5, 641.5, 196, '50', ext_from=186, fs=6)
     dv(ax, 86, 186, 572, '100', ext_from=591.5, fs=6)
-    note(ax, 652, 150, '4 rods Ø10 at\nY = 608.5, 630.5\nZ = 112, 160\n(22 apart, 48 apart)', fs=5.6, va='center')
+    note(ax, 652, 150, '4 rods Ø8 at\nY = 608.5, 630.5\nZ = 112, 160\n(22 apart, 48 apart)', fs=5.6, va='center')
     note(ax, 616.5, 80, 'beam wall 2 thick', fs=5.6, ha='center')
     return fig

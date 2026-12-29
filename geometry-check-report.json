@@ -1,7 +1,7 @@
 {
-  "version": "v6.0-audited-option-A",
-  "label": "Option A: Monolithic 100x75x6 Angle + 4x M10 Tie Rods + Bolted Outrigger",
-  "parts_count": 237,
+  "version": "v6.1-audited-option-A",
+  "label": "Option A: Monolithic 100x75x6 Angle + 4x M8 Tie Rods + Bolted Outrigger",
+  "parts_count": 235,
   "machine_bbox_mm": {
     "min": [
       -100.0,
@@ -26,9 +26,9 @@
   },
   "under_gantry_clearance_mm": 86.0,
   "alignment_check": {
-    "spindle_Y": 437.5,
+    "spindle_Y": 441.5,
     "front_Y_block_Y": 443.5,
-    "spindle_to_front_Y_block_offset_mm": -6.0,
+    "spindle_to_front_Y_block_offset_mm": -2.0,
     "Z_screw_X": 510.0,
     "spindle_X": 510.0,
     "Z_screw_to_spindle_X_offset_mm": 0.0,
@@ -48,10 +48,10 @@
     "bit_tip_min_Z": -75.0
   },
   "mass_kg": {
-    "total": 100.16,
-    "gantry_group": 28.34,
+    "total": 97.31,
+    "gantry_group": 26.45,
     "by_material": {
-      "steel": 73.56,
+      "steel": 70.71,
       "bearing_steel": 16.99,
       "alu": 1.19,
       "motor": 6.52,
@@ -64,7 +64,7 @@
   "intra_group_clashes": [],
   "thread_engagement_pairs_verified": 58,
   "collisions_27_corners": [],
-  "elapsed_s": 12.35,
+  "elapsed_s": 15.32,
   "combined_angle_check": {
     "angles": [
       {
@@ -153,8 +153,8 @@
           "xz_clearance_mm": 5.0
         },
         {
-          "part": "Y_nut_drive_spacer_left_lower_15mm_steel",
-          "xz_clearance_mm": 16.279
+          "part": "Y_nut_drive_spacer_left_4x_29mm_sleeves_19x2_tube",
+          "xz_clearance_mm": 12.831
         },
         {
           "part": "Y_nut_drive_4x_M5_bolts_left",
@@ -175,8 +175,8 @@
           "xz_clearance_mm": 5.0
         },
         {
-          "part": "Y_nut_drive_spacer_right_lower_15mm_steel",
-          "xz_clearance_mm": 16.279
+          "part": "Y_nut_drive_spacer_right_4x_29mm_sleeves_19x2_tube",
+          "xz_clearance_mm": 12.831
         },
         {
           "part": "Y_nut_drive_4x_M5_bolts_right",
@@ -197,8 +197,8 @@
           "xz_clearance_mm": 5.0
         },
         {
-          "part": "Y_nut_drive_spacer_left_lower_15mm_steel",
-          "xz_clearance_mm": 16.279
+          "part": "Y_nut_drive_spacer_left_4x_29mm_sleeves_19x2_tube",
+          "xz_clearance_mm": 12.831
         },
         {
           "part": "Y_nut_drive_4x_M5_bolts_left",
@@ -219,8 +219,8 @@
           "xz_clearance_mm": 5.0
         },
         {
-          "part": "Y_nut_drive_spacer_right_lower_15mm_steel",
-          "xz_clearance_mm": 16.279
+          "part": "Y_nut_drive_spacer_right_4x_29mm_sleeves_19x2_tube",
+          "xz_clearance_mm": 12.831
         },
         {
           "part": "Y_nut_drive_4x_M5_bolts_right",
@@ -425,12 +425,12 @@
     "bracket_bounds_home_mm": [
       [
         409.5,
-        425.5,
+        429.5,
         245.0
       ],
       [
         459.5,
-        500.5,
+        504.5,
         345.0
       ]
     ],

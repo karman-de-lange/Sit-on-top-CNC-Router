@@ -32,7 +32,7 @@ def page_steel(num,total):
  table(fig,[.03,.59,.94,.32],
  ['X / Z (mm)','X kg','Z kg','Y: carriage @200','Y: slide @200','Y total @100','Y total @200','X total @200','Z total @200','Total kg'],
  rows,[.13,.075,.075,.13,.115,.105,.105,.09,.09,.085],fs=7.2,title='EARLIER STUDY — split 100×10 Z slide bars (superseded by Z slide B below)')
- fig.text(.03,.57,'* Not stocked as 100 mm flat bar. Steel & Pipes 100 mm flat: 6, 8, 10, 12, 20 and 25 mm. Columns give gross mass of the carriage and Z slide members.',fontsize=7,color='#333')
+ fig.text(.03,.57,'* Not stocked as 100 mm flat bar. SA steel merchants list 100 mm flat in 6, 8, 10, 12, 20 and 25 mm. Columns give gross mass of the carriage and Z slide members.',fontsize=7,color='#333')
 
  block(fig,.03,.535,'LOCAL BENDING AND TWISTING',[
  'E = 200 000 MPa; G = 77 000 MPa; bar width = 100 mm; span = 148 mm.',
@@ -52,28 +52,28 @@ def page_steel(num,total):
 
  fig.text(.515,.55,'',fontsize=1)
  # Place heading independently above right table by using matching spacing.
- zb=d['zslide_B_two_angle']; b100=zb['zslide_B']['100N']; b200=zb['zslide_B']['200N']
- o100=zb['previous_split_slide']['100N']; o200=zb['previous_split_slide']['200N']
+ v6=d['v6_1_angle_carriage']; b100=v6['v6_1']['100N']; b200=v6['v6_1']['200N']
+ o100=v6['v6_0']['100N']; o200=v6['v6_0']['200N']
  rows=[]
- for name,data in [('Z slide B (BUILD), ',zb['zslide_B']),('Previous split slide, ',zb['previous_split_slide'])]:
+ for name,data in [('v6.1 angle carriage (BUILD), ',v6['v6_1']),('v6.0 100×10 bars, ',v6['v6_0'])]:
   for force in ('100N','200N'):
    vals=[name+force.replace('N',' N')]+[f"{data[force][ax]:.4f}" for ax in 'XYZ']
-   if name.startswith('Z slide B'): vals=[(x,'#1d6b2f') for x in vals]
+   if name.startswith('v6.1'): vals=[(x,'#1d6b2f') for x in vals]
    rows.append(vals)
- fig.text(.515,.310,'Z SLIDE B — DEFLECTION AT THE BIT (mm)',fontsize=9.2,fontweight='bold',color=NAVY,va='top')
+ fig.text(.515,.310,'v6.1 ANGLE CARRIAGE + Z SLIDE B — DEFLECTION AT THE BIT (mm)',fontsize=8.6,fontweight='bold',color=NAVY,va='top')
  table(fig,[.515,.175,.455,.12],['Load at the bit','X (mm)','Y (mm)','Z (mm)'],rows,[.46,.18,.18,.18],fs=7.2)
 
- block(fig,.03,.30,'Z SLIDE B MODEL',[ 
- 'Beam model of the two angles, strap and ties on the X carriage; bit at (510, 437.5, −75).',
- f"Y at 100 N: {b100['Y']:.4f} mm (previous split slide {o100['Y']:.4f} mm).",
- f"Z at 100 N: {b100['Z']:.4f} mm (previous {o100['Z']:.4f} mm). B is less stiff in Z,",
- 'while Y and X deflection are lower than with the previous split slide.',
- 'Y stays within the 0.05 mm target up to about 135 N.',
+ block(fig,.03,.30,'v6.1 MODEL',[ 
+ 'Beam model of Z slide B on the angle X carriage; bit at (510, 441.5, −75).',
+ f"Y at 100 N: {b100['Y']:.4f} mm (v6.0 with 100×10 bars {o100['Y']:.4f} mm).",
+ f"Z at 100 N: {b100['Z']:.4f} mm (v6.0 {o100['Z']:.4f} mm).",
+ f"X at 100 N: {b100['X']:.4f} mm (v6.0 {o100['X']:.4f} mm).",
+ f"Y stays within the 0.05 mm target up to about {100*0.05/b100['Y']:.0f} N (v6.0 about {100*0.05/o100['Y']:.0f} N).",
  'Excludes flex of gantry beam, guides, bearings, screws and router.',
  ],fs=7.3,step=.025)
 
  block(fig,.515,.163,'STEEL MASS',[
- 'X carriage including 2 lower extensions and 4 spacers: 7.964 kg',
+ 'X carriage steel (2 angles, 3 verticals, 2 extensions, 16 sleeves): 7.020 kg',
  'Z slide B: 2×100×75×6×250 angles = 4.037 kg',
  'Z slide B with 75×6 strap and two ties: 4.521 kg',
  'Previous Z slide + backing stacks: about 5.6 kg.',
@@ -81,9 +81,9 @@ def page_steel(num,total):
 
  ax=fig.add_axes([.03,.040,.46,.085]);ax.axis('off')
  ax.add_patch(plt.Rectangle((0,0),1,1,fc='#eef6ee',ec='#8eae8e',lw=.6,transform=ax.transAxes))
- ax.text(.03,.86,'BUILD: Z slide B — own 100×75×6 angles + own 75×6',fontsize=9,fontweight='bold',color='#1d6b2f',va='top')
- ax.text(.03,.48,'No purchased router mount, no 100×10 Z bars, no backing stacks.\n'
-'100×10 is used only for the two X carriage bars.',fontsize=7.3,va='top',linespacing=1.4)
+ ax.text(.03,.86,'BUILD v6.1: angle X carriage + Z slide B',fontsize=9,fontweight='bold',color='#1d6b2f',va='top')
+ ax.text(.03,.48,'X carriage: two own 100×75×6 angles + 16 tube sleeves.\n'
+'No 100×10 flat is bought in v6.1.',fontsize=7.3,va='top',linespacing=1.4)
  return fig
 
 def page_drive(num,total):

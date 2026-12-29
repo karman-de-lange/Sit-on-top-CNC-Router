@@ -4,11 +4,11 @@ from views import *
 from dim import *
 
 def page_carriage(num, total):
-    fig = new_page('Steel X Carriage, Spacers and Y-Nut Drive Spacers', 'Two 100×10 horizontal bars (bought), tied by three own 75×6 vertical bars on the front. All dimensions at the X home position.', num, total)
+    fig = new_page('Steel X Carriage Angles, Tube Sleeves and Y-Nut Drive Sleeves', 'Two own 100×75×6 angles (230 long) replace the 100×10 bars; three own 75×6 vertical bars on the front. All dimensions at the X home position.', num, total)
 
     ax = fig.add_axes([0.02, 0.06, 0.46, 0.85]); clean(ax)
     viewlabel(ax, 'X CARRIAGE — front face')
-    for n in ('X_carriage_horizontal_lower_100x10_steel', 'X_carriage_horizontal_upper_100x10_steel'):
+    for n in ('X_carriage_horizontal_lower_100x75x6_angle', 'X_carriage_horizontal_upper_100x75x6_angle'):
         fill(ax, outline([n], 'x', 'z'), fc='#dfe3e8', zorder=2)
     for n in ('X_carriage_vertical_left_75x6_steel', 'X_carriage_vertical_right_75x6_steel', 'X_carriage_vertical_center_75x6_steel',
               'X_carriage_vertical_left_75x6_lower_extension', 'X_carriage_vertical_right_75x6_lower_extension'):
@@ -23,7 +23,7 @@ def page_carriage(num, total):
     dv(ax, 51, 458, 344, '407')
     note(ax, 510, 440, '70×8 spine', fs=6.5, ha='center', color='#333', zorder=6) if False else None
     ld(ax, (510, 430), (565, 445), 'centre spine 75×6×407 (own)', fs=6.2)
-    ld(ax, (418, 192), (352, 350), 'X blocks: 16× Ø5.5\nall 16 M5×35 low-head\nthrough 75×6 + 100×10 + 15 spacer\ncbore Ø9.2 × 3.5', fs=6.2, ha='left')
+    ld(ax, (418, 192), (352, 350), 'X blocks: 16× Ø5.5\nall 16 M5×30 low-head\nthrough 75×6 + 6 angle + 15 sleeve\ncbore Ø9.2 × 3.5', fs=6.2, ha='left')
     ld(ax, (570, 213.5), (632, 330), 'Z rails on front of\n75×6 verticals: 8× M4×16\ntapped, holes 4 mm lower\nZ = 33.5, 93.5, 153.5, 213.5', fs=6.2)
     ld(ax, (530, 145), (585, 118), '', fs=6) if False else None
     ld(ax, (530, 119), (640, 116), 'X nut rotated 90°\n4× Ø5.5\nX=490, 530\nZ=119, 143', fs=5.8)
@@ -32,25 +32,41 @@ def page_carriage(num, total):
     ld(ax, (610, 154), (635, 185), '2 mm gap\nZ=151 … 153', fs=6.2)
     note(ax, 407, 80, '', fs=6)
 
-    ax = fig.add_axes([0.50, 0.55, 0.23, 0.36]); clean(ax)
-    viewlabel(ax, 'X SPACER 75×38×15 STEEL — 4 off')
-    fill(ax, outline(['X_carriage_solid_spacer_lower_left_75x15_steel'], 'x', 'z'), fc='#c5cbd3')
-    ax.set_xlim(375, 500); ax.set_ylim(55, 140)
-    dh(ax, 398.5, 473.5, 66, '75', ext_from=77, above=False)
-    dv(ax, 77, 115, 385, '38', ext_from=398.5)
-    ld(ax, (454, 112), (470, 132), '4× Ø5.5', fs=6.2)
-    note(ax, 436, 90, 'own 75×15 flat', fs=6.2, ha='center')
+    ax = fig.add_axes([0.485, 0.55, 0.20, 0.36]); clean(ax)
+    viewlabel(ax, 'SECTION — angle, side view')
+    for n in ('X_carriage_horizontal_lower_100x75x6_angle', 'X_carriage_horizontal_upper_100x75x6_angle'):
+        m = PM[n]['mesh']
+        s = m.section(plane_origin=[436, 0, 0], plane_normal=[1, 0, 0])
+        if s is not None:
+            for e in s.discrete:
+                ax.fill(e[:, 1], e[:, 2], fc='#e8a050', ec='black', lw=0.7, zorder=2)
+    for n in ('X_carriage_vertical_left_75x6_steel',):
+        m = PM[n]['mesh']
+        s = m.section(plane_origin=[436, 0, 0], plane_normal=[1, 0, 0])
+        if s is not None:
+            for e in s.discrete:
+                ax.fill(e[:, 1], e[:, 2], fc='#7fa0c8', ec='black', lw=0.7, zorder=3)
+    for n in ('gantry_beam_100x50x2_L1020_existing_stock',):
+        m = PM[n]['mesh']
+        s = m.section(plane_origin=[436, 0, 0], plane_normal=[1, 0, 0])
+        if s is not None:
+            for e in s.discrete:
+                ax.plot(e[:, 1], e[:, 2], color='#555', lw=0.7, zorder=2)
+    ax.set_aspect('equal')
+    ax.set_xlim(525, 650); ax.set_ylim(35, 270)
+    note(ax, 585, 225, '75 return legs\npoint back', fs=5.6, va='top', ha='center')
+    note(ax, 600, 136, 'beam', fs=6, ha='center')
+    note(ax, 527, 40, 'orange: own 100×75×6 angle, 6 thick', fs=5.6, va='bottom')
 
     ax = fig.add_axes([0.75, 0.55, 0.23, 0.36]); clean(ax)
-    viewlabel(ax, 'Y-NUT DRIVE SPACER — 2 off')
-    fill(ax, outline(['Y_nut_drive_spacer_left_lower_15mm_steel'], 'y', 'x'), fc='#c5cbd3')
+    viewlabel(ax, 'Y-NUT DRIVE SLEEVES — 8 off, 19×2 tube × 29')
+    fill(ax, outline(['Y_nut_drive_spacer_left_4x_29mm_sleeves_19x2_tube'], 'y', 'x'), fc='#d8c27a')
     ax.set_xlim(480, 565); ax.set_ylim(-95, -5)
     dh(ax, 501, 541, -12, '40', ext_from=-22)
     dv(ax, -74, -22, 490, '52', ext_from=501)
-    ld(ax, (509, -68), (520, -88), '4× Ø5.5', fs=6.2)
-    note(ax, 528, -40, '2 layers\n15 + 14 = 29', fs=6.2, ha='center')
+    note(ax, 521, -48, '4 sleeves per side\nØ19.05 × Ø15.05 × 29\nbolt pattern unchanged', fs=6.0, ha='center')
 
-    prefixes=('X_carriage_horizontal','X_carriage_vertical','X_carriage_solid_spacer')
+    prefixes=('X_carriage_horizontal','X_carriage_vertical','X_carriage_spacer_sleeves')
     colors={}
     ps=[]
     for n,p in PM.items():
@@ -61,7 +77,7 @@ def page_carriage(num, total):
             else: colors[n]=[205,145,65,255]
     img, pr = render(ps, elev=20, azim=-55, width=1400, colors=colors)
     a = fig.add_axes([0.50, 0.06, 0.48, 0.44]); show_img(a, img, pr)
-    a.set_title('ISOMETRIC — steel X carriage only', fontsize=8, fontweight='bold', loc='left', color=NAVY)
+    a.set_title('ISOMETRIC — steel X carriage only (angles + 16 sleeves)', fontsize=8, fontweight='bold', loc='left', color=NAVY)
     return fig
 
 def page_z(num, total):
@@ -157,11 +173,11 @@ def page_z(num, total):
         'to clear the hold-down bolts.',
         'Laser bracket: one 100 mm piece of own',
         '100×75×6, bolted to the left back leg (3× M5×10).',
-        'Bit stays at Y 437.5. At the bit, 100 N:',
+        'Bit at Y 441.5 (v6.1, +4). At the bit, 100 N:',
         'X 0.0027, Y 0.037, Z 0.0111 mm.',
     ]
     txt = [line for t in txt for line in t.split('\n')]
-    txt[-1] = 'X 0.0027, Y 0.0370, Z 0.0111 mm.'
+    txt[-1] = 'X 0.0031, Y 0.0340, Z 0.0105 mm.'
     fig.text(0.705, 0.465, 'NOTES', fontsize=8, fontweight='bold', color=NAVY, va='top')
     for i, t in enumerate(txt):
         fig.text(0.705, 0.440 - i * 0.0178, t, fontsize=6.4, va='top')

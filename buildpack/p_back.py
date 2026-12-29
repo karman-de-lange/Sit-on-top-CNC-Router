@@ -53,7 +53,7 @@ def page_back(num, total):
     # section through beam
     ax = fig.add_axes([0.67, 0.06, 0.30, 0.28]); clean(ax)
     viewlabel(ax, 'SECTION — beam + strips + tie rods')
-    for nm in ('gantry_beam_100x50x2_L1020_existing_stock', 'X_rail_internal_backing_strip_lower_20x6_steel', 'X_rail_internal_backing_strip_upper_20x6_steel', 'gantry_4x_M10_full_length_tie_rods', 'X_HGR20_rail_lower_1000mm', 'X_HGR20_rail_upper_1000mm'):
+    for nm in ('gantry_beam_100x50x2_L1020_existing_stock', 'X_rail_internal_backing_strip_lower_20x6_steel', 'X_rail_internal_backing_strip_upper_20x6_steel', 'gantry_4x_M8_full_length_tie_rods', 'X_HGR20_rail_lower_1000mm', 'X_HGR20_rail_upper_1000mm'):
         m = PM[nm]['mesh']
         s = m.section(plane_origin=[510, 0, 0], plane_normal=[1, 0, 0])
         if s is None: continue

@@ -7,7 +7,7 @@ pages = [p_cover.page_cover, p_overview.page_overview, p_frame.page_frame, p_cor
          p_tables.page_cut, p_tables.page_shop, p_tables.page_fast, p_tables.page_assembly, p_steel.page_steel, p_steel.page_drive]
 p_cover.CONTENTS = ['1  Cover and key specs', '2  Overview of assemblies', '3  Frame tubes', '4  Bolted frame corners',
  '5  Combined Y corner angles', '6  Gantry A uprights', '7  Outriggers and beam', '8  Backing strips and plates',
- '9  X carriage and spacers', '10  Z slide B, strap, laser', '11  Cut list', '12  Shopping list', '13  Fastener schedule', '14  Assembly order','15  Steel thickness calculations','16  Assembly and drive check']
+ '9  X carriage angles and sleeves', '10  Z slide B, strap, laser', '11  Cut list', '12  Shopping list', '13  Fastener schedule', '14  Assembly order','15  Steel thickness calculations','16  Assembly and drive check']
 out = sys.argv[1]
 with PdfPages(out) as pdf:
     for i, fn in enumerate(pages):

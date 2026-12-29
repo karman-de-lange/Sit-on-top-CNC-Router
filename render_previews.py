@@ -1,4 +1,4 @@
-"""Render all v6.0 audited previews + individual gantry option close-ups + 3-option comparison sheet."""
+"""Render all v6.1 audited previews + individual gantry option close-ups + 3-option comparison sheet."""
 import os
 import json
 import numpy as np
@@ -83,8 +83,8 @@ canvas = Image.new("RGB", (W, H + 150), (255, 255, 255))
 canvas.paste(iso_img, (0, 100))
 d = ImageDraw.Draw(canvas)
 d.rectangle((0, 0, W, 96), fill=(20, 35, 58))
-d.text((32, 18), "Open-Bottom Sit-on-Top CNC Router — v6.0 Audited Bolted Model (Option A Main)", fill=(255, 255, 255), font=F_TITLE)
-d.text((32, 60), f"Monolithic Owned 100x75x6 Angle Gantry + 4x M10 Tie Rods + Internal Rail Backing Strips + Outboard Hold-Downs | {MASS['A']:.1f} kg", fill=(205, 220, 240), font=F_SUB)
+d.text((32, 18), "Open-Bottom Sit-on-Top CNC Router — v6.1 Audited Bolted Model (Option A Main)", fill=(255, 255, 255), font=F_TITLE)
+d.text((32, 60), f"Monolithic Owned 100x75x6 Angle Gantry + 4x M8 Tie Rods + Internal Rail Backing Strips + Outboard Hold-Downs | {MASS['A']:.1f} kg", fill=(205, 220, 240), font=F_SUB)
 d.text((32, H + 112), f"{len(PARTS_A)} parts (1:1)  |  Travel: 682.0 X x 738.5 Y x 100.0 Z mm  |  Flush Z=0 bottom  |  {len(SUMMARY['A']['intra_group_clashes'])} intra-group & {len(SUMMARY['A']['collisions_27_corners'])} 27-corner clashes", fill=(45, 55, 70), font=F_SM)
 canvas.save(os.path.join(OUT, "preview-isometric.png"))
 print("Saved preview-isometric.png")
@@ -119,7 +119,7 @@ SW, SH = TW + RW + 40, max(TH, front_im.height + right_im.height + 24) + 120
 sheet = Image.new("RGB", (SW, SH), (255, 255, 255))
 ds = ImageDraw.Draw(sheet)
 ds.rectangle((0, 0, SW, 88), fill=(20, 35, 58))
-ds.text((28, 16), "Orthographic Engineering Sheet — Open-Bottom CNC Router v6.0 (Option A)", fill=(255, 255, 255), font=F_TITLE)
+ds.text((28, 16), "Orthographic Engineering Sheet — Open-Bottom CNC Router v6.1 (Option A)", fill=(255, 255, 255), font=F_TITLE)
 ds.text((28, 56), f"Travel: 682.0 X x 738.5 Y x 100.0 Z mm  |  Bit tip: +25 -> -75 mm  |  Under-gantry: 88 mm  |  {MASS['A']:.1f} kg", fill=(205, 220, 240), font=F_SUB)
 sheet.paste(top_im, (16, 100))
 sheet.paste(front_im, (TW + 28, 100))
@@ -146,8 +146,8 @@ CH = max(im_t.height, im_s.height, im_i.height) + 120
 closeup = Image.new("RGB", (CW, CH), (255, 255, 255))
 dc = ImageDraw.Draw(closeup)
 dc.rectangle((0, 0, CW, 88), fill=(20, 35, 58))
-dc.text((28, 16), "Steel X Carriage & Z Axis — v6.0", fill=(255, 255, 255), font=F_TITLE)
-dc.text((28, 56), "100x10 steel X carriage | Z slide B: two 100x75x6 angles on the Z blocks | Spine trimmed to Z=460 | 100.0 mm Z travel", fill=(205, 220, 240), font=F_SM)
+dc.text((28, 16), "Steel X Carriage & Z Axis — v6.1", fill=(255, 255, 255), font=F_TITLE)
+dc.text((28, 56), "100x75x6 angle X carriage + 19x2 tube sleeves | Z slide B: two 100x75x6 angles on the Z blocks | Spine trimmed to Z=460 | 100.0 mm Z travel", fill=(205, 220, 240), font=F_SM)
 closeup.paste(im_t, (12, 100)); closeup.paste(im_s, (im_t.width + 24, 100)); closeup.paste(im_i, (im_t.width + im_s.width + 36, 100))
 closeup.save(os.path.join(OUT, "preview-xz-closeup.png"))
 print("Saved preview-xz-closeup.png")
@@ -164,7 +164,7 @@ YH = max(im_y1.height, im_y2.height) + 120
 ysh = Image.new("RGB", (YW, YH), (255, 255, 255))
 dy = ImageDraw.Draw(ysh)
 dy.rectangle((0, 0, YW, 88), fill=(20, 35, 58))
-dy.text((24, 16), "Combined Y Screw & Hold-Down Angle — 4 x M10 Through-Bolts (v6.0)", fill=(255, 255, 255), font=F_TITLE)
+dy.text((24, 16), "Combined Y Screw & Hold-Down Angle — 4 x M10 Through-Bolts (v6.1)", fill=(255, 255, 255), font=F_TITLE)
 dy.text((24, 56), "Y screw X=-48, Z=31 | Real r1=10 mm fillet | BF12/BK12 tapped into 6 mm foot (flush Z=0) | Hold-down slot X=-89 (outboard)", fill=(205, 220, 240), font=F_SM)
 ysh.paste(im_y1, (12, 100)); ysh.paste(im_y2, (im_y1.width + 24, 100))
 ysh.save(os.path.join(OUT, "preview-y-bracket-closeup.png"))
@@ -172,11 +172,11 @@ print("Saved preview-y-bracket-closeup.png")
 
 # ------------------------------------------------------------------ 5. GANTRY OPTIONS A, B, C INDIVIDUAL CLOSE-UPS + COMPARISON
 OPT_INFO = {
-    "A": ("Option A (Recommended): Monolithic Owned 100x75x6 Angle + 4x M10 Tie Rods",
+    "A": ("Option A (Recommended): Monolithic Owned 100x75x6 Angle + 4x M8 Tie Rods",
           f"{MASS['A']:.1f} kg total ({GANTRY_MASS['A']:.1f} kg gantry) | 88 mm clearance | 1-piece L upright + bolted outrigger + rear shear stop"),
     "B": ("Option B: Beam-on-Top Saddle + Vertical M10 Through-Bolts & Crush Sleeves",
           f"{MASS['B']:.1f} kg total ({GANTRY_MASS['B']:.1f} kg gantry) | 90 mm clearance | Zero tie rods, zero BK12 window cut, zero fillet grinding"),
-    "C": ("Option C: Deep 10 mm Side Plate + Twin 100x75x6 Cleats + 4x M10 Tie Rods",
+    "C": ("Option C: Deep 10 mm Side Plate + Twin 100x75x6 Cleats + 4x M8 Tie Rods",
           f"{MASS['C']:.1f} kg total ({GANTRY_MASS['C']:.1f} kg gantry) | 90 mm clearance | Full 110 mm cheek, no outrigger, 12x M8 cleat bolts/side"),
 }
 
@@ -219,12 +219,12 @@ PH = max(im.height for _, im in comp_panels) + 235
 comp = Image.new("RGB", (PW, PH), (255, 255, 255))
 dc2 = ImageDraw.Draw(comp)
 dc2.rectangle((0, 0, PW, 92), fill=(20, 35, 58))
-dc2.text((28, 16), "Bolted Gantry Alternatives — Side-by-Side Comparison (v6.0 Audited, 0 Clashes)", fill=(255, 255, 255), font=F_TITLE)
+dc2.text((28, 16), "Bolted Gantry Alternatives — Side-by-Side Comparison (v6.1 Audited, 0 Clashes)", fill=(255, 255, 255), font=F_TITLE)
 dc2.text((28, 56), "All 3 options share identical travel (682 x 738.5 x 100 mm), flush Z=0 bottom, internal rail backing strips & 0 collisions", fill=(205, 220, 240), font=F_SUB)
 
 x_cur = 12
 SHORT = {
-    "A": ("OPTION A (RECOMMENDED)", "Owned 100x75x6 angle + 4x M10 tie rods", f"{MASS['A']:.1f} kg | Uses owned 100x75x6 angle", "Fewest parts, zero foot-to-upright joint"),
+    "A": ("OPTION A (RECOMMENDED)", "Owned 100x75x6 angle + 4x M8 tie rods", f"{MASS['A']:.1f} kg | Uses owned 100x75x6 angle", "Fewest parts, zero foot-to-upright joint"),
     "B": ("OPTION B (EASIEST BUILD)", "Beam-on-top + vert M10 & sleeves", f"{MASS['B']:.1f} kg | Existing 100x75x6 + 10 mm plate", "No tie rods, no BK12 cutout, no grinding"),
     "C": ("OPTION C (MAX CHEEK)", "10 mm side plate + twin cleats + rods", f"{MASS['C']:.1f} kg | Existing 100x75x6 + 10 mm plate", "Full 110 mm cheek, no outrigger, heavier"),
 }
@@ -273,3 +273,22 @@ dl.text((24, 104), "1. BRACKET BOLTED TO LEFT Z-ANGLE BACK LEG (LASER REMOVED)",
 dl.text((l1.width + 36, 104), "2. 40 x 40 LASER AND ROUTER FITTED", fill=(20, 35, 58), font=F_DIM)
 ls.save(os.path.join(OUT, "preview-laser-bracket.png"))
 print("Saved preview-laser-bracket.png")
+
+# ------------------------------------------------------------------ REAR CLOSE-UP: v6.1 ANGLE X CARRIAGE
+# Viewed from behind (gantry side). The beam is left out so the return legs, sleeves and X blocks are visible.
+rear_all = [p for p in PARTS_A if (p["group"] == "xcar" and not p["name"].startswith("Z_NEMA")) or p["name"].startswith(("X_HGR20_rail", "X_SFU1605_ballscrew"))]
+rear_bare = [p for p in rear_all if not p["name"].startswith(("X_HGR20_rail", "X_SFU1605_ballscrew"))]
+r1, _ = render_ortho(rear_all, elev=30, azim=45, width=1000, margin=0.06)
+r2, _ = render_ortho(rear_bare, elev=25, azim=60, width=1000, margin=0.06)
+im_r1 = Image.fromarray(r1); ImageDraw.Draw(im_r1).text((16, 12), "1. REAR-RIGHT, WITH X RAILS AND SCREW", fill=(20, 35, 58), font=F_DIM)
+im_r2 = Image.fromarray(r2); ImageDraw.Draw(im_r2).text((16, 12), "2. REAR-LEFT, RAILS AND X SCREW REMOVED: SLEEVES, BLOCKS, NUT HOUSING", fill=(20, 35, 58), font=F_DIM)
+RW = im_r1.width + im_r2.width + 36
+RH = max(im_r1.height, im_r2.height) + 160
+rs = Image.new("RGB", (RW, RH), (255, 255, 255))
+dr = ImageDraw.Draw(rs)
+dr.rectangle((0, 0, RW, 88), fill=(20, 35, 58))
+dr.text((24, 16), "Angle X Carriage from Behind - v6.1", fill=(255, 255, 255), font=F_TITLE)
+dr.text((24, 56), "Two own 100x75x6 angles, 230 long, 75 return legs pointing back | 16 x 19x2 tube sleeves, 15 long, one per X-block M5 bolt | Gantry beam hidden for clarity", fill=(205, 220, 240), font=F_SM)
+rs.paste(im_r1, (12, 140)); rs.paste(im_r2, (im_r1.width + 24, 140))
+rs.save(os.path.join(OUT, "preview-x-carriage-rear-closeup.png"))
+print("Saved preview-x-carriage-rear-closeup.png")
