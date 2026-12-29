@@ -7,7 +7,7 @@ from raster import render_ortho, project_point
 def page_cover(num, total):
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'geometry-check-report.json')) as fh:
         report = json.load(fh)
-    fig = new_page('Open-Bottom Sit-on-Top CNC Router — Build Pack', 'v4 audited bolted rebuild · gantry option A: monolithic 100×100×8 angle uprights + 4× M10 tie rods', num, total)
+    fig = new_page('Open-Bottom Sit-on-Top CNC Router — Build Pack', 'v4 audited bolted rebuild · Z slide B · gantry option A: monolithic 100×75×6 (own stock) angle uprights + 4× M10 tie rods', num, total)
     parts = [p for p in PARTS if p['group'] != 'reference']
     img, proj = render(parts, elev=27, azim=-125, width=2200)
     ax = fig.add_axes([0.01, 0.20, 0.70, 0.72])
@@ -26,8 +26,8 @@ def page_cover(num, total):
         ('Usable travel Y', '738.5'),
         ('Usable travel Z', '100.0'),
         ('Bit tip, home → plunge', '+25.0 → −75.0'),
-        ('Under-gantry clearance', '88.0'),
-        ('Max height (Z)', '576'),
+        ('Under-gantry clearance', f"{report['under_gantry_clearance_mm']:.1f}"),
+        ('Max height (Z)', f"{report['machine_bbox_mm']['max'][2]:g}"),
         ('Total mass', f"{report['mass_kg']['total']:.2f} kg"),
         ('Gantry group mass', f"{report['mass_kg']['gantry_group']:.2f} kg"),
         ('Bottom', 'Flush, Z = 0, open'),
@@ -58,8 +58,8 @@ def page_cover(num, total):
     nb.add_patch(plt.Rectangle((0, 0), 1, 1, fc='#fff9ec', ec='#e0c98a', lw=0.7, transform=nb.transAxes))
     txt = [
         'The machine sits on top of the workpiece: the frame bottom is flush at Z = 0 and nothing hangs below it, so the work can be any size and the router reaches 75 mm below the frame bottom.',
-        'Tools assumed: angle grinder, drill press, taps, Sieg X2L mini mill. Every joint, including the one-piece laser angle bracket, is bolted, with 17.1×3.2 crush sleeves inside the tubes so the bolts cannot crush them.',
-        'Gantry A (your pick): each side is one piece of 100×100×8 angle (upright + foot, no joint), clamped to the 100×50×2 beam ends by 4 full-length M10 class 8.8 tie rods running through the beam.',
+        'Tools assumed: angle grinder, drill press, taps, Sieg X2L mini mill. Every joint, including the one-piece laser angle bracket, is bolted, with 19×2.0 crush sleeves inside the tubes so the bolts cannot crush them.',
+        'Gantry A (your pick): each side is one piece of 100×75×6 (own stock) angle (upright + foot, no joint), clamped to the 100×50×2 beam ends by 4 full-length M10 class 8.8 tie rods running through the beam.',
         'Hole sizes: drawings give the modelled hole diameter. Clearance holes are drawn at Ø10.5 (M10), Ø8.5 (M8), Ø6.5 (M6), Ø5.5 (M5), Ø4.5 (M4). Tapped holes are drawn at the tap drill: Ø5.0 (M6), Ø4.2 (M5), Ø3.3 (M4).',
     ]
     yy = 0.88

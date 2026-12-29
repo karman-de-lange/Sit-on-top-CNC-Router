@@ -11,24 +11,33 @@ An open-bottom, sit-on-top CNC router of the 600×900 class. The frame stands di
 | Frame | 50×50×3 mm steel SHS, 1020 × 1120 × 50 mm outside |
 | Inside opening | 920 × 1020 mm |
 | Usable travel | X 682 mm × Y 738.5 mm × Z 100 mm |
-| Under-gantry clearance | 88 mm |
+| Under-gantry clearance | 86 mm |
 | Bit tip | +25 mm at home to −75 mm at full plunge (Z = 0 is the frame bottom) |
-| Modelled mass | 101.65 kg total; 29.98 kg gantry group |
-| Modelled parts | 236 (some fastener sets are grouped as one part) |
-| Gantry A | Two 100×100×8 mm angle uprights; 100×50×2 mm beam clamped by four full-length M10 class 8.8 tie rods |
+| Modelled mass | 100.16 kg total; 28.34 kg gantry group |
+| Modelled parts | 237 (some fastener sets are grouped as one part) |
+| Gantry A | Two owned 100×75×6 mm angle uprights (100 mm vertical, 75 mm horizontal); 100×50×2 mm beam clamped by four full-length M10 class 8.8 tie rods |
 | Corner angles | Four continuous 282 mm 100×75×6 mm angles, each carrying a Y screw support and a hold-down clamp slot |
 | Linear motion | HGR20 rails on X and Y, HGR15 rails on Z; SFU1605 ballscrews |
 | Electronics | DDCS V4.1 4-axis offline controller, MPG handwheel, DM542 stepper drivers, NEMA 23 motors |
-| Carriage and Z slide | 8 mm steel flat-bar X carriage; two 100×10 mm steel horizontal Z slide bars on 25×25 mm steel backing bars |
-| Tooling | Purchased 65 mm router mount and an optional 5 W diode laser on a bolted bracket cut from own 100×75×6 angle |
+| Carriage and Z slide | Two 100×10 mm horizontal X bars + three owned 75×6 mm vertical bars; two owned 75×6 mm lower carriage extensions; Z slide B made from two owned 100×75×6 mm angles, 250 mm long |
+| Tooling | 65 mm router clamped by an owned 75×6 mm bent front strap; optional 5 W diode laser on an owned 100×75×6 angle bracket bolted to the left Z angle |
+| Bought steel | 4 full 6 m lengths only: 50×50×3 SHS, 100×10 flat, 20×6 flat, 19×2.0 round tube (R2,036.74 incl. VAT, November 2026 retail list) |
 
 The latest geometry check found no unintended clashes within assemblies or at any of the 27 travel test positions. The bottom of the machine is flush at Z = 0.
+
+## Z slide B
+
+The two 250 mm Z rails are fixed to the X carriage, and the four Z guide blocks carry the two angles. An upper 75×6 mm tie holds the Z nut housing, and a lower 75×6 mm tie joins the angles behind the router. The front strap eliminates the purchased router mount.
+
+At full plunge, a 100 N load at the bit gives deflections of X 0.0027 mm, Y 0.0370 mm and Z 0.0111 mm. At 200 N these are X 0.0054 mm, Y 0.0740 mm and Z 0.0222 mm. Compared with the previous split slide, X and Y are stiffer and Z is less stiff.
+
+Bought 100×10 mm flat is used only for the two X carriage bars. Bought 20×6 mm flat remains necessary for the four X/Y rail backing strips and the two gantry shear stops.
 
 ## Files
 
 ### Current design and documentation
 - `cnc-router-v4-build-pack.pdf` — 16-page build pack: drawings, cut list, steel shopping list, fasteners and assembly order.
-- `steel-stock-catalogue.md` — steel sizes confirmed against Steel & Pipes and Macsteel, with indicative prices.
+- `steel-stock-catalogue.md` — steel sizes and indicative prices.
 - `rebuild-notes.md` — design decisions, calculations, gantry comparisons and revision history.
 - `open-bottom-cnc-router.glb` — main 3D model, gantry A, in metres. Viewable directly on GitHub and in Blender.
 - `open-bottom-cnc-router.obj`, `open-bottom-cnc-router.mtl` — the same model as an OBJ mesh in millimetres, with its materials.
@@ -66,9 +75,8 @@ python export_and_audit_v4.py
 python steel_calcs.py
 python drive_calcs.py
 python make_previews_v4.py
-python buildpack/dump_bounds.py > buildpack/bounds.txt
 cd buildpack
-python build_all.py ../cnc-router-v4-build-pack.pdf
+python build_all.py ../cnc-router-v4-build-pack.pdf  # creates or refreshes the drawing cache from the model
 ```
 
 In the source model, X runs across the gantry, Y runs along the side rails and Z is up, all in millimetres.

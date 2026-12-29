@@ -1,34 +1,33 @@
 # Steel stock catalogue — option A steel conversion
 
-Checked 29 December 2026 against the Steel & Pipes for Africa website (steelandpipes.co.za) and Karman's Macsteel November 2026 cash price list. Both sources list ranges; neither confirms physical stock at the Hermanus branch, so confirm the cut pieces when ordering.
+Checked 29 December 2026 against the Steel & Pipes for Africa website (steelandpipes.co.za) and the owner's Macsteel November 2026 cash price list. Both sources list ranges; neither confirms physical stock at the Hermanus branch, so confirm physical stock at the Hermanus branch when ordering. Suppliers sell full 6 m lengths only.
 
 **Macsteel Nov 2026 list, incl. VAT**: Macsteel prints prices excluding VAT; values below are multiplied by 1.15. Hermanus prices may differ. Cut-length prices are proportional and exclude cutting charges.
 
-## Parts used in this design
+## Parts used in this design (Consolidated 4-Stock-Size Option A)
 
-| Product | Size (mm) | Use | Confirmed by | Macsteel code | Macsteel Nov 2026 list, incl. VAT |
-|---|---|---|---|---|---|
-| SHS | 50×50×3 | Frame side and cross tubes | [Steel & Pipes](https://steelandpipes.co.za/structural-range-square-tube-mild-steel/) + Macsteel | TS_355M_0038 | R124.77/m |
-| RHS | 100×50×2 | Gantry beam, owned | Macsteel | TC_CHT1_1703 | R102.88/m |
-| Angle | 100×100×8 | Gantry A uprights | [Steel & Pipes](https://steelandpipes.co.za/equal-angle-mild-steel/) + Macsteel | AE_S355RA_0163 | R262.72/m |
-| Angle | 100×75×6 | Corner cleats, Y brackets, outriggers and laser bracket, owned | Macsteel | AU_S355RA_0075 | R180.10/m |
-| Flat | 100×8 | X carriage upper bar; P3 cheeks; rear shear stops | [Steel & Pipes](https://steelandpipes.co.za/flat-bar-mild-steel/) + Macsteel | FB_S355RA_0054 | R138.51/m |
-| Flat | 80×8 | X carriage lower bar | [Steel & Pipes](https://steelandpipes.co.za/flat-bar-mild-steel/) + Macsteel | FB_CQ_0136 | R110.81/m |
-| Flat | 70×8 | X carriage central vertical spine | [Steel & Pipes](https://steelandpipes.co.za/flat-bar-mild-steel/) + Macsteel | FB_CQ_0125 | R96.96/m |
-| Flat | 40×8 | X carriage two vertical Z-block members | [Steel & Pipes](https://steelandpipes.co.za/flat-bar-mild-steel/) + Macsteel | FB_CQ_0057 | R56.61/m |
-| Flat | 100×10 | Z slide, two horizontal bars | [Steel & Pipes](https://steelandpipes.co.za/flat-bar-mild-steel/) + Macsteel | FB_S355RA_0057 | R173.14/m |
-| Square bar | 25×25 | Z rail backing bars | [Steel & Pipes](https://steelandpipes.co.za/square-bar-mild-steel/) + Macsteel | SB_CQ_0013 | R108.58/m |
-| Flat | 25×6 | Y rail backing strips | [Steel & Pipes](https://steelandpipes.co.za/flat-bar-mild-steel/) + Macsteel | FB_CQ_0027 | R26.54/m |
-| Flat | 20×6 | X rail backing strips | [Steel & Pipes](https://steelandpipes.co.za/flat-bar-mild-steel/) + Macsteel | FB_CQ_0015 | R22.71/m |
-| Flat | 60×6 | X BF12/BK12 internal backing plates | [Steel & Pipes](https://steelandpipes.co.za/flat-bar-mild-steel/) + Macsteel | FB_CQ_0097 | R62.33/m |
-| Flat | 75×15 | X spacers and Y nut drive spacers, owned | Owned; exact size not found in either list | — | — |
-| Flat | 75×6 | Gantry option B top straps only, owned | Owned; exact size not found in either list | — | — |
-| Flat | 50×6 | Option B top straps only | [Steel & Pipes](https://steelandpipes.co.za/flat-bar-mild-steel/) + Macsteel | FB_CQ_007600000 | R305.49 per 6 m length |
-| Plate | 4 mm hot rolled | Z nut packing plate | [Steel & Pipes](https://steelandpipes.co.za/hot-rolled-sheet-plate-mild-steel/) + Macsteel | HRS_CQ_4003245 | R2,655.25 per 2450×1225 sheet; buy a small offcut |
-| Plate | 10 mm hot rolled | Gantry options B and C only | [Steel & Pipes](https://steelandpipes.co.za/hot-rolled-sheet-plate-mild-steel/) + Macsteel | P_CQ_09922500X1 | R5,624.16 per 2500×1200 plate; buy an offcut |
-| Pipe | 17.1 OD × 3.2 seamless, 10 NB SCH80 | 24 anti-crush sleeves | [Steel & Pipes](https://steelandpipes.co.za/seamless-schedule-40-pipes-mild-steel/) + Macsteel | PSM_SMI_0011 | R188.14/m |
+All bought steel comes from **4 full 6 m lengths** (no cut-to-length offcuts, no sheet/plate, no lengthwise bar ripping). Everything else comes from the owner's existing stock.
 
-Macsteel lists 100×75×6 only as a 13 m unequal angle; Steel & Pipes lists unequal 100×75×8 and 75×75×6. Owned 100×50×2 RHS is comparable to the Steel & Pipes 101.6×50.8×2 RHS. Owned stock is unchanged.
+### Bought steel (4 stock sizes, 1 × 6 m length each)
+
+| Product | Size (mm) | Use | Confirmed by | Macsteel code | Macsteel Nov 2026 6 m incl. VAT |
+|---|---|---|---|---|---:|
+| SHS | 50×50×3 | Frame side (2×1120) and cross tubes (2×920) | [Steel & Pipes](https://steelandpipes.co.za/structural-range-square-tube-mild-steel/) + Macsteel | TS_355M_0038 | R748.65 |
+| Flat bar | 100×10 | X carriage horizontal bars (2×230); Z slide bars (2×211) | [Steel & Pipes](https://steelandpipes.co.za/flat-bar-mild-steel/) + Macsteel | FB_S355RA_0057 | R1,038.86 |
+| Flat bar | 20×6 | Y rail backing strips (2×1020); X rail backing strips (2×1012); rear shear stops (2×52) | [Steel & Pipes](https://steelandpipes.co.za/flat-bar-mild-steel/) + Macsteel | FB_CQ_0015 | R136.28 |
+| Round tube | 19×2.0 (19.05×2.0) | 24×44 mm anti-crush sleeves inside 50×50×3 tubes | [Steel & Pipes](https://steelandpipes.co.za/structural-range-tubing-mild-steel-round-tube/) + Macsteel | TR_CHT1_0148 | R112.95 |
+| **Total** | **4 × 6 m lengths** | | | | **R2,036.74** |
+
+### Owned stock (no purchase needed)
+
+| Product | Size (mm) | Use | Total used (incl. 3 mm kerf) |
+|---|---|---|---:|
+| RHS | 100×50×2 | Gantry beam (1×1020) | 1,023 mm |
+| Angle | 100×75×6 | Gantry A uprights (2×270), combined Y angles (4×282), P1 cleats (4×48), Y-nut outriggers (2×52), laser bracket (1×100) | 2,103 mm |
+| Flat bar | 75×6 | P3 corner cheeks (4×50), X BF12/BK12 backing plates (2×28 trimmed to 60 tall), X carriage vertical bars (2×202 + 1×407), Z backing spacers (2×250) | 1,600 mm |
+| Flat bar | 75×15 | Z rail backing bars (2×250, stacked with 75×6 = 21 mm exact), X carriage spacers (4×38), Y-nut drive spacers (4×40) | 842 mm |
+
+Macsteel lists 100×75×6 only as a 13 m unequal angle; Steel & Pipes lists unequal 100×75×8 and 75×75×6. Owned 100×50×2 RHS is comparable to Steel & Pipes 101.6×50.8×2 RHS. Owned stock is unchanged.
 
 ## Changed sizes
 

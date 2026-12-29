@@ -151,50 +151,47 @@ def stack(parts):
 
 def run(t,tz=None,tv=None,F=200.,d=1,composite=False,stiff=0,mode='split'):
  tz=t if tz is None else tz
- tv=t if tv is None else tv
- # unified model, X carriage and Z slide
+ tv=6.0 if tv is None else tv
+ # unified model, consolidated 4-stock-size X carriage (2x 100xT horiz, 3x 75x6 vert) and Z slide (2x 100xTZ, 75x15+75x6 backing)
  yc=546.5-t/2
- zl,zu=112.,204.
- # At full plunge the Z slide is 100 mm lower.
- zlo,zh=58.,198.
+ zl,zu=101.,203.
  xl=[
- ('h',zl,395.,625.,rect(80,t)),
+ ('h',zl,395.,625.,rect(100,t)),
  ('h',zu,395.,625.,rect(100,t)),
- ('v',455.,72.,254.,rect(40,tv)),
- ('v',565.,72.,254.,rect(40,tv)),
- ('v',510.,72.,460.,rect(70,tv)),
+ ('v',450.,51.,253.,rect(75,tv)),
+ ('v',570.,51.,253.,rect(75,tv)),
+ ('v',510.,51.,458.,rect(75,tv)),
  ]
- extra=[(455.,138.),(565.,138.),(455.,216.),(565.,216.),(510.,106.),(436.,112.),(584.,112.),(436.,204.),(584.,204.)]
+ extra=[(450.,136.),(570.,136.),(450.,214.),(570.,214.),(510.,104.),(436.,zl),(584.,zl),(436.,zu),(584.,zu)]
  fx=frame_from(xl,extra,yc)
 
- # Grillage representation of the Z slide. Coordinates at full plunge.
- zy=486.5
+ # Grillage representation of the Z slide (X=404.5..615.5, rails at 450 & 570). Coordinates at full plunge.
+ zy=485.5-tz/2
  zlns=[]
  if mode=='split':
    ranges=[(8.,108.),(148.,248.)]
  else:
-   ranges=[(4.5,254.5)]
- # horizontal strips 20 mm wide (last strip sized to fit)
+   ranges=[(2.5,252.5)]
  for lo,hi in ranges:
    n=max(2,int(round((hi-lo)/20)))
    w=(hi-lo)/n
    for j in range(n):
      z=lo+(j+.5)*w
-     zlns.append(('h',z,435.,585.,rect(w,tz)[:3]+(rect(w,tz)[3]*0.5,)))
- xs=[440.,455.,475.,492.,510.,528.,545.,565.,580.]
- # vertical plate strips only within each panel
+     zlns.append(('h',z,404.5,615.5,rect(w,tz)[:3]+(rect(w,tz)[3]*0.5,)))
+ xs=[410.,450.,475.,492.,510.,528.,545.,570.,610.]
  for lo,hi in ranges:
    for j,x in enumerate(xs):
-     left=435. if j==0 else (xs[j-1]+x)/2
-     right=585. if j==len(xs)-1 else (xs[j+1]+x)/2
+     left=404.5 if j==0 else (xs[j-1]+x)/2
+     right=615.5 if j==len(xs)-1 else (xs[j+1]+x)/2
      w=right-left
      p=rect(w,tz)
      zlns.append(('v',x,lo+(hi-lo)/max(1,round((hi-lo)/20))/2,
                   hi-(hi-lo)/max(1,round((hi-lo)/20))/2,
                   p[:3]+(p[3]*.5,)))
- for x in (455.,565.):
-   bp=rect(25,25)
-   zlns.append(('v',x,4.5,254.5,bp))
+ # Conservative non-composite bolted backing stack: owned 75x15 + owned 75x6 = 21 mm
+ bp=combine(rect(75,15),rect(75,6))
+ for x in (450.,570.):
+   zlns.append(('v',x,2.5,252.5,bp))
  if stiff:
    p=rect(25,25) if stiff==25 else rect(50,stiff)
    # attach stiffener where panels exist
@@ -203,22 +200,20 @@ def run(t,tz=None,tv=None,F=200.,d=1,composite=False,stiff=0,mode='split'):
    if mode=='split':
      zlns.append(('v',510.,108.,148.,p))
 
- fz=frame_from(zlns,[(455.,138.),(565.,138.),(455.,216.),(565.,216.)],zy)
+ fz=frame_from(zlns,[(450.,136.),(570.,136.),(450.,214.),(570.,214.)],zy)
 
- by=443.5-((t+tv)-10.0)-4.0-(tz-10.0)
+ by=zy-tz/2-38.0
  fr=Frame()
  for src in (fx,fz):
   mp={}
   for i,p0 in src.n.items():mp[i]=fr.node(p0)
   for typ,a,b,p in src.e:fr.e.append((typ,mp[a],mp[b],p))
 
- # Ensure backing bars connect across the gap: front-side connection is made
- # because vertical backing elements and plate elements are separate segments.
  for x in (436.,584.):
    for z in (zl,zu):
      fr.fixed[fr.node((x,yc,z))]=range(6)
- for x in (455.,565.):
-   for z in (138.,216.):
+ for x in (450.,570.):
+   for z in (136.,214.):
      fr.rigid(fr.node((x,yc,z)),fr.node((x,zy,z)))
 
  # Router clamp bolts: distribute attachment over the clamp footprint.
@@ -241,17 +236,15 @@ def run(t,tz=None,tv=None,F=200.,d=1,composite=False,stiff=0,mode='split'):
 
 def components(t, tz=None, tv=None, F=200.0):
     tz = t if tz is None else tz
-    tv = t if tv is None else tv
+    tv = 6.0 if tv is None else tv
     out = {}
     for d, axis in enumerate("XYZ"):
         val, u, fr = run(t, tz=tz, tv=tv, F=F, d=d)
-        by = 443.5 - ((t + tv) - 10.0) - 4.0 - (tz - 10.0)
+        by = (485.5 - tz/2) - tz/2 - 38.0
         bit = np.array([510.0, by, -75.0])
-        # Average the four Z-block connection points on the X carriage,
-        # projected rigidly to the bit, to separate X-carriage motion.
         proj = []
-        for x in (455.0, 565.0):
-            for z in (138.0, 216.0):
+        for x in (450.0, 570.0):
+            for z in (136.0, 214.0):
                 p = (x, 546.5-t/2, z)
                 n = fr.node(p)
                 uu = u[6*n:6*n+6]
@@ -262,9 +255,9 @@ def components(t, tz=None, tv=None, F=200.0):
 
 def weight_effect(t,tz=None,tv=None):
     tz=t if tz is None else tz
-    tv=t if tv is None else tv
+    tv=6.0 if tv is None else tv
     val,u,fr=run(t,tz=tz,tv=tv,F=-ROUTER_W,d=2)
-    by=443.5-((t+tv)-10.0)-4.0-(tz-10.0)
+    by=(485.5-tz/2)-tz/2-38.0
     n=fr.node((510.,by,-75.))
     return dict(Y=float(u[6*n+1]),Z=float(u[6*n+2]))
 
@@ -277,9 +270,9 @@ def thread(d,p,As,length):
 
 def gross_mass(t,tz=None,tv=None):
     tz=t if tz is None else tz
-    tv=t if tv is None else tv
-    x=(80*230+100*230)*t*RHO + (2*40*182+70*387)*tv*RHO
-    z=2*100*145*tz*RHO
+    tv=6.0 if tv is None else tv
+    x=(2*100*230)*t*RHO + (2*75*202+75*407)*tv*RHO
+    z=2*100*211*tz*RHO
     return dict(x=x,z=z,total=x+z)
 
 if __name__=="__main__":
@@ -304,12 +297,12 @@ if __name__=="__main__":
             hand_torsion=200*100*(148/4)/(G*J),
             result=r,weight=w,mass=gross_mass(t),threads=th)
     for name,t,tz,tv in [
-        ("X6_V6_Z8",6,8,6),("X6_V6_Z10",6,10,6),
-        ("X8_V8_Z8",8,8,8),("X8_V8_Z10",8,10,8),
-        ("X6_V8_Z10",6,10,8)]:
+        ("X6_V6_Z6",6,6,6),("X8_V6_Z8",8,8,6),
+        ("X10_V6_Z10",10,10,6),("X8_V15_Z8",8,8,15),
+        ("X10_V6_Z8",10,8,6)]:
         data["mixed"][name]=dict(result=components(t,tz,tv),
              weight=weight_effect(t,tz,tv),mass=gross_mass(t,tz,tv))
-    data["solid_z10"]=[run(8,tz=10,tv=8,F=200,d=d,mode="solid")[0] for d in range(3)]
+    data["solid_z10"]=[run(10,tz=10,tv=6,F=200,d=d,mode="solid")[0] for d in range(3)]
     Path(__file__).with_name("steel-calcs.json").write_text(json.dumps(data,indent=2))
     for t,v in data["thickness"].items():
         print(t,{a:{k:round(q,4) for k,q in b.items()} for a,b in v["result"].items()},
@@ -318,3 +311,123 @@ if __name__=="__main__":
     for t,v in data["mixed"].items():
         print(t,{a:round(b["total"],4) for a,b in v["result"].items()},
               {k:round(q,3) for k,q in v["mass"].items()})
+
+
+# ---------------------------------------------------------------------------------------------
+# Z slide B: two vertical own 100x75x6 angles carried by the 4 Z blocks (rails fixed on the X carriage).
+# Same grillage model as the variant study, evaluated at the real bit position (X 510, Y 437.5) and full plunge.
+# ---------------------------------------------------------------------------------------------
+def _grid_lines(a, b, step, extra=()):
+    v = list(np.arange(a, b + 1e-6, step))
+    if abs(v[-1] - b) > 1e-6:
+        v.append(b)
+    for e in extra:
+        if a - 1e-6 <= e <= b + 1e-6 and all(abs(e - q) > 0.5 for q in v):
+            v.append(e)
+    return sorted(v)
+
+def _leg_sect(depth, t=6.0):
+    return (t * depth**3 / 12.0, depth * t**3 / 12.0, depth * t, rect(depth, t)[3])
+
+class _M:
+    def __init__(s):
+        s.fr = Frame()
+    def n(s, p):
+        return s.fr.node(p)
+    def beam(s, a, b, prop):
+        s.fr.beam(s.n(a), s.n(b), *prop)
+    def rigid(s, a, b):
+        s.fr.rigid(s.n(a), s.n(b))
+
+def _plate(m, x0, x1, z0, z1, y, t=6.0, step=16.0, ex=(), ez=()):
+    xs = _grid_lines(x0, x1, step, ex)
+    zs = _grid_lines(z0, z1, step, ez)
+    def trib(v):
+        w = []
+        for i in range(len(v)):
+            lo = v[0] if i == 0 else (v[i-1] + v[i]) / 2
+            hi = v[-1] if i == len(v)-1 else (v[i] + v[i+1]) / 2
+            w.append(hi - lo)
+        return w
+    wx = trib(xs); wz = trib(zs)
+    for j, z in enumerate(zs):
+        for i in range(len(xs) - 1):
+            p = rect(wz[j], t); m.beam((xs[i], y, z), (xs[i+1], y, z), p[:3] + (p[3]*0.5,))
+    for i, x in enumerate(xs):
+        for j in range(len(zs) - 1):
+            p = rect(wx[i], t); m.beam((x, y, zs[j]), (x, y, zs[j+1]), p[:3] + (p[3]*0.5,))
+
+def _leg(m, x, ya, yb, z0, z1, step=16.0, ez=()):
+    yc = (ya + yb) / 2.0
+    zs = _grid_lines(z0, z1, step, ez)
+    for a, b in zip(zs, zs[1:]):
+        m.beam((x, yc, a), (x, yc, b), _leg_sect(yb - ya))
+    return yc, zs
+
+def zslide_b(F=100.0, d=1, spacing=78.0, zlow_c=136.0):
+    YB, YF, DZ = 503.5, 500.5, -100.0
+    m = _M()
+    t = 10.0
+    yc = 546.5 - t/2
+    zl, zu = 101., 203.
+    bz = [zlow_c + DZ, zlow_c + spacing + DZ]
+    xl = [('h', zl, 395., 625., rect(100, t)), ('h', zu, 395., 625., rect(100, t)),
+          ('v', 450., 51., 253., rect(75, 6.0)), ('v', 570., 51., 253., rect(75, 6.0)),
+          ('v', 510., 51., 458., rect(75, 6.0))]
+    extra = [(450., 136.), (570., 136.), (450., 214.), (570., 214.), (510., 104.), (436., zl), (584., zl), (436., zu), (584., zu)] + [(x, z) for x in (450., 570.) for z in bz]
+    fx = frame_from(xl, extra, yc)
+    mp = {i: m.n(p) for i, p in fx.n.items()}
+    for typ, a, b, p in fx.e:
+        m.fr.e.append((typ, mp[a], mp[b], p))
+    for x in (436., 584.):
+        for z in (zl, zu):
+            m.fr.fixed[m.n((x, yc, z))] = range(6)
+    z0, z1 = 0.0, 250.0
+    ez = tuple(bz) + tuple(z + DZ for z in (112.0, 300.0, 262.0, 125.0, 165.0))
+    _plate(m, 396.5, 471.5, z0, z1, YB, ex=(437., 450., 463.), ez=ez)
+    _plate(m, 548.5, 623.5, z0, z1, YB, ex=(557., 570., 583.), ez=ez)
+    yl, zs = _leg(m, 474.5, 406.5, YF, z0, z1, ez=ez)
+    yr, _ = _leg(m, 545.5, 406.5, YF, z0, z1, ez=ez)
+    for z in zs:
+        m.rigid((471.5, YB, z), (474.5, yl, z))
+        m.rigid((548.5, YB, z), (545.5, yr, z))
+    for zt in (112.0, 300.0, 262.0):
+        z = zt + DZ
+        m.beam((474.5, 409.5, z), (545.5, 409.5, z), rect(40, 6))
+        m.rigid((474.5, yl, z), (474.5, 409.5, z)); m.rigid((545.5, yr, z), (545.5, 409.5, z))
+    clamp_pts = []
+    for zc in (125.0, 165.0):
+        clamp_pts += [(474.5, yl, zc + DZ), (545.5, yr, zc + DZ)]
+    # carriage verticals + lower extensions behind the lowered rails
+    for xr in (450.0, 570.0):
+        pts = sorted(set([0.0, 51.0] + [z for z in bz if 0.0 < z < 51.0]))
+        for a_, b_ in zip(pts, pts[1:]):
+            m.beam((xr, yc, a_), (xr, yc, b_), rect(75, 6.0))
+    for xr in (450.0, 570.0):
+        for z in bz:
+            for x in (xr - 13.0, xr + 13.0):
+                m.rigid((xr, yc, z), (x, YB, z))
+    STIFF = (1e7, 1e7, 1e7, 1e7)
+    master = clamp_pts[0]
+    for p in clamp_pts[1:]:
+        m.beam(master, p, STIFF)
+    bit = (510.0, 437.5, -75.0)
+    m.beam(master, bit, STIFF)
+    u = m.fr.solve([((m.n(bit), d), F)])
+    return abs(float(u[6*m.n(bit) + d]))
+
+def zslide_b_results():
+    out = {}
+    for F in (100.0, 200.0):
+        out[f"{F:g}N"] = {ax: round(zslide_b(F, dd), 4) for dd, ax in enumerate("XYZ")}
+    old = {}
+    for F in (100.0, 200.0):
+        old[f"{F:g}N"] = {ax: round(abs(run(10, tz=10, tv=6, F=F, d=dd)[0]), 4) for dd, ax in enumerate("XYZ")}
+    return dict(bit_mm=[510.0, 437.5, -75.0], zslide_B=out, previous_split_slide=old)
+
+if __name__ == "__main__":
+    _p = Path(__file__).with_name("steel-calcs.json")
+    _data = json.loads(_p.read_text())
+    _data["zslide_B_two_angle"] = zslide_b_results()
+    _p.write_text(json.dumps(_data, indent=2))
+    print("Z slide B", json.dumps(_data["zslide_B_two_angle"]))

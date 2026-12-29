@@ -6,7 +6,21 @@ from matplotlib.patches import Polygon as MPoly, FancyArrowPatch
 from matplotlib.collections import PatchCollection
 
 import os
-PARTS = pickle.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'parts_A.pkl'), 'rb'))
+_here = os.path.dirname(os.path.abspath(__file__))
+_cache = os.path.join(_here, 'parts_A.pkl')
+_root = os.path.dirname(_here)
+_sources = [os.path.join(_root, n) for n in ('build_model.py', 'cad_lib.py', 'parts_drive.py', 'corner3d/corner_geom.py')]
+if not os.path.exists(_cache) or any(os.path.exists(n) and os.path.getmtime(n) > os.path.getmtime(_cache) for n in _sources):
+    import sys
+    if _root not in sys.path:
+        sys.path.insert(0, _root)
+    from build_model import build_router
+    PARTS = build_router('A')['PARTS']
+    with open(_cache, 'wb') as _f:
+        pickle.dump(PARTS, _f)
+else:
+    with open(_cache, 'rb') as _f:
+        PARTS = pickle.load(_f)
 PM = {p['name']: p for p in PARTS}
 
 AX = {'x':0,'y':1,'z':2}

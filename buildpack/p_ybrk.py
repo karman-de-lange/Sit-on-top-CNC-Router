@@ -67,8 +67,8 @@ def page_ybrk(num, total):
         dv(ax, 0, 48, y0-23, '48', ext_from=y0, fs=7.3)
         dv(ax, 0, 25, y1+20, '25', ext_from=y1, right=True, fs=7.3)
         pairs = [
-            (bolts[:2], 'M10×85 — frame corner' if y0 == 0 else 'M10×80 — hold-down end'),
-            (bolts[2:], 'M10×80 — hold-down end' if y0 == 0 else 'M10×85 — frame corner'),
+            (bolts[:2], 'M10×75 — frame corner' if y0 == 0 else 'M10×70 — hold-down end'),
+            (bolts[2:], 'M10×70 — hold-down end' if y0 == 0 else 'M10×75 — frame corner'),
         ]
         for pair, label in pairs:
             mid = (pair[0] + pair[1]) / 2
@@ -100,12 +100,12 @@ def page_ybrk(num, total):
         ('Making and fitting', True),
         ('• Cut 4 × 282. Grind only the 75 mm leg down to 48 mm.', False),
         ('• Drill 4 × Ø10.5 at Z = 25. Relieve the fillet toe locally', False),
-        ('   so each washer sits flat (r13 at M10×85, r10.5 at M10×80).', False),
+        ('   so each washer sits flat (r13 at M10×75, r10.5 at M10×70).', False),
         ('• Tap 2 × M6 in the foot. BF12/BK12 sit directly on the foot,', False),
         ('   2 mm clear of the fillet; bottom stays flush at Z = 0.', False),
         ('• Cut M10 clamp slot 11 wide × 24 long along Y,', False),
         ('   centred at X = −89 (Y = 252 front, Y = 868 rear).', False),
-        ('• Fit 4 × 44 mm 17.1×3.2 crush sleeves inside the Y tube', False),
+        ('• Fit 4 × 44 mm 19×2.0 crush sleeves inside the Y tube', False),
         ('   per angle, one on every M10 bolt.', False),
     ]
     y = 0.95

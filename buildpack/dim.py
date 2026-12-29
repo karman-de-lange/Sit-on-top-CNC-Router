@@ -39,8 +39,10 @@ def dh(ax, x0, x1, y, text, ext_from=None, fs=6.8, color=DIM, above=True, txt_of
         for x in (x0, x1):
             ax.plot([x, x], [ext_from + s*1.0, y + s*2.0], color=color, lw=0.35, zorder=5)
     ax.annotate('', xy=(x0, y), xytext=(x1, y), arrowprops=dict(arrowstyle='<|-|>', color=color, lw=0.55, mutation_scale=5.5, shrinkA=0, shrinkB=0), zorder=5)
-    ax.text((x0+x1)/2, y + (txt_off if above else -txt_off), text, ha='center', va='bottom' if above else 'top', fontsize=fs, color=color, zorder=6,
-            bbox=dict(fc='white', ec='none', pad=0.2, alpha=0.9))
+    import matplotlib.pyplot as plt
+    ax.annotate(text, xy=((x0+x1)/2, y), xytext=(0, 1.8 if above else -1.8), textcoords='offset points',
+                ha='center', va='bottom' if above else 'top', fontsize=fs, color=color, zorder=6, annotation_clip=False,
+                bbox=dict(fc='white', ec='none', pad=0.2, alpha=0.9))
 
 def dv(ax, y0, y1, x, text, ext_from=None, fs=6.8, color=DIM, right=False, txt_off=0.8):
     if ext_from is not None:
@@ -48,8 +50,9 @@ def dv(ax, y0, y1, x, text, ext_from=None, fs=6.8, color=DIM, right=False, txt_o
         for y in (y0, y1):
             ax.plot([ext_from + s*1.0, x + s*2.0], [y, y], color=color, lw=0.35, zorder=5)
     ax.annotate('', xy=(x, y0), xytext=(x, y1), arrowprops=dict(arrowstyle='<|-|>', color=color, lw=0.55, mutation_scale=5.5, shrinkA=0, shrinkB=0), zorder=5)
-    ax.text(x + (txt_off if right else -txt_off), (y0+y1)/2, text, ha='left' if right else 'right', va='center', rotation=90, fontsize=fs, color=color, zorder=6,
-            bbox=dict(fc='white', ec='none', pad=0.2, alpha=0.9))
+    ax.annotate(text, xy=(x, (y0+y1)/2), xytext=(1.8 if right else -1.8, 0), textcoords='offset points',
+                ha='left' if right else 'right', va='center', rotation=90, fontsize=fs, color=color, zorder=6, annotation_clip=False,
+                bbox=dict(fc='white', ec='none', pad=0.2, alpha=0.9))
 
 def ld(ax, xy, xytext, text, fs=6.8, color='#1a1a1a', ha=None):
     if ha is None:

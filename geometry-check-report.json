@@ -1,22 +1,22 @@
 {
   "version": "v4-audited-option-A",
-  "label": "Option A: Monolithic 100x100x8 Angle + 4x M10 Tie Rods + Bolted Outrigger",
-  "parts_count": 236,
+  "label": "Option A: Monolithic 100x75x6 Angle + 4x M10 Tie Rods + Bolted Outrigger",
+  "parts_count": 237,
   "machine_bbox_mm": {
     "min": [
       -100.0,
-      -18.4,
+      -16.4,
       0.0
     ],
     "max": [
       1202.0,
       1252.0,
-      576.0
+      574.0
     ],
     "size": [
       1302.0,
-      1270.4,
-      576.0
+      1268.4,
+      574.0
     ]
   },
   "flush_bottom_ok": true,
@@ -24,15 +24,15 @@
     "X": 920.0,
     "Y": 1020.0
   },
-  "under_gantry_clearance_mm": 88.0,
+  "under_gantry_clearance_mm": 86.0,
   "alignment_check": {
-    "spindle_Y": 433.5,
+    "spindle_Y": 437.5,
     "front_Y_block_Y": 443.5,
-    "spindle_to_front_Y_block_offset_mm": -10.0,
+    "spindle_to_front_Y_block_offset_mm": -6.0,
     "Z_screw_X": 510.0,
     "spindle_X": 510.0,
     "Z_screw_to_spindle_X_offset_mm": 0.0,
-    "Z_motor_Y_behind_spindle_mm": 72.0
+    "Z_motor_Y_behind_spindle_mm": 68.0
   },
   "usable_travel_mm": {
     "Y_minus": 341.8,
@@ -48,12 +48,12 @@
     "bit_tip_min_Z": -75.0
   },
   "mass_kg": {
-    "total": 101.65,
-    "gantry_group": 29.98,
+    "total": 100.16,
+    "gantry_group": 28.34,
     "by_material": {
-      "steel": 74.97,
+      "steel": 73.56,
       "bearing_steel": 16.99,
-      "alu": 1.27,
+      "alu": 1.19,
       "motor": 6.52,
       "pu": 0.03,
       "carbide": 0.02,
@@ -62,9 +62,9 @@
     }
   },
   "intra_group_clashes": [],
-  "thread_engagement_pairs_verified": 50,
+  "thread_engagement_pairs_verified": 58,
   "collisions_27_corners": [],
-  "elapsed_s": 11.76,
+  "elapsed_s": 12.29,
   "combined_angle_check": {
     "angles": [
       {
@@ -229,90 +229,90 @@
       ],
       "hold_down_M10_fasteners_left_front": [
         {
+          "part": "X_carriage_vertical_left_75x6_lower_extension",
+          "xz_clearance_mm": 1.6
+        },
+        {
+          "part": "Z_slide_angle_left_100x75x6_250mm",
+          "xz_clearance_mm": 3.1
+        },
+        {
           "part": "Y_SFU16_nut_housing_left",
-          "xz_clearance_mm": 7.6
+          "xz_clearance_mm": 4.0
         },
         {
           "part": "Y_SFU1605_ballnut_left",
-          "xz_clearance_mm": 9.6
+          "xz_clearance_mm": 6.0
         },
         {
           "part": "Y_nut_drive_4x_M5_bolts_left",
-          "xz_clearance_mm": 14.782
-        },
-        {
-          "part": "Y_HGH20CA_block_left_front",
-          "xz_clearance_mm": 15.297
-        },
-        {
-          "part": "Y_nut_drive_spacer_left_lower_15mm_steel",
-          "xz_clearance_mm": 18.405
+          "xz_clearance_mm": 13.982
         }
       ],
       "hold_down_M10_fasteners_right_front": [
         {
+          "part": "X_carriage_vertical_right_75x6_lower_extension",
+          "xz_clearance_mm": 1.6
+        },
+        {
+          "part": "Z_slide_angle_right_100x75x6_250mm",
+          "xz_clearance_mm": 3.1
+        },
+        {
           "part": "Y_SFU16_nut_housing_right",
-          "xz_clearance_mm": 7.6
+          "xz_clearance_mm": 4.0
         },
         {
           "part": "Y_SFU1605_ballnut_right",
-          "xz_clearance_mm": 9.6
+          "xz_clearance_mm": 6.0
         },
         {
           "part": "Y_nut_drive_4x_M5_bolts_right",
-          "xz_clearance_mm": 14.782
-        },
-        {
-          "part": "Y_HGH20CA_block_right_front",
-          "xz_clearance_mm": 15.297
-        },
-        {
-          "part": "Y_nut_drive_spacer_right_lower_15mm_steel",
-          "xz_clearance_mm": 18.405
+          "xz_clearance_mm": 13.982
         }
       ],
       "hold_down_M10_fasteners_left_rear": [
         {
+          "part": "X_carriage_vertical_left_75x6_lower_extension",
+          "xz_clearance_mm": 1.6
+        },
+        {
           "part": "Y_SFU16_nut_housing_left",
-          "xz_clearance_mm": 7.6
+          "xz_clearance_mm": 4.0
         },
         {
           "part": "Y_SFU1605_ballnut_left",
-          "xz_clearance_mm": 9.6
+          "xz_clearance_mm": 6.0
         },
         {
           "part": "Y_nut_drive_4x_M5_bolts_left",
-          "xz_clearance_mm": 14.782
+          "xz_clearance_mm": 13.982
         },
         {
           "part": "Y_HGH20CA_block_left_rear",
           "xz_clearance_mm": 15.297
-        },
-        {
-          "part": "Y_nut_drive_spacer_left_lower_15mm_steel",
-          "xz_clearance_mm": 18.405
         }
       ],
       "hold_down_M10_fasteners_right_rear": [
         {
+          "part": "X_carriage_vertical_right_75x6_lower_extension",
+          "xz_clearance_mm": 1.6
+        },
+        {
           "part": "Y_SFU16_nut_housing_right",
-          "xz_clearance_mm": 7.6
+          "xz_clearance_mm": 4.0
         },
         {
           "part": "Y_SFU1605_ballnut_right",
-          "xz_clearance_mm": 9.6
+          "xz_clearance_mm": 6.0
         },
         {
           "part": "Y_nut_drive_4x_M5_bolts_right",
-          "xz_clearance_mm": 14.782
+          "xz_clearance_mm": 13.982
         },
         {
           "part": "Y_HGH20CA_block_right_rear",
           "xz_clearance_mm": 15.297
-        },
-        {
-          "part": "Y_nut_drive_spacer_right_lower_15mm_steel",
-          "xz_clearance_mm": 18.405
         }
       ]
     },
@@ -339,13 +339,13 @@
         "fastener_clearances": [
           {
             "end": "front",
-            "hold_down_fasteners_xz_mm": 7.6,
-            "corner_bolts_xz_mm": 5.6
+            "hold_down_fasteners_xz_mm": 4.0,
+            "corner_bolts_xz_mm": 3.0
           },
           {
             "end": "rear",
-            "hold_down_fasteners_xz_mm": 7.6,
-            "corner_bolts_xz_mm": 5.6
+            "hold_down_fasteners_xz_mm": 4.0,
+            "corner_bolts_xz_mm": 3.0
           }
         ]
       },
@@ -371,13 +371,13 @@
         "fastener_clearances": [
           {
             "end": "front",
-            "hold_down_fasteners_xz_mm": 7.6,
-            "corner_bolts_xz_mm": 5.6
+            "hold_down_fasteners_xz_mm": 4.0,
+            "corner_bolts_xz_mm": 3.0
           },
           {
             "end": "rear",
-            "hold_down_fasteners_xz_mm": 7.6,
-            "corner_bolts_xz_mm": 5.6
+            "hold_down_fasteners_xz_mm": 4.0,
+            "corner_bolts_xz_mm": 3.0
           }
         ]
       }
@@ -387,36 +387,36 @@
         "side": "left",
         "backing_strip_bounds_mm": [
           [
-            12.5,
+            15.0,
             50.0,
             41.0
           ],
           [
-            37.5,
+            35.0,
             1070.0,
             47.0
           ]
         ],
         "sleeves": 2,
-        "vertical_gap_backing_to_sleeves_mm": 7.45,
+        "vertical_gap_backing_to_sleeves_mm": 6.47,
         "vertical_gap_backing_to_M10_bolt_mm": 11.0
       },
       {
         "side": "right",
         "backing_strip_bounds_mm": [
           [
-            982.5,
+            985.0,
             50.0,
             41.0
           ],
           [
-            1007.5,
+            1005.0,
             1070.0,
             47.0
           ]
         ],
         "sleeves": 2,
-        "vertical_gap_backing_to_sleeves_mm": 7.45,
+        "vertical_gap_backing_to_sleeves_mm": 6.47,
         "vertical_gap_backing_to_M10_bolt_mm": 11.0
       }
     ]
@@ -426,58 +426,58 @@
       [
         409.5,
         425.5,
-        185.0
+        245.0
       ],
       [
-        471.5,
-        471.5,
-        285.0
+        459.5,
+        500.5,
+        345.0
       ]
     ],
     "bracket_watertight": true,
     "bracket_solids": 1,
     "bracket_clearances_mm": {
-      "Z_rail_backing_bar_left_25x25x250_steel": {
-        "distance_mm": 10.0,
+      "Z_HGH15CA_block_left_lower": {
+        "distance_mm": 70.95,
+        "intersection_mm3": 0.0
+      },
+      "Z_HGH15CA_block_left_upper": {
+        "distance_mm": 6.01,
         "intersection_mm3": 0.0
       },
       "router_endmill_6mm": {
-        "distance_mm": 128.84,
+        "distance_mm": 194.24,
         "intersection_mm3": 0.0
       },
       "router_collet_nut_ER11": {
-        "distance_mm": 111.89,
+        "distance_mm": 177.11,
         "intersection_mm3": 0.0
       },
       "router_spindle_nose": {
-        "distance_mm": 94.59,
+        "distance_mm": 159.84,
         "intersection_mm3": 0.0
       },
       "router_body_65mm_palm_router": {
-        "distance_mm": 17.56,
+        "distance_mm": 43.97,
         "intersection_mm3": 0.0
       },
       "router_top_cap": {
-        "distance_mm": 21.06,
+        "distance_mm": 47.18,
         "intersection_mm3": 0.0
       },
       "router_power_cord_stub": {
-        "distance_mm": 46.08,
+        "distance_mm": 72.16,
         "intersection_mm3": 0.0
       },
-      "router_clamp_65mm_purchased_mount": {
-        "distance_mm": 24.13,
+      "Z_router_strap_75x6_front_bent_ears": {
+        "distance_mm": 71.32,
         "intersection_mm3": 0.0
       },
-      "router_clamp_4x_M6_bolts": {
-        "distance_mm": 31.83,
+      "Z_router_strap_4x_M5x12_bolts": {
+        "distance_mm": 73.61,
         "intersection_mm3": 0.0
       },
-      "Z_slide_lower_100x10_steel": {
-        "contact_allowed": true,
-        "intersection_mm3": 0.0
-      },
-      "Z_slide_upper_100x10_steel": {
+      "Z_slide_angle_left_100x75x6_250mm": {
         "contact_allowed": true,
         "intersection_mm3": 0.0
       }
@@ -488,84 +488,161 @@
       "distance_to_bit_mm": 116.82
     },
     "full_plunge": {
-      "bracket_min_z_mm": 85.0,
-      "laser_assembly_min_z_mm": 65.0,
+      "bracket_min_z_mm": 145.0,
+      "laser_assembly_min_z_mm": 123.0,
       "bit_tip_z_mm": -75.0,
-      "bracket_to_bit_distance_mm": 128.84
+      "bracket_to_bit_distance_mm": 194.24
     },
     "m5_driver_access": [
       {
-        "x": 447.0,
-        "z": 198.0,
-        "blocked_with_laser_fitted": [
-          "laser_module_5W_diode_40x40x120"
-        ],
+        "x": 424.0,
+        "z": 256.0,
+        "blocked_with_laser_fitted": [],
         "blocked_before_fitting_laser": []
       },
       {
-        "x": 447.0,
-        "z": 272.0,
-        "blocked_with_laser_fitted": [
-          "laser_module_5W_diode_40x40x120"
-        ],
+        "x": 424.0,
+        "z": 334.0,
+        "blocked_with_laser_fitted": [],
         "blocked_before_fitting_laser": []
       },
       {
-        "x": 463.0,
-        "z": 198.0,
-        "blocked_with_laser_fitted": [
-          "laser_module_5W_diode_40x40x120"
-        ],
-        "blocked_before_fitting_laser": []
-      },
-      {
-        "x": 463.0,
-        "z": 272.0,
-        "blocked_with_laser_fitted": [
-          "laser_module_5W_diode_40x40x120"
-        ],
+        "x": 424.0,
+        "z": 295.0,
+        "blocked_with_laser_fitted": [],
         "blocked_before_fitting_laser": []
       }
     ],
     "tapped_holes": [
       {
-        "x": 447.0,
-        "z": 198.0,
-        "backing_bar_obstruction_mm3": 0.0,
-        "depth_mm": 10.0,
-        "engagement_mm": 7.5
+        "x": 424.0,
+        "z": 256.0,
+        "tapped_hole_obstruction_mm3": 0.0,
+        "depth_mm": 5.5,
+        "engagement_mm": 5.0
       },
       {
-        "x": 447.0,
-        "z": 272.0,
-        "backing_bar_obstruction_mm3": 0.0,
-        "depth_mm": 10.0,
-        "engagement_mm": 7.5
+        "x": 424.0,
+        "z": 334.0,
+        "tapped_hole_obstruction_mm3": 0.0,
+        "depth_mm": 5.5,
+        "engagement_mm": 5.0
       },
       {
+        "x": 424.0,
+        "z": 295.0,
+        "tapped_hole_obstruction_mm3": 0.0,
+        "depth_mm": 5.5,
+        "engagement_mm": 5.0
+      }
+    ],
+    "z_block_bolt_driver_access": [
+      {
+        "side": "left",
+        "x": 437.0,
+        "z": 121.0,
+        "blocked_by": []
+      },
+      {
+        "side": "left",
+        "x": 437.0,
+        "z": 151.0,
+        "blocked_by": []
+      },
+      {
+        "side": "left",
         "x": 463.0,
-        "z": 198.0,
-        "backing_bar_obstruction_mm3": 0.0,
-        "depth_mm": 10.0,
-        "engagement_mm": 7.5
+        "z": 121.0,
+        "blocked_by": []
       },
       {
+        "side": "left",
         "x": 463.0,
-        "z": 272.0,
-        "backing_bar_obstruction_mm3": 0.0,
-        "depth_mm": 10.0,
-        "engagement_mm": 7.5
+        "z": 151.0,
+        "blocked_by": []
+      },
+      {
+        "side": "left",
+        "x": 437.0,
+        "z": 199.0,
+        "blocked_by": []
+      },
+      {
+        "side": "left",
+        "x": 437.0,
+        "z": 229.0,
+        "blocked_by": []
+      },
+      {
+        "side": "left",
+        "x": 463.0,
+        "z": 199.0,
+        "blocked_by": []
+      },
+      {
+        "side": "left",
+        "x": 463.0,
+        "z": 229.0,
+        "blocked_by": []
+      },
+      {
+        "side": "right",
+        "x": 557.0,
+        "z": 121.0,
+        "blocked_by": []
+      },
+      {
+        "side": "right",
+        "x": 557.0,
+        "z": 151.0,
+        "blocked_by": []
+      },
+      {
+        "side": "right",
+        "x": 583.0,
+        "z": 121.0,
+        "blocked_by": []
+      },
+      {
+        "side": "right",
+        "x": 583.0,
+        "z": 151.0,
+        "blocked_by": []
+      },
+      {
+        "side": "right",
+        "x": 557.0,
+        "z": 199.0,
+        "blocked_by": []
+      },
+      {
+        "side": "right",
+        "x": 557.0,
+        "z": 229.0,
+        "blocked_by": []
+      },
+      {
+        "side": "right",
+        "x": 583.0,
+        "z": 199.0,
+        "blocked_by": []
+      },
+      {
+        "side": "right",
+        "x": 583.0,
+        "z": 229.0,
+        "blocked_by": []
       }
     ],
     "laser_m4_driver_access": [
       {
-        "y": 440.0,
-        "z": 215.0,
+        "y": 449.5,
+        "z": 273.0,
         "blocked_by": []
       },
       {
-        "y": 440.0,
-        "z": 255.0,
+        "y": 449.5,
+        "z": 313.0,
         "blocked_by": []
       }
     ],

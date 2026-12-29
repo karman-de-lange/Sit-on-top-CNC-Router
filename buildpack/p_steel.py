@@ -17,12 +17,12 @@ def load():
  return json.load(open(os.path.join(ROOT,'steel-calcs.json')))
 
 def page_steel(num,total):
- d=load();ch=d['mixed']['X8_V8_Z10']
+ d=load();ch=d['mixed']['X10_V6_Z10']
  fig=new_page('Steel Carriage and Z Slide — Thickness Calculations',
  'Full plunge, bit at Z = −75. Deflections in mm. Full calculations are in rebuild-notes.md.',num,total)
  rows=[]
  cases=[(f'{t} / {t}'+(' *' if int(t)<6 else ''),v) for t,v in d['thickness'].items()]
- cases += [('6 / 10',d['mixed']['X6_V6_Z10']),('8 / 10 — BUILD',ch)]
+ cases += [('8 / 6 / 8',d['mixed']['X8_V6_Z8']),('10 / 6 / 10 — previous',ch)]
  for label,v in cases:
   r=v['result'];m=v['mass']
   row=[label,f"{m['x']:.2f}",f"{m['z']:.2f}",f"{r['Y']['xcarriage']:.4f}",f"{r['Y']['zslide']:.4f}",
@@ -31,7 +31,7 @@ def page_steel(num,total):
   rows.append(row)
  table(fig,[.03,.59,.94,.32],
  ['X / Z (mm)','X kg','Z kg','Y: carriage @200','Y: slide @200','Y total @100','Y total @200','X total @200','Z total @200','Total kg'],
- rows,[.13,.075,.075,.13,.115,.105,.105,.09,.09,.085],fs=7.2,title='COMBINED 3D BEAM MODEL — deflection at bit for 100 N or 200 N')
+ rows,[.13,.075,.075,.13,.115,.105,.105,.09,.09,.085],fs=7.2,title='EARLIER STUDY — split 100×10 Z slide bars (superseded by Z slide B below)')
  fig.text(.03,.57,'* Not stocked as 100 mm flat bar. Steel & Pipes 100 mm flat: 6, 8, 10, 12, 20 and 25 mm. Columns give gross mass of the carriage and Z slide members.',fontsize=7,color='#333')
 
  block(fig,.03,.535,'LOCAL BENDING AND TWISTING',[
@@ -52,28 +52,38 @@ def page_steel(num,total):
 
  fig.text(.515,.55,'',fontsize=1)
  # Place heading independently above right table by using matching spacing.
- block(fig,.03,.335,'COMBINED MODEL AT THE BIT',[
- 'At full plunge, bit lever ≈ 138 + 75 = 213 mm below lower Z blocks.',
- '8 / 10 mm at 200 N in Y: 0.0133 (carriage) + 0.0506 (Z slide)',
- '= 0.0639 mm. At 100 N: 0.0319 mm.',
- 'Router weight, 1.8 × 9.81 = 17.66 N, adds about 0.0020 mm in Y.',
- 'Split 10 mm Z slide: 0.0639 mm; solid 10 mm plate: 0.0586 mm.',
+ zb=d['zslide_B_two_angle']; b100=zb['zslide_B']['100N']; b200=zb['zslide_B']['200N']
+ o100=zb['previous_split_slide']['100N']; o200=zb['previous_split_slide']['200N']
+ rows=[]
+ for name,data in [('Z slide B (BUILD), ',zb['zslide_B']),('Previous split slide, ',zb['previous_split_slide'])]:
+  for force in ('100N','200N'):
+   vals=[name+force.replace('N',' N')]+[f"{data[force][ax]:.4f}" for ax in 'XYZ']
+   if name.startswith('Z slide B'): vals=[(x,'#1d6b2f') for x in vals]
+   rows.append(vals)
+ fig.text(.515,.310,'Z SLIDE B — DEFLECTION AT THE BIT (mm)',fontsize=9.2,fontweight='bold',color=NAVY,va='top')
+ table(fig,[.515,.175,.455,.12],['Load at the bit','X (mm)','Y (mm)','Z (mm)'],rows,[.46,.18,.18,.18],fs=7.2)
+
+ block(fig,.03,.30,'Z SLIDE B MODEL',[ 
+ 'Beam model of the two angles, strap and ties on the X carriage; bit at (510, 437.5, −75).',
+ f"Y at 100 N: {b100['Y']:.4f} mm (previous split slide {o100['Y']:.4f} mm).",
+ f"Z at 100 N: {b100['Z']:.4f} mm (previous {o100['Z']:.4f} mm). B is less stiff in Z,",
+ 'while Y and X deflection are lower than with the previous split slide.',
+ 'Y stays within the 0.05 mm target up to about 135 N.',
  'Excludes flex of gantry beam, guides, bearings, screws and router.',
- 'M5 tapped through 8 mm: π × 5 × 8 × 0.5 × 141 MPa = 8859 N.',
- 'Right table: tapped steel strips; a bolt with a nut uses the full nut.',
- 'Counterbores: 3.5 mm in 8 mm leaves 4.5 mm; in 6 mm leaves 2.5 mm.',
- 'Relief pockets: 4.2 mm deep; in 8 mm leaves 3.8 mm.',
  ],fs=7.3,step=.025)
 
- block(fig,.515,.30,'STEEL MASS',[
- 'X: 83 050 mm² × 8 × 7.85×10⁻⁶ = 5.216 kg',
- 'Z: 2 × 100 × 145 × 10 × 7.85×10⁻⁶ = 2.277 kg',
- ],fs=7.3,step=.026)
+ block(fig,.515,.163,'STEEL MASS',[
+ 'X carriage including 2 lower extensions and 4 spacers: 7.964 kg',
+ 'Z slide B: 2×100×75×6×250 angles = 4.037 kg',
+ 'Z slide B with 75×6 strap and two ties: 4.521 kg',
+ 'Previous Z slide + backing stacks: about 5.6 kg.',
+ ],fs=7.3,step=.024)
 
- ax=fig.add_axes([.515,.065,.455,.145]);ax.axis('off')
+ ax=fig.add_axes([.03,.040,.46,.085]);ax.axis('off')
  ax.add_patch(plt.Rectangle((0,0),1,1,fc='#eef6ee',ec='#8eae8e',lw=.6,transform=ax.transAxes))
- ax.text(.03,.88,'BUILD: 8 mm X carriage + 10 mm Z slide',fontsize=9.5,fontweight='bold',color='#1d6b2f',va='top')
- ax.text(.03,.64,'Within 0.05 mm up to about 157 N in Y.\nNo compared thickness from 4 to 10 mm meets 0.05 mm at 200 N;\n10 mm throughout gives 0.0588 mm. The mix saves 1.30 kg.',fontsize=7.5,va='top',linespacing=1.4)
+ ax.text(.03,.86,'BUILD: Z slide B — own 100×75×6 angles + own 75×6',fontsize=9,fontweight='bold',color='#1d6b2f',va='top')
+ ax.text(.03,.48,'No purchased router mount, no 100×10 Z bars, no backing stacks.\n'
+'100×10 is used only for the two X carriage bars.',fontsize=7.3,va='top',linespacing=1.4)
  return fig
 
 def page_drive(num,total):
@@ -86,7 +96,8 @@ def page_drive(num,total):
   if p['group'] in ('xcar','zslide'):
    ps.append(p)
    if n.startswith('X_carriage_vertical'):colors[n]=[70,120,170,255]
-   elif n.startswith(('X_carriage_horizontal','Z_slide_')):colors[n]=[160,168,178,255]
+   elif n.startswith('X_carriage_horizontal'):colors[n]=[160,168,178,255]
+   elif n.startswith(('Z_slide_angle','Z_router_strap_75','Z_lower_tie_75','Z_upper_tie_nut')):colors[n]=[222,184,60,255]
    elif n.startswith('Z_rail_backing'):colors[n]=[205,145,65,255]
  # Two isometric views.
  for i,(az,title) in enumerate([(-55,'FRONT-LEFT ISOMETRIC'),(125,'REAR-RIGHT ISOMETRIC')]):

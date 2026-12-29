@@ -84,7 +84,7 @@ for side in ("left", "right"):
 
 internal = []
 for side in ("left", "right"):
-    st = B[f"Y_rail_internal_backing_strip_{side}_25x6_steel"]["mesh"]
+    st = B[f"Y_rail_internal_backing_strip_{side}_20x6_steel"]["mesh"]
     sleeves = [n for n in B if (n.startswith("corner_") and n.endswith("") and f"_{side}_sleeve_16x3_Y_tube" in n)
                or n.startswith(f"hold_down_sleeves_{side}_")]
     internal.append(dict(side=side, backing_strip_bounds_mm=st.bounds.round(2).tolist(),

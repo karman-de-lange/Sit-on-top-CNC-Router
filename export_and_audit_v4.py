@@ -9,7 +9,7 @@ OPT_DIR = os.path.join(OUT, "gantry-options")
 os.makedirs(OPT_DIR, exist_ok=True)
 
 OPT_META = {
-    "A": ("gantry-option-A-angle-tierods.glb", "Option A: Monolithic 100x100x8 Angle + 4x M10 Tie Rods + Bolted Outrigger"),
+    "A": ("gantry-option-A-angle-tierods.glb", "Option A: Monolithic 100x75x6 Angle + 4x M10 Tie Rods + Bolted Outrigger"),
     "B": ("gantry-option-B-beam-on-risers.glb", "Option B: Beam-on-Top Saddle + Vertical M10 Through-Bolts/Crush Sleeves"),
     "C": ("gantry-option-C-deep-plate-tierods.glb", "Option C: Deep 10 mm Side Plate + Twin 100x75x6 Cleats + 4x M10 Tie Rods"),
 }
@@ -70,11 +70,23 @@ def is_thread_engagement(n1, n2):
         return True
     # Bolts into tapped backing strips, tapped brackets, tapped blocks, tapped nut housings, tapped clamp/plate
     tapped_targets = ("backing_strip", "backing_plate", "backing_bar", "HGH20CA_block", "HGH15CA_block",
-                      "nut_housing", "screw_bracket", "router_clamp", "Z_slide_plate", "deep_side_plate")
+                      "nut_housing", "screw_bracket", "router_clamp", "Z_slide_plate", "deep_side_plate",
+                      "gantry_monolithic_upright")
     if any(t in b for t in tapped_targets):
         # Verify same region/axis
-        if ("Y_HGR20_rail" in a and "Y_rail_internal_backing_strip" in b) or            ("X_HGR20_rail" in a and "X_rail_internal_backing_strip" in b) or            ("X_BF12_BK12" in a and "internal_backing_plate" in b) or            ("Y_BF12" in a and "Y_screw_bracket" in b) or            ("Y_BK12" in a and "Y_screw_bracket" in b) or            ("Y_block" in a and "Y_HGH20CA_block" in b) or            ("X_carriage_plate_16x" in a and "X_HGH20CA_block" in b) or            ("Z_blocks_16x" in a and "Z_HGH15CA_block" in b) or            ("Z_HGR15_rail" in a and "Z_rail_backing_bar" in b) or            ("Z_backing_bars" in a and "Z_rail_backing_bar" in b) or            ("nut_drive" in a and "Y_SFU16_nut_housing" in b) or            ("X_nut_housing" in a and "X_SFU16_nut_housing" in b) or            ("Z_nut_housing" in a and "Z_SFU16_nut_housing" in b) or            ("router_clamp" in a and "router_clamp" in b) or            ("laser_bracket" in a and "Z_rail_backing_bar" in b) or            ("gantry_cleats" in a and "gantry_deep_side_plate" in b):
+        if ("Y_HGR20_rail" in a and "Y_rail_internal_backing_strip" in b) or            ("X_HGR20_rail" in a and "X_rail_internal_backing_strip" in b) or            ("X_BF12_BK12" in a and "internal_backing_plate" in b) or            ("Y_BF12" in a and "Y_screw_bracket" in b) or            ("Y_BK12" in a and "Y_screw_bracket" in b) or            ("Y_block" in a and "Y_HGH20CA_block" in b) or            ("X_carriage_plate_16x" in a and "X_HGH20CA_block" in b) or            ("Z_blocks_16x" in a and "Z_HGH15CA_block" in b) or            ("Z_HGR15_rail" in a and "Z_rail_backing_bar" in b) or            ("Z_backing_bars" in a and "Z_rail_backing_bar" in b) or            ("nut_drive" in a and "Y_SFU16_nut_housing" in b) or            ("X_nut_housing" in a and "X_SFU16_nut_housing" in b) or            ("Z_nut_housing" in a and "Z_SFU16_nut_housing" in b) or            ("router_clamp" in a and "router_clamp" in b) or            ("laser_bracket" in a and "Z_rail_backing_bar" in b) or            ("gantry_cleats" in a and "gantry_deep_side_plate" in b) or ("gantry_rear_shear_stop_M6_bolts" in a and "gantry_monolithic_upright" in b):
             return True
+    # Z slide B: bolts tapping into the carriage verticals / horizontal bars, the angle legs, ties and strap
+    if a.startswith("Z_rail_8x_M4x16") and (b.startswith("X_carriage_vertical_") or b.startswith("X_carriage_horizontal_") or b.endswith("lower_extension")):
+        return True
+    if a.startswith("Z_blocks_16x_M4x12") and "HGH15CA_block" in b:
+        return True
+    if a.startswith(("Z_router_strap_4x", "laser_bracket_3x")) and b.startswith("Z_slide_angle_"):
+        return True
+    if a.startswith("Z_lower_tie_2x") and b.startswith("Z_lower_tie_75x6"):
+        return True
+    if a.startswith("Z_upper_tie_4x") and b.startswith("Z_upper_tie_nut_bridge"):
+        return True
     return False
 
 def compute_limits(B, option):
@@ -92,8 +104,8 @@ def compute_limits(B, option):
     x_car = next(v for k,v in B.items() if k.startswith("X_carriage_horizontal_lower_"))["mesh"].bounds
     if option == "A":
         # Option A horizontal leg reaches X=92 (Z=80..88), and X carriage bottom is Z=78, Y=536.5..546.5!
-        fl_foot = B["gantry_monolithic_upright_left_100x100x8_angle"]["mesh"].bounds
-        fr_foot = B["gantry_monolithic_upright_right_100x100x8_angle"]["mesh"].bounds
+        fl_foot = B["gantry_monolithic_upright_left_100x75x6_angle"]["mesh"].bounds
+        fr_foot = B["gantry_monolithic_upright_right_100x75x6_angle"]["mesh"].bounds
         # Note: Option A horizontal leg is X=0..92 at Z=80..88; X carriage plate spans Y=536.5..546.5, Z=78..260!
         # Let's check actual horizontal clearance to foot/upright at Z>=78
         # Front of Option A horizontal leg (Y < 590) is trimmed to X=52 (right: 968) for full X travel!
@@ -108,11 +120,13 @@ def compute_limits(B, option):
         x_minus = min(float(x_lb[0, 0] - x_rail[0, 0]), float(x_lb[0, 0] - x_bf[1, 0]) - 2.0, float(x_car[0, 0] - fl_x1) - 2.0)
         x_plus = min(float(x_rail[1, 0] - x_rb[1, 0]), float(x_bk[0, 0] - x_rb[1, 0]) - 2.0, float(fr_x0 - x_car[1, 0]) - 2.0)
 
+    # Z slide B: rails are fixed on the X carriage (lowered 100 mm); the blocks ride with the slide.
+    # Down travel ends when the lower block reaches the bottom of the rail; up travel ends at the rail top.
     z_rail = B["Z_HGR15_rail_left_250mm"]["mesh"].bounds
     z_ub = B["Z_HGH15CA_block_left_upper"]["mesh"].bounds
     z_lb = B["Z_HGH15CA_block_left_lower"]["mesh"].bounds
-    z_minus_rail = float(z_rail[1, 2] - z_ub[1, 2])
-    z_plus_rail = float(z_lb[0, 2] - z_rail[0, 2])
+    z_minus_rail = float(z_lb[0, 2] - z_rail[0, 2])
+    z_plus_rail = float(z_rail[1, 2] - z_ub[1, 2])
     z_nh = B["Z_SFU16_nut_housing"]["mesh"].bounds
     z_bf = B["Z_BF12_floating_support"]["mesh"].bounds
     z_minus = min(z_minus_rail, float(z_nh[0, 2] - z_bf[1, 2]) - 2.0)

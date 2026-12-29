@@ -14,7 +14,7 @@ def page_frame(num, total):
     viewlabel(ax, 'PLAN — frame from above (X →, Y ↑)')
     names = ['frame_Y_side_tube_left_50x50x3_L1120','frame_Y_side_tube_right_50x50x3_L1120','frame_front_cross_tube_50x50x3_L920','frame_rear_cross_tube_50x50x3_L920']
     fill(ax, outline(names, 'x', 'y'), fc='#c9ced6')
-    fill(ax, outline(['Y_rail_internal_backing_strip_left_25x6_steel','Y_rail_internal_backing_strip_right_25x6_steel'], 'x', 'y'), fc='#d9c39a')
+    fill(ax, outline(['Y_rail_internal_backing_strip_left_20x6_steel','Y_rail_internal_backing_strip_right_20x6_steel'], 'x', 'y'), fc='#d9c39a')
     for x in (25, 995):
         for y in YRAIL:
             ax.add_patch(plt.Circle((x, y), 2.75, fc='white', ec='k', lw=0.4, zorder=3))
@@ -30,12 +30,12 @@ def page_frame(num, total):
     dh(ax, 50, 970, 560, '920 inside', fs=6.5)
     dv(ax, 0, 1120, -120, '1120', ext_from=0)
     dv(ax, 50, 1070, 1100, '1020 inside', ext_from=1020, right=True)
-    ld(ax, (25, 500), (-185, 560), 'Y rail holes Ø5.5\n17× per side, pitch 60\nfrom Y = 80', fs=6.3)
-    ld(ax, (25, 300), (-185, 250), 'Backing strip 25×6\ninside tube (tan)', fs=6.3)
-    ld(ax, (995, 883), (1040, 760), 'Blue ticks: Ø10.5 M10\nthrough-holes in side walls', fs=6.3)
+    ld(ax, (25, 650), (150, 760), 'Y rail holes Ø5.5\n17× per side, pitch 60\nfrom Y = 80', fs=6.3)
+    ld(ax, (25, 300), (150, 300), 'Backing strip 20×6\ninside tube (tan)', fs=6.3)
+    ld(ax, (995, 883), (600, 930), 'Blue ticks: Ø10.5 M10\nthrough-holes in side walls', fs=6.3)
     ld(ax, (76, 25), (-185, -20), 'Cross tube: Ø10.5 at\nX = 76, 108, 912, 944', fs=6.3)
     note(ax, 510, 1180, 'REAR', fs=7, ha='center', weight='bold', color='#555')
-    note(ax, 510, -30, 'FRONT', fs=7, ha='center', weight='bold', color='#555')
+    note(ax, 510, 125, 'FRONT', fs=7, ha='center', weight='bold', color='#555')
 
     # ---- Y tube side view (outside face)
     ax = fig.add_axes([0.55, 0.66, 0.43, 0.25]); clean(ax)
@@ -48,7 +48,7 @@ def page_frame(num, total):
     dh(ax, 0, 1120, -112, '1120', ext_from=0, fs=6.5, above=False)
     dv(ax, 0, 50, -35, '50', ext_from=0)
     dv(ax, 0, 25, 1150, '25', ext_from=1120, right=True)
-    ld(ax, (237, 30), (420, 80), '8× Ø10.5 through both side walls, Z = 25 (M10 bolts + 17.1×3.2 sleeves)', fs=6.3)
+    ld(ax, (237, 30), (420, 80), '8× Ø10.5 through both side walls, Z = 25 (M10 bolts + 19×2.0 sleeves)', fs=6.3)
 
     # ---- Y tube top view
     ax = fig.add_axes([0.55, 0.37, 0.43, 0.24]); clean(ax)
@@ -81,11 +81,11 @@ def page_frame(num, total):
         ('• Cut 2× Y tubes 1120 and 2× cross tubes 920. Cut ends square — the corners', False),
         ('   are located by the tube ends butting against each other.', False),
         ('• Side-wall holes Ø10.5 go right through both walls of the tube, on the', False),
-        ('   centre line Z = 25. Put a 17.1×3.2 sleeve (44 long) inside at each hole.', False),
+        ('   centre line Z = 25. Put a 19×2.0 sleeve (44 long) inside at each hole.', False),
         ('• Y tube side holes, from the front end. Front combined angle: 104, 132, 237,', False),
         ('   267. Rear combined angle: 853, 883, 988, 1016.', False),
         ('• Top-face rail holes Ø5.5 are clearance only; the M5 thread is in the', False),
-        ('   25×6 backing strip inside the tube.', False),
+        ('   20×6 backing strip inside the tube.', False),
         ('• Drill the strips and tubes together or from one template so the 17 holes', False),
         ('   line up (see backing-strip page).', False),
     ]

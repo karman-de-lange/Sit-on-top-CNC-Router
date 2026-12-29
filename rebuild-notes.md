@@ -1,10 +1,105 @@
 # Open-Bottom CNC Router — v4 Audited Bolted Rebuild Notes
 
-**Revision:** 29 December 2026 — all fabricated parts in steel; combined Y screw and hold-down angles retained; one-piece bolted laser angle bracket.  
+**Revision:** 29 December 2026 — Z slide B with two bolted 100×75×6 angles; all fabricated parts in steel; combined Y screw and hold-down angles retained; one-piece bolted laser angle bracket.  
 **Backup before combining the angles:** previous v4 model saved locally as `cnc-backup-v4-pre-merged-angles`.  
-**Main rebuilt model (Option A):** `/workspace/cnc-router-600x900/open-bottom-cnc-router.glb`  
-**All 3 gantry variants:** `/workspace/cnc-router-600x900/gantry-options/`  
+**Main rebuilt model (Option A):** `open-bottom-cnc-router.glb`  
+**All 3 gantry variants:** `gantry-options/`  
 **Verification:** 0 intra-group mesh clashes, 0 inter-group collisions across all 27 travel corners, flush bottom (`min Z = 0.0 mm`) across **all 3 options**.
+
+---
+
+## Current Design: Z Slide B — 29 December 2026
+
+Z slide B is now the main build. The 16-page build pack is `cnc-router-v4-build-pack.pdf`. Earlier sections below describe previous revisions; section 4 contains the current steel shopping list.
+
+### Layout and fasteners
+- Two owned **100×75×6 mm angles, 250 mm long**, form the Z slide. The 75 mm back legs run outward and bolt directly to the four front-facing HGH15CA Z blocks. The 100 mm legs run forward on either side of the router, 65 mm apart. These legs are used at their full 100 mm length; an earlier B model had them 1.5 mm too long (101.5 mm), which is now corrected. The toes stop 1.5 mm short of the front strap, and the bent strap ears bridge that gap.
+- The two 250 mm HGR15 Z rails are fixed to the X carriage verticals, 120 mm apart and 100 mm lower than before (Z = 2.5 … 252.5 mm). The four Z blocks move with the slide. Travel remains 100 mm and the bit remains at Y = 437.5 mm.
+- Z rails: **8× M4×16**, tapped into the carriage. Rail holes are 4 mm below the centred pattern, at Z = 33.5, 93.5, 153.5 and 213.5 mm.
+- Two owned **75×6 lower extensions**, 49 mm long, support the rails down to Z = 2 mm. The outer 6 mm is removed (69 mm wide) to clear the hold-down bolt heads. The lowest rail bolt on each side holds its extension.
+- Z blocks: **8× M4×12 socket cap** on the outer holes and **8× M4×10 low-head** on the inner holes, counterbored 2.5 mm beside the angle root fillet.
+- Owned **75×6 mm front strap**: 169 mm developed length, trimmed to 38 mm wide, with 90° bent ears. It clamps the 65 mm router between the forward legs with **4× M5×12**. No purchased router mount is needed.
+- Owned 75×6 ties, both 65 mm long: lower tie 20 mm wide behind the router (2× M5×16); upper tie 46 mm wide carries the Z nut housing (4× M5×16 into the tie, plus 4× M5×16 low-head for the nut housing).
+- The Z ballscrew, supports and motor remain centred on the X carriage spine.
+- The one-piece laser bracket (100 mm of owned 100×75×6 angle) bolts to the left Z angle's back leg with **3× M5×10 low-head**.
+- Removed: the two 100×10 Z slide bars, the 75×15 + 75×6 Z backing stacks and the purchased router mount. All joints remain bolted.
+
+### Results
+Deflection at the bit at full plunge, (510, 437.5, −75) mm, from `steel-calcs.json`:
+
+| Load | Z slide B: X | Y | Z | Previous split slide: X | Y | Z |
+|---|---:|---:|---:|---:|---:|---:|
+| 100 N | 0.0027 mm | 0.0370 mm | 0.0111 mm | 0.0032 mm | 0.0415 mm | 0.0039 mm |
+| 200 N | 0.0054 mm | 0.0740 mm | 0.0222 mm | 0.0064 mm | 0.0830 mm | 0.0078 mm |
+
+B is stiffer in X and Y and less stiff in Z. Y reaches 0.05 mm at about 0.05 / 0.0370 × 100 = **135 N**. The beam model excludes flex of the gantry beam, guides, bearings, screws and router.
+
+- **Mass:** 100.16 kg total, 237 modelled parts. Groups: frame 47.152 kg, gantry 28.340 kg, X carriage 15.603 kg, Z slide 9.059 kg. The two Z angles are 4.037 kg; with strap and ties, 4.521 kg.
+- **Audit:** 0 intra-group clashes, 58 verified thread-engagement pairs, 0 collisions at all 27 travel corners, all recorded tool-access checks clear, flush bottom at Z = 0. Usable travel 682 × 738.5 × 100 mm.
+- **Drives** (200 N cutting force, 1 m/s²):
+  - X: 24.663 kg moving; 0.273 N·m required vs 1.5 N·m; **5.50×**.
+  - Y: 53.003 kg moving; 60% of load on one motor; 0.211 N·m required vs 1.5 N·m; **7.09×**.
+  - Z: 9.059 kg moving; 317.93 N → 0.300 N·m required vs 2.2 N·m; **7.33×**.
+- **Steel:** still four bought sizes, one full 6 m length each, R2,036.74 total. 100×10 is used only for the two 230 mm X carriage bars. 20×6 is still required for the four X/Y rail backing strips and two gantry shear stops.
+
+### Details to review before cutting
+- The six M5 bolts holding the upper and lower Z ties are tapped into the ends of 6 mm thick flat bar. With a 4.2 mm tap drill, only about (6 − 4.2) / 2 = 0.9 mm of steel remains on each side.
+- The 5.5 mm holes in the 38 mm wide X carriage spacers are centred 3 mm from the edges, leaving only 0.25 mm of material to the edge.
+
+---
+
+## Stock Consolidation to 4 Bought 6 m Sizes — historical — 29 December 2026
+
+Suppliers sell full 6 m lengths and full sheets only, never cut offcuts. The earlier v4 steel conversion listed 11 separate bought sizes (including 0.1–0.65 m pieces and a 4 mm plate offcut). Option A has now been consolidated to **4 bought stock sizes** (1 × 6 m length each) plus the owner's existing stock (`100×50×2` RHS, `100×75×6` angle, `75×6` flat, `75×15` flat), with **zero sheet/plate**, **zero lengthwise bar ripping**, and **zero welding**. Options B and C were left as-is.
+
+### Design changes made for consolidation
+- **Gantry A uprights:** Switched from bought `100×100×8` equal angle (saved a R1,576 full 6 m length) to owned `100×75×6` angle (`100 mm` vertical leg, `75 mm` horizontal leg, `r1 = 10 mm`). Rear 4 Y-block bolts use `M5×12` DIN 7991 countersunk screws flush under the beam (`3.2 mm` shoulder left in `6 mm` steel). Rear shear stops are cut from bought `20×6` flat (`2×52 mm`) and fastened with `2× M6×12` tapped directly into the `6 mm` horizontal leg (flush at `Z = 80`, clearing the rear Y-block).
+- **X carriage & Z slide:** Both X carriage horizontal bars (`2×230 mm`) and both Z slide bars (`2×211 mm`) come from one 6 m length of **`100×10` flat** (eliminating `100×8`, `80×8`, `70×8`, `40×8`). The three X carriage vertical members (`2×202 mm` sides at `X = 395..470, 550..625` and `1×407 mm` spine at `472.5..547.5`) come from owned **`75×6` flat**. All 16 X-block M5 bolts now clamp through both the `75×6` vertical and `100×10` horizontal bars; tie bolts are `8× M5×20` low-head.
+- **Z rail backing bars & Z nut packing eliminated:** Required backing thickness behind HGR15 rails is `21.0 mm` (`XC_FRONT - 24` minus `ZS_Y - 20`). Stacking owned **`75×15`** (rail side, tapped M4 & M5) + owned **`75×6`** (spacer, M5 clearance) gives **`15 + 6 = 21.0 mm` exact** — eliminating both the `25×25` square bar and the `4 mm` Z-nut packing plate. Placed at `X = 404.5..479.5` and `540.5..615.5` (`ZRAIL_X = 450, 570`), they clear Z BF12 (`480..540`), Z nut (`484..536`), and flipped Y-tube corner M10×75 / hold-down M10×70 hex heads (heads inside, nylocs outside) with zero notching or ripping.
+- **Internal rail backing strips & X BF12/BK12 plates:** All 4 rail backing strips (2× Y `1020 mm` + 2× X `1012 mm`) come from one 6 m length of **`20×6` flat** (`7.5` full M5 threads, `7.5 mm` side edge distance; eliminates `25×6`). X BF12/BK12 internal plates (`2× 28×60×6`) come from owned **`75×6` flat** (eliminates `60×6`).
+- **Corner outer cheeks P3:** Switched from `8×50×74` to `6×50×75` cut straight from owned **`75×6` flat** (`4×50 mm`).
+- **Anti-crush sleeves:** Switched from `17.1×3.2` 10 NB SCH80 seamless pipe (`R1,128.84` per 6 m) to **`19×2.0` round structural tube** (`TR_CHT1_0148`, `R112.95` per 6 m — 10× cheaper, `107.1 mm²` cross-section, `25.2 kN` yield vs ~17.5 kN M10 preload at 35 N·m, `6.47 mm` clear below the Y-rail backing strip).
+
+### Updated stiffness, drive, mass & clash results
+- **Bit deflection (`steel_calcs.py`, full plunge, `100×10` X & Z + `75×6` X vert + `75×15+75×6` Z backing):**
+  - At **100 N**: `X = 0.0032 mm`, **`Y = 0.0415 mm`**, `Z = 0.0039 mm` (within `0.05 mm` target; up slightly from `0.032 mm` on the earlier 11-size 8/10 design because Z-rail spacing widened from 110 to 120 mm).
+  - At **200 N**: `X = 0.0064 mm`, **`Y = 0.0830 mm`**, `Z = 0.0078 mm`. Router weight sag: `Y = 0.0021 mm`, `Z = -0.0007 mm`.
+- **Drive check (`drive_calcs.py`, 200 N cut + 1 m/s² accel):**
+  - **Z (`13.54 kg`):** `0.343 N·m` required vs `2.2 N·m` -> **SF = 6.41×**
+  - **X (`29.23 kg`):** `0.279 N·m` required vs `1.5 N·m` -> **SF = 5.38×**
+  - **Y (`57.57 kg`, 60% on one motor):** `0.215 N·m` required vs `1.5 N·m` -> **SF = 6.97×**
+- **Mass & clash audit (`export_and_audit_v4.py`):** **104.72 kg** total (`frame 47.15 + gantry 28.34 + xcar 15.69 + zslide 13.54 kg`), **237 parts**, **0 intra-group clashes** (52 verified thread-engagement pairs), **0 collisions across all 27 travel corners**, flush bottom `Z = 0.0 mm`, exact usable travel **`682.0 × 738.5 × 100.0 mm`**. Both `check_merged_angles.py` and `check_laser_bracket.py` passed with 0 clashes.
+
+### Trade-offs (what got slightly worse)
+- Total mass rose **+3.07 kg** (`101.65 -> 104.72 kg`), mostly in the Z slide (`+4.4 kg` from the 75 mm wide owned `75×15+75×6` backing stacks and wider `211 mm` Z slide), partially offset by `-1.64 kg` saved on the `100×75×6` gantry uprights.
+- Bit Y-deflection at 100 N rose from `0.032 mm` to `0.0415 mm` (still inside the `0.05 mm` target).
+- Under-gantry clearance dropped 2 mm (`88 -> 86 mm`) due to the 6 mm upright foot.
+- Y-tube corner & hold-down M10 bolts must be fitted with hex heads on the inside and nylocs on the outside (`1.1 mm` clearance to Z slide at extreme `-X/-Z`, `3–4 mm` clearance to Y ballnut outside).
+
+---
+
+## Twin-Angle Box Gantry Concept Evaluation (2 × 100×75×6 Bolted Toe-to-Toe vs 100×50×2 RHS)
+
+Concept evaluated: replacing the `100×50×2` RHS gantry beam (and its tie-rod uprights) with two owned `100×75×6` angles bolted toe-to-toe to form a closed `100 × 75 × 6 mm` box, bolting the ends down onto the Y blocks, and sitting the router in the corner of one angle.
+
+### Worked section properties (1,020 mm span, mild steel E = 200 GPa, G = 77 GPa)
+
+| Metric | Current `100×50×2` RHS | 2× `100×75×6` welded closed box (ideal) | 2× `100×75×6` bolted without shear-locked seams (open) |
+|---|---:|---:|---:|
+| Cross-sectional area `A` | `584 mm²` | `2,028 mm²` | `2,028 mm²` |
+| Beam mass (`1.02 m`) | **`4.68 kg`** | **`16.24 kg`** (+11.56 kg) | **`16.24 kg`** (+11.56 kg) |
+| Vertical bending `I_z` | `77.5 cm⁴` | `267.2 cm⁴` (3.4×) | `267.2 cm⁴` (if vertical shear transferred) |
+| Fore-aft bending `I_y` | `26.3 cm⁴` | `168.2 cm⁴` (6.4×) | `168.2 cm⁴` |
+| Torsion constant `J` | **`60.6 cm⁴`** | `309.7 cm⁴` (5.1×) | **`2.43 cm⁴` (25× WORSE than RHS!)** |
+
+### Why the bolted-seam caveat is decisive
+1. **Closed vs open torsion (`J`):** A factory-welded `100×50×2` RHS carries torsion by continuous shear flow around its closed perimeter (`J = 4 A_m² t / p = 60.6 cm⁴`). Two separate `100×75×6` angles only achieve `309.7 cm⁴` if both longitudinal seams transfer shear continuously without slip. If the bolted seams slip even `0.05 mm` in clearance holes under a cutting torque (`T ≈ 200 N × 0.21 m = 42 N·m`), the two angles twist as two open L-sections (`J = 2 × (1/3)(100+69)(6³) = 2.43 cm⁴`) — **25× less torsionally stiff than the 2 mm RHS**.
+2. **You cannot lap-bolt two angles flush toe-to-toe:** When two `100×75×6` angles meet toe-to-toe at 90°, a `6 mm` toe butts perpendicularly against the inner face of the other leg. There is no flat overlap for a through-bolt. You would have to add two full-length internal/external corner splice angles or strips (adding parts and ~30–40 bolts along the 1 m seams) or drill and tap M4/M5 radially into the `6 mm` toe edges every 50–80 mm (tedious and prone to shear slip).
+3. **Mass penalty:** The beam alone jumps from `4.68 kg` to `16.24 kg` (**+11.56 kg** on the moving gantry — pushing total machine mass from `104.7 kg` to ~`116 kg`).
+4. **Stock sizes & part count:** Tapping X rails directly into the `6 mm` angle face *would* save the two `20×6` X-rail backing strips and the 4× M10 tie rods, **but** you still must buy `20×6` flat for the Y-rail backing strips inside the `50×50×3` frame tubes — so bought stock count stays at **4 sizes** (0 sizes saved), while longitudinal seam fasteners/splice strips add more drilling and bolting than the 4 tie rods they replace.
+5. **X rails, ballscrew, Z axis, and router mounting:** Sitting the router "in the corner of one of the angles" does not work on a 3-axis router because the router must translate `682 mm` along X and `100 mm` along Z. You still need both X HGR20 rails (mounted on the `100 mm` vertical face of the front angle), the X SFU1605 ballscrew and BK12/BF12, the full X carriage, and the full Z slide.
+
+**Verdict:** Without welding, a bolted twin-angle box gantry is **not a real simplification** — it is 3.5× heavier (+11.6 kg), cannot be bolted toe-to-toe cleanly without splice hardware, risks 25× worse torsional stiffness if the seams slip, saves zero bought stock sizes, and still needs the same X/Z carriage. (If welding were on the table, a continuously welded `100×75×6` box would be extraordinarily stiff, though still 16 kg.) Because it is worse than Option A as a bolted build, no Option D GLB was created.
 
 ---
 
@@ -264,46 +359,36 @@ All 3 options deliver identical usable travel (**682.0 X × 738.5 Y × 100.0 Z m
 - **Y HGR20 rails (M5×0.8 into `25×6` steel strip):** `6.0 / 0.8 = 7.5 full threads` (`1.2×D`, vs `3.7` threads in the 3 mm tube wall). Pull-out strength in mild steel > `12 kN` per bolt.
 - **X HGR20 rails (M5×0.8 into `20×6` steel strip):** `7.5 full threads` (vs `2.5` threads in the 2 mm beam wall, which would strip).
 - **X & Y BF12/BK12 (M6×1.0 into `6 mm` steel backing plate / angle foot):** `6.0 / 1.0 = 6.0 full threads` (`1.0×D`). Flush `Z = 0` bottom preserved on Y brackets.
-- **Z HGR15 rails (M4×18 into 25×25 steel backing bar):** 8.3 mm engagement = 11.8 full threads.
+- **Current Z HGR15 rails:** 8× M4×16 through the rails into the 75×6 carriage verticals or their lower extensions.
 
 ---
 
-## 4. Updated SA Steel Cut List (What to Buy vs Existing Stock)
+## 4. Full-Length 6 m Nesting Plan & Shopping List (Option A — 4 Bought Sizes)
 
-### Already Owned (No Purchase Needed)
-- `100×50×2` RHS: `1 × 1020 mm` (gantry beam)
-- `100×75×6` angle:
-  - 4× `282 mm` (combined Y screw and hold-down angles, full 100 mm horizontal leg, vertical leg trimmed to 48 mm)
-  - 4× `48 mm` (frame corner inside cleats P1)
-  - Option A: + 2× `52 mm` (Y-nut outriggers)
-  - Option B: + 2× `70 mm` (outer end-caps) + 2× `102 mm` (rear gussets)
-  - Option C: + 2× `100 mm` (front cleats) + 2× `44 mm` (rear cleats)
-  - All options: + 1× `100 mm` offcut (laser bracket; trim legs to 62 and 46 mm)
-- `75×6` flat bar: Option B top straps only (2× `102×50`); not used in Option A
-- `75×15` flat bar: four X carriage spacers and four pieces for the Y nut drive spacers
+Prices below: **Macsteel Nov 2026 list, full 6 m lengths incl. VAT** (Hermanus prices may differ; excludes cutting and delivery). Saw kerf assumed: **3 mm per cut**.
 
-### To Buy Locally — Current Option A
+### Bought Steel (4 Stock Sizes Only — 1 × 6 m Length Each)
 
-Prices below: **Macsteel Nov 2026 list, incl. VAT**. Hermanus prices may differ. Prices exclude cutting and delivery.
+| Stock size | Qty to buy | Nested pieces (mm) | Cuts | Total used (incl. 3 mm kerf) | Leftover | Macsteel 6 m incl. VAT |
+|---|---|---|---:|---:|---:|---:|
+| **SHS 50×50×3** (`TS_355M_0038`) | 1 × 6 m | 2×1120 (Y tubes) + 2×920 (X cross tubes) | 4 | 4,092 mm | 1,908 mm | **R748.65** |
+| **Flat 100×10** (`FB_S355RA_0057`) | 1 × 6 m | 2×230 (X carriage horiz only) | 2 | 466 mm | 5,534 mm | **R1,038.86** |
+| **Flat 20×6** (`FB_CQ_0015`) | 1 × 6 m | 2×1020 (Y strips) + 2×1012 (X strips) + 2×52 (shear stops) | 6 | 4,186 mm | 1,814 mm | **R136.28** |
+| **Round tube 19×2.0** (`TR_CHT1_0148`) | 1 × 6 m | 24×44 (anti-crush sleeves) | 24 | 1,128 mm | 4,872 mm | **R112.95** |
+| **Total bought steel** | **4 × 6 m** | **Zero sheet/plate, zero odd sizes** | | | | **R2,036.74** |
 
-| Item | Quantity | R/m | Total |
-|---|---:|---:|---:|
-| SHS 50×50×3 | 6 m | R124.77 | R748.62 |
-| Angle 100×100×8 | 0.6 m | R262.72 | R157.63 |
-| Flat 100×8 | 0.65 m | R138.51 | R90.03 |
-| Flat 80×8 | 0.25 m | R110.81 | R27.70 |
-| Flat 70×8 | 0.4 m | R96.96 | R38.78 |
-| Flat 40×8 | 0.4 m | R56.61 | R22.64 |
-| Flat 100×10 | 0.3 m | R173.14 | R51.94 |
-| Square bar 25×25 | 0.55 m | R108.58 | R59.72 |
-| Flat 25×6 | 2.1 m | R26.54 | R55.73 |
-| Flat 20×6 | 2.1 m | R22.71 | R47.69 |
-| Flat 60×6 | 0.1 m | R62.33 | R6.23 |
-| Pipe 17.1 OD × 3.2 seamless, 10 NB SCH80 | 1.1 m | R188.14 | R206.95 |
-| **Total priced steel** | | | **R1513.66** |
+### Owned Steel Used (No Purchase Needed)
 
-- 4 mm steel plate offcut, at least 52×40 mm, for the Z nut packing plate.
-- 2× 3 m M10 class 8.8 threaded rod; confirm grade separately.
-- Purchased standard 65 mm router mount.
-- Cancel the previously requested 16×3 tube. The previously requested 50×6 flat and 10 mm plate are not needed for option A.
-- Options B and C retain their own gantry uprights and still need 10 mm steel plate for those parts; the 100×100×8 uprights are option A only.
+| Own stock size | Nested pieces (mm) | Cuts | Total used (incl. 3 mm kerf) |
+|---|---|---:|---:|
+| **100×50×2 RHS** | 1×1020 (gantry beam) | 1 | 1,023 mm |
+| **100×75×6 angle** | 2×270 (gantry A uprights) + 4×282 (combined Y angles) + 4×48 (P1 cleats) + 2×52 (Y-nut outriggers) + 1×100 (laser bracket) + 2×250 (Z slide) | 15 | 2,609 mm |
+| **75×6 flat** | 4×50 (P3 cheeks) + 28 + 32 (X BF12/BK12 backing, trim to 60 tall) + 2×202 (X vert sides) + 1×407 (X vert spine) + 2×49 (lower extensions) + 169 (Z strap) + 2×65 (Z ties) | 14 | 1,510 mm |
+| **75×15 flat** | 4×38 (X spacers) + 4×40 (Y-nut drive spacers, mill 2 pcs to 14 mm) | 8 | 336 mm |
+
+### Cancel from Earlier Steel & Pipes Quote / Earlier v4 Lists
+Cancel **all** of these: `16×3` round tube, `100×8` flat, `80×8` flat, `70×8` flat, `40×8` flat, `50×6` flat, `25×6` flat, `60×6` flat, `100×100×8` equal angle, `25×25` square bar, `17.1×3.2` seamless pipe, `4 mm` plate, and `10 mm` plate.
+
+### Hardware (Separate from Steel)
+- `2 × 3 m` M10 Class 8.8 threaded rod (for 4× `1066 mm` tie rods; confirm grade 8.8).
+- No purchased router mount: the 75×6 front strap clamps the 65 mm router. 2× laser spacer sleeves (`8 OD × 4.5 ID × 12 mm`) + fasteners in the PDF schedule.

@@ -84,7 +84,7 @@ canvas.paste(iso_img, (0, 100))
 d = ImageDraw.Draw(canvas)
 d.rectangle((0, 0, W, 96), fill=(20, 35, 58))
 d.text((32, 18), "Open-Bottom Sit-on-Top CNC Router — v4 Audited Bolted Model (Option A Main)", fill=(255, 255, 255), font=F_TITLE)
-d.text((32, 60), f"Monolithic 100x100x8 Angle Gantry + 4x M10 Tie Rods + Internal Rail Backing Strips + Outboard Hold-Downs | {MASS['A']:.1f} kg", fill=(205, 220, 240), font=F_SUB)
+d.text((32, 60), f"Monolithic Owned 100x75x6 Angle Gantry + 4x M10 Tie Rods + Internal Rail Backing Strips + Outboard Hold-Downs | {MASS['A']:.1f} kg", fill=(205, 220, 240), font=F_SUB)
 d.text((32, H + 112), f"{len(PARTS_A)} parts (1:1)  |  Travel: 682.0 X x 738.5 Y x 100.0 Z mm  |  Flush Z=0 bottom  |  {len(SUMMARY['A']['intra_group_clashes'])} intra-group & {len(SUMMARY['A']['collisions_27_corners'])} 27-corner clashes", fill=(45, 55, 70), font=F_SM)
 canvas.save(os.path.join(OUT, "preview-isometric.png"))
 print("Saved preview-isometric.png")
@@ -147,7 +147,7 @@ closeup = Image.new("RGB", (CW, CH), (255, 255, 255))
 dc = ImageDraw.Draw(closeup)
 dc.rectangle((0, 0, CW, 88), fill=(20, 35, 58))
 dc.text((28, 16), "Steel X Carriage & Z Axis — v4", fill=(255, 255, 255), font=F_TITLE)
-dc.text((28, 56), "8 mm steel X carriage | 10 mm steel Z slide | Spine trimmed to Z=460 | 100.0 mm Z travel", fill=(205, 220, 240), font=F_SM)
+dc.text((28, 56), "100x10 steel X carriage | Z slide B: two 100x75x6 angles on the Z blocks | Spine trimmed to Z=460 | 100.0 mm Z travel", fill=(205, 220, 240), font=F_SM)
 closeup.paste(im_t, (12, 100)); closeup.paste(im_s, (im_t.width + 24, 100)); closeup.paste(im_i, (im_t.width + im_s.width + 36, 100))
 closeup.save(os.path.join(OUT, "preview-xz-closeup.png"))
 print("Saved preview-xz-closeup.png")
@@ -172,7 +172,7 @@ print("Saved preview-y-bracket-closeup.png")
 
 # ------------------------------------------------------------------ 5. GANTRY OPTIONS A, B, C INDIVIDUAL CLOSE-UPS + COMPARISON
 OPT_INFO = {
-    "A": ("Option A (Recommended): Monolithic 100x100x8 Angle + 4x M10 Tie Rods",
+    "A": ("Option A (Recommended): Monolithic Owned 100x75x6 Angle + 4x M10 Tie Rods",
           f"{MASS['A']:.1f} kg total ({GANTRY_MASS['A']:.1f} kg gantry) | 88 mm clearance | 1-piece L upright + bolted outrigger + rear shear stop"),
     "B": ("Option B: Beam-on-Top Saddle + Vertical M10 Through-Bolts & Crush Sleeves",
           f"{MASS['B']:.1f} kg total ({GANTRY_MASS['B']:.1f} kg gantry) | 90 mm clearance | Zero tie rods, zero BK12 window cut, zero fillet grinding"),
@@ -224,7 +224,7 @@ dc2.text((28, 56), "All 3 options share identical travel (682 x 738.5 x 100 mm),
 
 x_cur = 12
 SHORT = {
-    "A": ("OPTION A (RECOMMENDED)", "100x100x8 angle + 4x M10 tie rods", f"{MASS['A']:.1f} kg | Buy 0.6 m 100x100x8", "Fewest parts, zero foot-to-upright joint"),
+    "A": ("OPTION A (RECOMMENDED)", "Owned 100x75x6 angle + 4x M10 tie rods", f"{MASS['A']:.1f} kg | Uses owned 100x75x6 angle", "Fewest parts, zero foot-to-upright joint"),
     "B": ("OPTION B (EASIEST BUILD)", "Beam-on-top + vert M10 & sleeves", f"{MASS['B']:.1f} kg | Existing 100x75x6 + 10 mm plate", "No tie rods, no BK12 cutout, no grinding"),
     "C": ("OPTION C (MAX CHEEK)", "10 mm side plate + twin cleats + rods", f"{MASS['C']:.1f} kg | Existing 100x75x6 + 10 mm plate", "Full 110 mm cheek, no outrigger, heavier"),
 }
@@ -247,7 +247,7 @@ print(f"Saved {comp_path}")
 laser_close = []
 for p in PARTS_A:
     n = p["name"]
-    if n.startswith(("laser_", "Z_slide_", "Z_rail_backing_bar_left", "router_")):
+    if n.startswith(("laser_", "Z_slide_angle", "router_")):
         q = dict(p)
         if n.startswith("laser_bracket_compact"):
             q["color"] = [75, 125, 180, 255]
@@ -258,7 +258,7 @@ def laser_render(parts, azim):
     return Image.fromarray(arr)
 
 bare = [p for p in laser_close if not p["name"].startswith(("laser_module_", "laser_focus_")) and
-        (p["name"].startswith("laser_") or p["name"].startswith("Z_slide_"))]
+        (p["name"].startswith("laser_") or p["name"].startswith("Z_slide_angle"))]
 l1 = laser_render(bare, -55)
 l2 = laser_render(laser_close, -55)
 LW = l1.width + l2.width + 36
@@ -267,9 +267,9 @@ ls = Image.new("RGB", (LW, LH), (255, 255, 255))
 dl = ImageDraw.Draw(ls)
 dl.rectangle((0, 0, LW, 88), fill=(20, 35, 58))
 dl.text((24, 16), "Laser Bracket - One Piece of 100x75x6 Angle", fill=(255, 255, 255), font=F_TITLE)
-dl.text((24, 56), "100 mm long | Legs trimmed to 62 and 46 mm | 10 mm root fillet retained | 4 x flush M5 bolts", fill=(205, 220, 240), font=F_SUB)
+dl.text((24, 56), "100 mm long | Mounting leg trimmed to 50 mm, forward leg 75 mm | 10 mm root fillet retained | 3 x M5 bolts into the left Z angle back leg", fill=(205, 220, 240), font=F_SUB)
 ls.paste(l1, (12, 140)); ls.paste(l2, (l1.width + 24, 140))
-dl.text((24, 104), "1. BRACKET BOLTED TO Z SLIDE (LASER REMOVED)", fill=(20, 35, 58), font=F_DIM)
+dl.text((24, 104), "1. BRACKET BOLTED TO LEFT Z-ANGLE BACK LEG (LASER REMOVED)", fill=(20, 35, 58), font=F_DIM)
 dl.text((l1.width + 36, 104), "2. 40 x 40 LASER AND ROUTER FITTED", fill=(20, 35, 58), font=F_DIM)
 ls.save(os.path.join(OUT, "preview-laser-bracket.png"))
 print("Saved preview-laser-bracket.png")

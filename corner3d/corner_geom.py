@@ -97,14 +97,14 @@ def p2_cheek():
     return diff(m, [cyl("x", y, 25, -7, 1, HOLE_R) for y in (104, 132)])
 
 def p3_cheek():
-    m = box(54, 128, -8, 0, 0, 50)
-    return diff(m, [cyl("y", x, 25, -9, 1, HOLE_R) for x in (76, 108)])
+    m = box(54, 129, -6, 0, 0, 50)
+    return diff(m, [cyl("y", x, 25, -7, 1, HOLE_R) for x in (76, 108)])
 
 def sleeve_y(y):
-    return diff(cyl("x", y, 25, 3, 47, 8.55), [cyl("x", y, 25, 2, 48, 5.35)])
+    return diff(cyl("x", y, 25, 3, 47, 9.525), [cyl("x", y, 25, 2, 48, 7.525)])
 
 def sleeve_x(x):
-    return diff(cyl("y", x, 25, 3, 47, 8.55), [cyl("y", x, 25, 2, 48, 5.35)])
+    return diff(cyl("y", x, 25, 3, 47, 9.525), [cyl("y", x, 25, 2, 48, 7.525)])
 
 # ---------------------------------------------------------------- fasteners
 # stack along axis, coordinate s measured from outer face of outer cheek going inward
@@ -134,23 +134,28 @@ def nut(axis, c1, c2, a0):
     return diff(m, [cyl(axis, c1, c2, a0 - 1, a0 + NUT_H + 1, 4.6)])
 
 def fasteners_y(y):
-    """Returns dict of meshes for one Y-tube bolt (axis X)."""
-    s0 = -10.0
-    grip_end = 56.0          # inner face of cleat
-    inner_w_end = grip_end + WASHER_T   # 60
+    """Returns dict of meshes for one Y-tube bolt (axis X): head inside on P1 (X=56..62.4), nyloc outside (X=-19..-8)."""
+    head_in = 56.0
+    w_out = 2.0
+    head = hexprism("x", y, 25, head_in, head_in + HEAD_H, 16.0)
+    shank = cyl("x", y, 25, head_in - 75.0, head_in + 0.01, 5.0)
+    b_mesh = union([head, shank])
+    n_body = hexprism("x", y, 25, -6.0 - w_out - (NUT_H - 2.5), -6.0 - w_out, 16.0)
+    n_top = cyl("x", y, 25, -6.0 - w_out - NUT_H, -6.0 - w_out - (NUT_H - 3.0), 7.3, sections=48)
+    n_mesh = diff(union([n_body, n_top]), [cyl("x", y, 25, -6.0 - w_out - NUT_H - 1, -6.0 - w_out + 1, 4.6)])
     return {
-        "bolt": bolt("x", y, 25, s0, 85.0),
-        "washer_out": washer("x", y, 25, s0, s0 + WASHER_T),
-        "washer_in": washer("x", y, 25, grip_end, inner_w_end),
-        "nut": nut("x", y, 25, inner_w_end),
+        "bolt": b_mesh,
+        "washer_out": washer("x", y, 25, -6.0 - w_out, -6.0),
+        "washer_in": washer("x", y, 25, head_in - 0.01, head_in + 0.01),
+        "nut": n_mesh,
     }
 
 def fasteners_x(x):
-    s0 = -12.0
+    s0 = -10.0
     grip_end = 56.0
     inner_w_end = grip_end + WASHER_T
     return {
-        "bolt": bolt("y", x, 25, s0, 90.0),
+        "bolt": bolt("y", x, 25, s0, 85.0),
         "washer_out": washer("y", x, 25, s0, s0 + WASHER_T),
         "washer_in": washer("y", x, 25, grip_end, inner_w_end),
         "nut": nut("y", x, 25, inner_w_end),
@@ -198,14 +203,3 @@ def build_parts():
 
 if __name__ == "__main__":
     parts = build_parts()
-    scene = trimesh.Scene()
-    for p in parts:
-        m = p["mesh"].copy()
-        m.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(
-            baseColorFactor=[c / 255 for c in p["color"]], metallicFactor=0.25, roughnessFactor=0.55))
-        print(f"{p['name']:22s} faces={len(m.faces):6d} watertight={m.is_watertight} bounds={np.round(m.bounds, 1).tolist()}")
-        scene.add_geometry(m, node_name=p["name"], geom_name=p["name"])
-    import os
-    out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bolted-corner-bracket.glb")
-    scene.export(out)
-    print("saved", out)
