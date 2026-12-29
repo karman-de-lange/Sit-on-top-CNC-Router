@@ -1,0 +1,206 @@
+{
+  "A": {
+    "version": "v4-audited-option-A",
+    "label": "Option A: Monolithic 100x100x8 Angle + 4x M10 Tie Rods + Bolted Outrigger",
+    "parts_count": 236,
+    "machine_bbox_mm": {
+      "min": [
+        -100.0,
+        -18.4,
+        0.0
+      ],
+      "max": [
+        1202.0,
+        1252.0,
+        576.0
+      ],
+      "size": [
+        1302.0,
+        1270.4,
+        576.0
+      ]
+    },
+    "flush_bottom_ok": true,
+    "inside_opening_mm": {
+      "X": 920.0,
+      "Y": 1020.0
+    },
+    "under_gantry_clearance_mm": 88.0,
+    "alignment_check": {
+      "spindle_Y": 433.5,
+      "front_Y_block_Y": 443.5,
+      "spindle_to_front_Y_block_offset_mm": -10.0,
+      "Z_screw_X": 510.0,
+      "spindle_X": 510.0,
+      "Z_screw_to_spindle_X_offset_mm": 0.0,
+      "Z_motor_Y_behind_spindle_mm": 72.0
+    },
+    "usable_travel_mm": {
+      "Y_minus": 341.8,
+      "Y_plus": 396.8,
+      "Y_total": 738.5,
+      "X_minus": 341.0,
+      "X_plus": 341.0,
+      "X_total": 682.0,
+      "Z_minus": 100.0,
+      "Z_plus": 0.0,
+      "Z_total": 100.0,
+      "bit_tip_home_Z": 25.0,
+      "bit_tip_min_Z": -75.0
+    },
+    "mass_kg": {
+      "total": 101.65,
+      "gantry_group": 29.98,
+      "by_material": {
+        "steel": 74.97,
+        "bearing_steel": 16.99,
+        "alu": 1.27,
+        "motor": 6.52,
+        "pu": 0.03,
+        "carbide": 0.02,
+        "router": 1.8,
+        "plastic": 0.05
+      }
+    },
+    "intra_group_clashes": [],
+    "thread_engagement_pairs_verified": 50,
+    "collisions_27_corners": [],
+    "elapsed_s": 11.76
+  },
+  "B": {
+    "version": "v4-audited-option-B",
+    "label": "Option B: Beam-on-Top Saddle + Vertical M10 Through-Bolts/Crush Sleeves",
+    "parts_count": 238,
+    "machine_bbox_mm": {
+      "min": [
+        -100.0,
+        -18.4,
+        0.0
+      ],
+      "max": [
+        1202.0,
+        1252.0,
+        576.0
+      ],
+      "size": [
+        1302.0,
+        1270.4,
+        576.0
+      ]
+    },
+    "flush_bottom_ok": true,
+    "inside_opening_mm": {
+      "X": 920.0,
+      "Y": 1020.0
+    },
+    "under_gantry_clearance_mm": 90.0,
+    "alignment_check": {
+      "spindle_Y": 433.5,
+      "front_Y_block_Y": 443.5,
+      "spindle_to_front_Y_block_offset_mm": -10.0,
+      "Z_screw_X": 510.0,
+      "spindle_X": 510.0,
+      "Z_screw_to_spindle_X_offset_mm": 0.0,
+      "Z_motor_Y_behind_spindle_mm": 72.0
+    },
+    "usable_travel_mm": {
+      "Y_minus": 341.8,
+      "Y_plus": 396.8,
+      "Y_total": 738.5,
+      "X_minus": 341.0,
+      "X_plus": 341.0,
+      "X_total": 682.0,
+      "Z_minus": 100.0,
+      "Z_plus": 0.0,
+      "Z_total": 100.0,
+      "bit_tip_home_Z": 25.0,
+      "bit_tip_min_Z": -75.0
+    },
+    "mass_kg": {
+      "total": 103.16,
+      "gantry_group": 31.5,
+      "by_material": {
+        "steel": 76.48,
+        "bearing_steel": 16.99,
+        "alu": 1.27,
+        "motor": 6.52,
+        "pu": 0.03,
+        "carbide": 0.02,
+        "router": 1.8,
+        "plastic": 0.05
+      }
+    },
+    "intra_group_clashes": [],
+    "thread_engagement_pairs_verified": 49,
+    "collisions_27_corners": [],
+    "elapsed_s": 11.76
+  },
+  "C": {
+    "version": "v4-audited-option-C",
+    "label": "Option C: Deep 10 mm Side Plate + Twin 100x75x6 Cleats + 4x M10 Tie Rods",
+    "parts_count": 236,
+    "machine_bbox_mm": {
+      "min": [
+        -100.0,
+        -18.4,
+        0.0
+      ],
+      "max": [
+        1202.0,
+        1252.0,
+        576.0
+      ],
+      "size": [
+        1302.0,
+        1270.4,
+        576.0
+      ]
+    },
+    "flush_bottom_ok": true,
+    "inside_opening_mm": {
+      "X": 920.0,
+      "Y": 1020.0
+    },
+    "under_gantry_clearance_mm": 90.0,
+    "alignment_check": {
+      "spindle_Y": 433.5,
+      "front_Y_block_Y": 443.5,
+      "spindle_to_front_Y_block_offset_mm": -10.0,
+      "Z_screw_X": 510.0,
+      "spindle_X": 510.0,
+      "Z_screw_to_spindle_X_offset_mm": 0.0,
+      "Z_motor_Y_behind_spindle_mm": 72.0
+    },
+    "usable_travel_mm": {
+      "Y_minus": 341.8,
+      "Y_plus": 396.8,
+      "Y_total": 738.5,
+      "X_minus": 341.0,
+      "X_plus": 341.0,
+      "X_total": 682.0,
+      "Z_minus": 100.0,
+      "Z_plus": 0.0,
+      "Z_total": 100.0,
+      "bit_tip_home_Z": 25.0,
+      "bit_tip_min_Z": -75.0
+    },
+    "mass_kg": {
+      "total": 108.31,
+      "gantry_group": 36.65,
+      "by_material": {
+        "steel": 81.63,
+        "bearing_steel": 16.99,
+        "alu": 1.27,
+        "motor": 6.52,
+        "pu": 0.03,
+        "carbide": 0.02,
+        "router": 1.8,
+        "plastic": 0.05
+      }
+    },
+    "intra_group_clashes": [],
+    "thread_engagement_pairs_verified": 52,
+    "collisions_27_corners": [],
+    "elapsed_s": 11.46
+  }
+}

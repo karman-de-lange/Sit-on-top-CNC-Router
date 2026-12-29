@@ -1,0 +1,116 @@
+{
+  "SHS 50×50×3": {
+    "code": "TS_355M_0038",
+    "inc": 124.77,
+    "qty": 4.2,
+    "total": 524.05
+  },
+  "RHS 100×50×2": {
+    "code": "TC_CHT1_1703",
+    "inc": 102.88,
+    "qty": null,
+    "total": null
+  },
+  "Angle 100×100×8": {
+    "code": "AE_S355RA_0163",
+    "inc": 262.72,
+    "qty": 0.6,
+    "total": 157.63
+  },
+  "Angle 100×75×6": {
+    "code": "AU_S355RA_0075",
+    "inc": 180.1,
+    "qty": null,
+    "total": null
+  },
+  "Flat 100×8": {
+    "code": "FB_S355RA_0054",
+    "inc": 138.51,
+    "qty": 0.65,
+    "total": 90.03
+  },
+  "Flat 80×8": {
+    "code": "FB_CQ_0136",
+    "inc": 110.81,
+    "qty": 0.25,
+    "total": 27.7
+  },
+  "Flat 70×8": {
+    "code": "FB_CQ_0125",
+    "inc": 96.96,
+    "qty": 0.4,
+    "total": 38.78
+  },
+  "Flat 40×8": {
+    "code": "FB_CQ_0057",
+    "inc": 56.61,
+    "qty": 0.4,
+    "total": 22.65
+  },
+  "Flat 100×10": {
+    "code": "FB_S355RA_0057",
+    "inc": 173.14,
+    "qty": 0.3,
+    "total": 51.94
+  },
+  "Square bar 25×25": {
+    "code": "SB_CQ_0013",
+    "inc": 108.58,
+    "qty": 0.55,
+    "total": 59.72
+  },
+  "Flat 25×6": {
+    "code": "FB_CQ_0027",
+    "inc": 26.54,
+    "qty": 2.1,
+    "total": 55.74
+  },
+  "Flat 20×6": {
+    "code": "FB_CQ_0015",
+    "inc": 22.71,
+    "qty": 2.1,
+    "total": 47.7
+  },
+  "Flat 60×6": {
+    "code": "FB_CQ_0097",
+    "inc": 62.33,
+    "qty": 0.1,
+    "total": 6.23
+  },
+  "Flat 75×15": {
+    "code": "",
+    "inc": null,
+    "qty": null,
+    "total": null
+  },
+  "Flat 75×6": {
+    "code": "",
+    "inc": null,
+    "qty": null,
+    "total": null
+  },
+  "Flat 50×6": {
+    "code": "",
+    "inc": null,
+    "qty": null,
+    "total": null
+  },
+  "Plate 4 mm hot rolled": {
+    "code": "HRS_CQ_4003245",
+    "inc": null,
+    "qty": null,
+    "total": null
+  },
+  "Plate 10 mm hot rolled": {
+    "code": "P_CQ_09922500X1",
+    "inc": null,
+    "qty": null,
+    "total": null
+  },
+  "Pipe 17.1 OD × 3.2 seamless, 10 NB SCH80": {
+    "code": "PSM_SMI_0011",
+    "inc": 188.14,
+    "qty": 1.1,
+    "total": 206.95
+  }
+}

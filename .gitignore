@@ -1,0 +1,26 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Scratch and temporary files
+/scratch/
+/scratch-*.png
+*.log
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+
+# PDF build-pack caches, tests and draft renders
+/buildpack/*.png
+/buildpack/*.pdf
+/buildpack/*.pkl
+/buildpack/bounds.txt
+
+# Intermediate renders from the older corner study
+/corner3d/*.png
+/corner3d/proj.json
