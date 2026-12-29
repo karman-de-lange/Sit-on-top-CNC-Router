@@ -1,6 +1,6 @@
 
 """Continuous Y-travel clearance check for the four combined Y screw / hold-down angles.
-Adds results to geometry-check-report.json. Run after export_and_audit_v4.py."""
+Adds results to geometry-check-report.json. Run after export_and_audit.py."""
 import json, os
 import numpy as np
 from shapely.geometry import Polygon, box as sbox

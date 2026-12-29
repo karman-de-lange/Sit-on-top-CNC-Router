@@ -91,7 +91,7 @@ def page_shop(num, total):
     tb.add_patch(plt.Rectangle((0, 0), 1, 1, fc='#fff9ec', ec='#e0c98a', lw=0.7, transform=tb.transAxes))
     notes = [
         'Cancellations & hardware notes:',
-        '• CANCEL from earlier Steel & Pipes quote / v4 lists: 16×3 round tube, 100×8 flat, 80×8 flat, 70×8 flat, 40×8 flat, 50×6 flat, 25×6 flat, 60×6 flat,',
+        '• CANCEL from earlier Steel & Pipes quote / earlier lists: 16×3 round tube, 100×8 flat, 80×8 flat, 70×8 flat, 40×8 flat, 50×6 flat, 25×6 flat, 60×6 flat,',
         '   100×100×8 equal angle, 25×25 square bar, 17.1×3.2 seamless pipe, 4 mm plate and 10 mm plate. NONE of these are needed anymore.',
         '• Hardware (separate from steel): 2 × 3 m M10 Class 8.8 threaded rod (4×1066 tie rods — confirm grade 8.8), no router mount (strap clamps the router),',
         '   2× steel spacer sleeves for laser (8 OD × 4.5 ID × 12 long), plus fasteners on page 13.',

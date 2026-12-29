@@ -7,7 +7,7 @@ from raster import render_ortho, project_point
 def page_cover(num, total):
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'geometry-check-report.json')) as fh:
         report = json.load(fh)
-    fig = new_page('Open-Bottom Sit-on-Top CNC Router — Build Pack', 'v4 audited bolted rebuild · Z slide B · gantry option A: monolithic 100×75×6 (own stock) angle uprights + 4× M10 tie rods', num, total)
+    fig = new_page('Open-Bottom Sit-on-Top CNC Router — Build Pack', 'v6.0 audited bolted rebuild · Z slide B · gantry option A: monolithic 100×75×6 (own stock) angle uprights + 4× M10 tie rods', num, total)
     parts = [p for p in PARTS if p['group'] != 'reference']
     img, proj = render(parts, elev=27, azim=-125, width=2200)
     ax = fig.add_axes([0.01, 0.20, 0.70, 0.72])

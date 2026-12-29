@@ -1,4 +1,4 @@
-"""Open-bottom sit-on-top CNC router — v4 Audited Bolted Rebuild (1:1 mm).
+"""Open-bottom sit-on-top CNC router — v6.0 Audited Bolted Rebuild (1:1 mm).
 Axes: X = across gantry (0..1020 outer), Y = along side rails (0..1120 outer), Z = up, Z=0 = frame bottom / workpiece top.
 100% BOLTED, ZERO WELDS. Supports 3 bolted gantry options via build_router(option="A"|"B"|"C"):
   - Option A (default/main): Monolithic 100x100x8 SAISC angle uprights (r1=12 mm root fillet, locally relieved at beam seat)
@@ -1212,4 +1212,4 @@ ZB_Z = _DEF["ctx"]["ZB_Z"]; ZR0 = _DEF["ctx"]["ZR0"]; ZR1 = _DEF["ctx"]["ZR1"]
 if __name__ == "__main__":
     opt = sys.argv[1] if len(sys.argv) > 1 else "A"
     res = _DEF if opt == "A" else build_router(opt)
-    print(f"v4 Option {opt} built: {len(res['PARTS'])} parts | GZ=[{res['ctx']['GZ0']}, {res['ctx']['GZ1']}] | YS_Z={res['ctx']['YS_Z']}")
+    print(f"v6.0 Option {opt} built: {len(res['PARTS'])} parts | GZ=[{res['ctx']['GZ0']}, {res['ctx']['GZ1']}] | YS_Z={res['ctx']['YS_Z']}")

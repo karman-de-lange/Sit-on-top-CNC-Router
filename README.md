@@ -1,6 +1,6 @@
 # Sit-on-Top CNC Router
 
-An open-bottom, sit-on-top CNC router of the 600×900 class. The frame stands directly on the workpiece, so the machine can be moved along a large sheet instead of holding the work inside a bed. The current design is **v4 with gantry option A**. All fabricated parts are steel, and every joint is bolted.
+An open-bottom, sit-on-top CNC router of the 600×900 class. The frame stands directly on the workpiece, so the machine can be moved along a large sheet instead of holding the work inside a bed. The current design is **v6.0 with gantry option A**. All fabricated parts are steel, and every joint is bolted.
 
 ![Isometric view](preview-isometric.png)
 
@@ -36,7 +36,7 @@ Bought 100×10 mm flat is used only for the two X carriage bars. Bought 20×6 mm
 ## Files
 
 ### Current design and documentation
-- `cnc-router-v4-build-pack.pdf` — 16-page build pack: drawings, cut list, steel shopping list, fasteners and assembly order.
+- `cnc-router-v6-build-pack.pdf` — 16-page build pack: drawings, cut list, steel shopping list, fasteners and assembly order.
 - `steel-stock-catalogue.md` — steel sizes and indicative prices.
 - `rebuild-notes.md` — design decisions, calculations, gantry comparisons and revision history.
 - `open-bottom-cnc-router.glb` — main 3D model, gantry A, in metres. Viewable directly on GitHub and in Blender.
@@ -51,10 +51,10 @@ Bought 100×10 mm flat is used only for the two X carriage bars. Bought 20×6 mm
 - `cad_lib.py` — basic mesh geometry helpers.
 - `parts_drive.py` — ballscrews, bearing supports, couplers and motors.
 - `corner3d/corner_geom.py` — frame-corner cleats, sleeves and fasteners used by the main model.
-- `export_and_audit_v4.py` — exports all three options, the main GLB/OBJ, mass CSV and geometry report.
+- `export_and_audit.py` — exports all three options, the main GLB/OBJ, mass CSV and geometry report.
 - `check_laser_bracket.py` — laser bracket clearance, full-plunge and bolt-access checks; run automatically at the end of the export.
 - `check_merged_angles.py` — additional continuous-travel clearance check for the combined corner angles; run automatically at the end of the export.
-- `make_previews_v4.py`, `raster.py` — preview rendering and the software rasterizer.
+- `render_previews.py`, `raster.py` — preview rendering and the software rasterizer.
 - `steel_calcs.py`, `drive_calcs.py` — carriage stiffness, thread and drive calculations; stiffness results are in `steel-calcs.json`.
 - `buildpack/` — PDF generator; `build_all.py` assembles the pages.
 
@@ -65,18 +65,33 @@ Bought 100×10 mm flat is used only for the two X carriage bars. Bought 20×6 mm
 - `bolted-corner-*`, `draw_corner.py`, `corner3d/` (except `corner_geom.py`) — earlier separate corner study.
 - Other root scripts, `check-*.png` images and `limit_clearance.txt` are legacy helpers and checks from earlier versions.
 
+## Version history
+
+- **v1/v2** — Early welded or centred-gantry studies; v2 used a swept-back gantry.
+- **v3** — Audited engineering model with a centred Z ballscrew, a stiffer X carriage and Z slide, and rear gantry gussets. Bolted frame corners were studied later in this revision.
+- **v4** — Fully bolted rebuild following a full design audit, with gantry options A, B and C.
+- **v6.0 (29 Dec 2026)** — Combines all revisions after the initial v4 rebuild:
+  - Gantry A: 100×75×6 mm angle uprights with four full-length M10 tie rods.
+  - Merged Y screw-bracket and hold-down angles into one continuous angle at each frame corner.
+  - Steel conversion: all fabricated parts are steel, with no aluminium plates.
+  - Steel consolidated to owned stock plus 4 bought full 6 m lengths: 50×50×3 SHS, 100×10 flat, 20×6 flat and 19×2 tube.
+  - Z slide B: two 100×75×6 mm angles bolted to the Z blocks, with the router clamped between the forward legs.
+  - Key numbers: 237 modelled parts, 100.16 kg, and 0.037 mm deflection at the bit (Y) under a 100 N load.
+
+Later tweaks will be numbered **v6.1, v6.2, …**.
+
 ## Rebuilding
 
 Requires Python 3 with `numpy`, `trimesh`, `manifold3d`, `shapely`, `matplotlib`, `Pillow`, `scipy` and `networkx`.
 
 ```bash
 python -m pip install numpy trimesh manifold3d shapely matplotlib pillow scipy networkx
-python export_and_audit_v4.py
+python export_and_audit.py
 python steel_calcs.py
 python drive_calcs.py
-python make_previews_v4.py
+python render_previews.py
 cd buildpack
-python build_all.py ../cnc-router-v4-build-pack.pdf  # creates or refreshes the drawing cache from the model
+python build_all.py ../cnc-router-v6-build-pack.pdf  # creates or refreshes the drawing cache from the model
 ```
 
 In the source model, X runs across the gantry, Y runs along the side rails and Z is up, all in millimetres.

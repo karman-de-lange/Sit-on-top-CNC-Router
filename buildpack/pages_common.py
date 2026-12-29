@@ -16,10 +16,10 @@ def new_page(title, subtitle='', num=0, total=0):
     hd.text(0.018, 0.62, title, color='white', fontsize=14, fontweight='bold', va='center', transform=hd.transAxes)
     if subtitle:
         hd.text(0.018, 0.22, subtitle, color='#c9d4e8', fontsize=8.5, va='center', transform=hd.transAxes)
-    hd.text(0.982, 0.5, 'CNC router v4 · gantry A', color='#c9d4e8', fontsize=8.5, va='center', ha='right', transform=hd.transAxes)
+    hd.text(0.982, 0.5, 'CNC router v6.0 · gantry A', color='#c9d4e8', fontsize=8.5, va='center', ha='right', transform=hd.transAxes)
     ft = fig.add_axes([0, 0, 1, 0.03]); ft.axis('off')
     ft.plot([0.018, 0.982], [0.9, 0.9], color='#999', lw=0.5, transform=ft.transAxes)
-    ft.text(0.018, 0.35, 'Open-bottom sit-on-top CNC router · v4 bolted rebuild, gantry option A · all dimensions in mm · generated from build_model.py', fontsize=6.5, color='#555', va='center', transform=ft.transAxes)
+    ft.text(0.018, 0.35, 'Open-bottom sit-on-top CNC router · v6.0 bolted rebuild, gantry option A · all dimensions in mm · generated from build_model.py', fontsize=6.5, color='#555', va='center', transform=ft.transAxes)
     ft.text(0.982, 0.35, f'Page {num} of {total}', fontsize=7, color='#333', va='center', ha='right', transform=ft.transAxes)
     return fig
 

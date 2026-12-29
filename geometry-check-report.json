@@ -1,5 +1,5 @@
 {
-  "version": "v4-audited-option-A",
+  "version": "v6.0-audited-option-A",
   "label": "Option A: Monolithic 100x75x6 Angle + 4x M10 Tie Rods + Bolted Outrigger",
   "parts_count": 237,
   "machine_bbox_mm": {
@@ -64,7 +64,7 @@
   "intra_group_clashes": [],
   "thread_engagement_pairs_verified": 58,
   "collisions_27_corners": [],
-  "elapsed_s": 12.29,
+  "elapsed_s": 12.35,
   "combined_angle_check": {
     "angles": [
       {

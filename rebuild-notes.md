@@ -1,7 +1,9 @@
-# Open-Bottom CNC Router — v4 Audited Bolted Rebuild Notes
+# Open-Bottom CNC Router — v6.0 Audited Bolted Rebuild Notes
+
+The current design is **v6.0**. It combines the original bolted audit rebuild and all subsequent revisions. The sections below include earlier revisions; actual backup folder names are unchanged. Later tweaks will be v6.1, v6.2 and so on.
 
 **Revision:** 29 December 2026 — Z slide B with two bolted 100×75×6 angles; all fabricated parts in steel; combined Y screw and hold-down angles retained; one-piece bolted laser angle bracket.  
-**Backup before combining the angles:** previous v4 model saved locally as `cnc-backup-v4-pre-merged-angles`.  
+**Backup before combining the angles:** previous model saved locally as `cnc-backup-v4-pre-merged-angles`.  
 **Main rebuilt model (Option A):** `open-bottom-cnc-router.glb`  
 **All 3 gantry variants:** `gantry-options/`  
 **Verification:** 0 intra-group mesh clashes, 0 inter-group collisions across all 27 travel corners, flush bottom (`min Z = 0.0 mm`) across **all 3 options**.
@@ -10,7 +12,7 @@
 
 ## Current Design: Z Slide B — 29 December 2026
 
-Z slide B is now the main build. The 16-page build pack is `cnc-router-v4-build-pack.pdf`. Earlier sections below describe previous revisions; section 4 contains the current steel shopping list.
+Z slide B is now the main build. The 16-page build pack is `cnc-router-v6-build-pack.pdf`. Earlier sections below describe previous revisions; section 4 contains the current steel shopping list.
 
 ### Layout and fasteners
 - Two owned **100×75×6 mm angles, 250 mm long**, form the Z slide. The 75 mm back legs run outward and bolt directly to the four front-facing HGH15CA Z blocks. The 100 mm legs run forward on either side of the router, 65 mm apart. These legs are used at their full 100 mm length; an earlier B model had them 1.5 mm too long (101.5 mm), which is now corrected. The toes stop 1.5 mm short of the front strap, and the bent strap ears bridge that gap.
@@ -50,7 +52,7 @@ B is stiffer in X and Y and less stiff in Z. Y reaches 0.05 mm at about 0.05 / 0
 
 ## Stock Consolidation to 4 Bought 6 m Sizes — historical — 29 December 2026
 
-Suppliers sell full 6 m lengths and full sheets only, never cut offcuts. The earlier v4 steel conversion listed 11 separate bought sizes (including 0.1–0.65 m pieces and a 4 mm plate offcut). Option A has now been consolidated to **4 bought stock sizes** (1 × 6 m length each) plus the owner's existing stock (`100×50×2` RHS, `100×75×6` angle, `75×6` flat, `75×15` flat), with **zero sheet/plate**, **zero lengthwise bar ripping**, and **zero welding**. Options B and C were left as-is.
+Suppliers sell full 6 m lengths and full sheets only, never cut offcuts. The earlier steel conversion listed 11 separate bought sizes (including 0.1–0.65 m pieces and a 4 mm plate offcut). Option A has now been consolidated to **4 bought stock sizes** (1 × 6 m length each) plus the owner's existing stock (`100×50×2` RHS, `100×75×6` angle, `75×6` flat, `75×15` flat), with **zero sheet/plate**, **zero lengthwise bar ripping**, and **zero welding**. Options B and C were left as-is.
 
 ### Design changes made for consolidation
 - **Gantry A uprights:** Switched from bought `100×100×8` equal angle (saved a R1,576 full 6 m length) to owned `100×75×6` angle (`100 mm` vertical leg, `75 mm` horizontal leg, `r1 = 10 mm`). Rear 4 Y-block bolts use `M5×12` DIN 7991 countersunk screws flush under the beam (`3.2 mm` shoulder left in `6 mm` steel). Rear shear stops are cut from bought `20×6` flat (`2×52 mm`) and fastened with `2× M6×12` tapped directly into the `6 mm` horizontal leg (flush at `Z = 80`, clearing the rear Y-block).
@@ -68,7 +70,7 @@ Suppliers sell full 6 m lengths and full sheets only, never cut offcuts. The ear
   - **Z (`13.54 kg`):** `0.343 N·m` required vs `2.2 N·m` -> **SF = 6.41×**
   - **X (`29.23 kg`):** `0.279 N·m` required vs `1.5 N·m` -> **SF = 5.38×**
   - **Y (`57.57 kg`, 60% on one motor):** `0.215 N·m` required vs `1.5 N·m` -> **SF = 6.97×**
-- **Mass & clash audit (`export_and_audit_v4.py`):** **104.72 kg** total (`frame 47.15 + gantry 28.34 + xcar 15.69 + zslide 13.54 kg`), **237 parts**, **0 intra-group clashes** (52 verified thread-engagement pairs), **0 collisions across all 27 travel corners**, flush bottom `Z = 0.0 mm`, exact usable travel **`682.0 × 738.5 × 100.0 mm`**. Both `check_merged_angles.py` and `check_laser_bracket.py` passed with 0 clashes.
+- **Mass & clash audit (`export_and_audit.py`):** **104.72 kg** total (`frame 47.15 + gantry 28.34 + xcar 15.69 + zslide 13.54 kg`), **237 parts**, **0 intra-group clashes** (52 verified thread-engagement pairs), **0 collisions across all 27 travel corners**, flush bottom `Z = 0.0 mm`, exact usable travel **`682.0 × 738.5 × 100.0 mm`**. Both `check_merged_angles.py` and `check_laser_bracket.py` passed with 0 clashes.
 
 ### Trade-offs (what got slightly worse)
 - Total mass rose **+3.07 kg** (`101.65 -> 104.72 kg`), mostly in the Z slide (`+4.4 kg` from the 75 mm wide owned `75×15+75×6` backing stacks and wider `211 mm` Z slide), partially offset by `-1.64 kg` saved on the `100×75×6` gantry uprights.
@@ -305,7 +307,7 @@ Each frame corner now uses **one continuous 282 mm piece of 100×75×6 angle**, 
 
 ## 1. Earlier Audit Fixes (Historical; Steel Conversion Above Takes Precedence)
 
-The following section records earlier v4 changes. Where it describes aluminium carriage parts or their previous fasteners, use the current steel conversion section.
+The following section records earlier changes from the initial bolted rebuild. Where it describes aluminium carriage parts or their previous fasteners, use the current steel conversion section.
 
 1. **Gantry beam-to-upright joint (deleted blind internal end blocks):** Replaced the 2-bolt-through-2mm-wall internal end blocks with either **4× full-length M10 Class 8.8 tie rods** (Options A & C) or **2× vertical M10 through-bolts + `17.1×3.2` crush sleeves per end** (Option B). Zero clamping load on the 2 mm beam walls.
 2. **Gantry upright-to-foot load path:** Replaced the single 28 mm cleat + unbolted rear gusset with a **monolithic `100×100×8` angle** (Option A), a **3-wall bolted saddle pocket** (Option B), or **twin front/rear `100×75×6` cleats with 12× M8 bolts/side** (Option C).
@@ -386,7 +388,7 @@ Prices below: **Macsteel Nov 2026 list, full 6 m lengths incl. VAT** (Hermanus p
 | **75×6 flat** | 4×50 (P3 cheeks) + 28 + 32 (X BF12/BK12 backing, trim to 60 tall) + 2×202 (X vert sides) + 1×407 (X vert spine) + 2×49 (lower extensions) + 169 (Z strap) + 2×65 (Z ties) | 14 | 1,510 mm |
 | **75×15 flat** | 4×38 (X spacers) + 4×40 (Y-nut drive spacers, mill 2 pcs to 14 mm) | 8 | 336 mm |
 
-### Cancel from Earlier Steel & Pipes Quote / Earlier v4 Lists
+### Cancel from Earlier Steel & Pipes Quote / Earlier Lists
 Cancel **all** of these: `16×3` round tube, `100×8` flat, `80×8` flat, `70×8` flat, `40×8` flat, `50×6` flat, `25×6` flat, `60×6` flat, `100×100×8` equal angle, `25×25` square bar, `17.1×3.2` seamless pipe, `4 mm` plate, and `10 mm` plate.
 
 ### Hardware (Separate from Steel)
