@@ -1,3 +1,29 @@
+## v6.2 — 200 mm Z Slide, HGR20/HGH20CA on Z & Low Removable Slotted Laser (30 Dec 2026)
+
+### Approved changes implemented
+- **Z slide angles shortened to 200 mm:** Owned 100×75×6 mm angles now span Z = 100…300 mm at home (0.81 kg lighter than 250 mm). Upper tie / nut bridge remains above the router at Z = 246…292 mm with all front bolts reachable.
+- **Z axis upgraded to HGR20 / HGH20CA (same as X and Y):**
+  - **Rails & spacing:** Two 300 mm HGR20 rails (Z = 2.5…302.5 mm) at **X = 436 / 584 mm (148 mm spacing)**, aligned directly over the X HGH20CA blocks. This gives a direct load path into the X blocks, clears all X-block M5 counterbores by 3.4 mm, and puts the inner Z-block M5 bolts at X = 452 / 568 mm (**5.25 mm clear** of the 10 mm angle root fillet — all 16 block bolts are standard M5×14 SHCS with no fillet grinding or counterboring).
+  - **Extended carriage verticals:** Left and right owned 75×6 mm X-carriage verticals lengthened upward from Z = 253 to **Z = 306 mm** (255 mm long) so the full 300 mm Z rails are backed, clearing the centre spine, Z BK12 mount and NEMA 23 motor. Side tie bolts moved to X = 410 / 610 mm.
+  - **Block spacing & travel:** 4× HGH20CA blocks at **94.5 mm c/c** (Z = 146.75 / 241.25 mm home; 6.0 mm gap between lower grease nipple and upper end seal). Usable Z travel is **117.0 mm** (−102.5 / +14.5 mm; bit tip +25.0 → −77.5 mm). Lower block stays fully on the rail and angle at full plunge.
+  - **6 mm nut-bridge packer:** HGH20CA (+6 mm taller than HGH15CA) shifts the Z slide 6 mm forward (bit Y = 435.5 mm). A 52 × 46 × 6 mm packer from owned 75×6 flat bar bridges the gap behind the nut bridge (4× M5×22 low-head into the Z nut housing).
+  - **Block end-seal channel fix:** Cut the rail U-channel through the block end seals in `block_mesh`, resolving the study's false rail-bolt/end-seal overlap.
+- **Low, slotted, removable laser bracket:**
+  - 110 mm piece of owned 100×75×6 mm angle (Z = 100…210 mm home), trimmed to 51 × 75 mm, bolted to the left Z-angle back leg with **3× M5×10 low-head** at X = 424 mm (Z = 108, 155, 196 mm — all 3 stay accessible with the laser fitted so the laser + bracket unbolts as one unit before routing without losing focus calibration).
+  - Four Ø10.5 mm access windows over the lower-left Z-block M5 bolts; two **±15 mm vertical focus slots** (2× M4×25 low-head + washers + 12 mm sleeves) on the forward leg. Lower Z-tie bolts use M5×16 low-head for 1.0 mm clearance to the laser body.
+  - **Focus & clearance:** Nominal mid-slot lens bottom at Z = 80.0 mm at home. At 30.0 mm fixed focus on Z = 0 (ΔZ = −50.0 mm) with the bit removed, the ER11 collet nut clears the workpiece by **15.0 mm** and the spindle nose by **31.0 mm**. Reachable focus Z range: **−52.5 to +64.5 mm** at mid-slot (up to **+79.5 mm** at +15 mm slot; −67.5 to +49.5 mm at −15 mm slot).
+
+### Results (v6.2, Option A)
+- **Deflection at bit** (full plunge, bit at 510, 435.5, −75 mm, `steel-calcs.json`):
+  - **100 N:** X = **0.0035 mm**, Y = **0.0228 mm** (−33% vs v6.1), Z = **0.0062 mm** (−41% vs v6.1).
+  - **200 N:** X = **0.0070 mm**, Y = **0.0455 mm**, Z = **0.0124 mm**.
+- **Mass:** **98.85 kg** total, **236 parts** (frame 47.15 kg, gantry 26.39 kg, X carriage 15.66 kg, Z slide 9.65 kg).
+- **Audit:** 0 intra-group clashes (56 verified thread-engagement pairs), 0 collisions at all 27 travel corners (laser fitted), 0 continuous-travel merged-angle clashes, 0 laser swept-Z clashes, flush Z = 0 bottom.
+- **Drives** (200 N cutting force, 1 m/s²): Z **7.19×** (9.65 kg, 0.306 / 2.2 N·m), X **5.48×** (25.31 kg, 0.274 / 1.5 N·m), Y **7.13×** (51.70 kg, 0.210 / 1.5 N·m).
+- **Bought steel:** Still 3 full 6 m lengths only — 50×50×3 SHS, 20×6 flat, 19×2.0 round tube (R997.88 incl. VAT). Own stock: 100×50×2 RHS 1.02 m, 100×75×6 angle 2.99 m, 75×6 flat 1.67 m.
+
+---
+
 # Open-Bottom CNC Router — v6.1 Audited Bolted Rebuild Notes
 
 The current design is **v6.1** (see the v6.1 section below). v6.0 combined the original bolted audit rebuild and all subsequent revisions. The sections below include earlier revisions; actual backup folder names are unchanged. Later tweaks will be v6.2, v6.3 and so on.

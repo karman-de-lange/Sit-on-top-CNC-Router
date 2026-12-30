@@ -1,6 +1,6 @@
 # Sit-on-Top CNC Router
 
-An open-bottom, sit-on-top CNC router of the 600×900 class. The frame stands directly on the workpiece, so the machine can be moved along a large sheet instead of holding the work inside a bed. The current design is **v6.1 with gantry option A**. All fabricated parts are steel, and every joint is bolted.
+An open-bottom, sit-on-top CNC router of the 600×900 class. The frame stands directly on the workpiece, so the machine can be moved along a large sheet instead of holding the work inside a bed. The current design is **v6.2 with gantry option A**. All fabricated parts are steel, and every joint is bolted.
 
 ![Isometric view](preview-isometric.png)
 
@@ -10,17 +10,17 @@ An open-bottom, sit-on-top CNC router of the 600×900 class. The frame stands di
 | :--- | :--- |
 | Frame | 50×50×3 mm steel SHS, 1020 × 1120 × 50 mm outside |
 | Inside opening | 920 × 1020 mm |
-| Usable travel | X 682 mm × Y 738.5 mm × Z 100 mm |
+| Usable travel | X 682 mm × Y 738.5 mm × Z 117 mm |
 | Under-gantry clearance | 86 mm |
-| Bit tip | +25 mm at home to −75 mm at full plunge (Z = 0 is the frame bottom) |
-| Modelled mass | 97.31 kg total; 26.45 kg gantry group |
-| Modelled parts | 235 (some fastener sets are grouped as one part) |
+| Bit tip | +25 mm at home to −77.5 mm at full plunge (Z = 0 is the frame bottom) |
+| Modelled mass | 98.85 kg total; 26.39 kg gantry group |
+| Modelled parts | 236 (some fastener sets are grouped as one part) |
 | Gantry A | Two owned 100×75×6 mm angle uprights (100 mm vertical, 75 mm horizontal); 100×50×2 mm beam clamped by four full-length M8 class 8.8 tie rods, torqued to 18 N·m |
 | Corner angles | Four continuous 282 mm 100×75×6 mm angles, each carrying a Y screw support and a hold-down clamp slot |
-| Linear motion | HGR20 rails on X and Y, HGR15 rails on Z; SFU1605 ballscrews |
+| Linear motion | HGR20 rails and HGH20CA blocks on all three axes (4× 1000 mm + 2× 300 mm rails, 12 blocks); SFU1605 ballscrews |
 | Electronics | DDCS V4.1 4-axis offline controller, MPG handwheel, DM542 stepper drivers, NEMA 23 motors |
-| Carriage and Z slide | Two owned 100×75×6 mm angles (230 mm long, 75 mm return legs pointing back) as the horizontal X bars + three owned 75×6 mm vertical bars; 16 tube sleeves instead of solid spacers; two owned 75×6 mm lower carriage extensions; Z slide B made from two owned 100×75×6 mm angles, 250 mm long |
-| Tooling | 65 mm router clamped by an owned 75×6 mm bent front strap; optional 5 W diode laser on an owned 100×75×6 angle bracket bolted to the left Z angle |
+| Carriage and Z slide | Two owned 100×75×6 mm angles (230 mm long, 75 mm return legs pointing back) as the horizontal X bars + three owned 75×6 mm vertical bars; 16 tube sleeves instead of solid spacers; two owned 75×6 mm lower carriage extensions; side verticals extended to 255 mm (Z 51…306) to back the 300 mm Z rails; Z slide B made from two owned 100×75×6 mm angles, 200 mm long + 6 mm 75×6 nut-bridge packer |
+| Tooling | 65 mm router clamped by an owned 75×6 mm bent front strap; optional 5 W diode laser on a low, removable, ±15 mm slotted 100×75×6 angle bracket (3× M5; remove laser+bracket when routing, remove bit when lasering) |
 | Bought steel | 3 full 6 m lengths only: 50×50×3 SHS, 20×6 flat, 19×2.0 round tube (R997.88 incl. VAT, November 2026 SA steel merchant list) |
 
 The latest geometry check found no unintended clashes within assemblies or at any of the 27 travel test positions. The bottom of the machine is flush at Z = 0.
@@ -31,11 +31,13 @@ The two 100×10 mm X carriage bars are replaced by two owned 100×75×6 mm angle
 
 On the gantry, the Y nut drive spacer stacks are eight 29 mm sleeves from 19×2 mm tube, the front web of each upright has one Ø50 mm lightening hole, and the four tie rods are M8 class 8.8 instead of M10.
 
-## Z slide B
+## Z slide B and low slotted laser (v6.2)
 
-The two 250 mm Z rails are fixed to the X carriage, and the four Z guide blocks carry the two angles. An upper 75×6 mm tie holds the Z nut housing, and a lower 75×6 mm tie joins the angles behind the router. The front strap eliminates the purchased router mount.
+The two 200 mm owned 100×75×6 mm Z angles (Z 100…300 at home) ride on four front-facing HGH20CA blocks (94.5 mm c/c) over 300 mm HGR20 rails fixed to the X carriage at X = 436 / 584 mm (148 mm spacing, aligned directly over the X blocks). Aligning the Z rails over the X blocks places the inner M5 block bolt heads 5.25 mm clear of the 10 mm angle root fillet (all 16 block bolts are standard M5×14 SHCS) and eliminates horizontal carriage bending. The left and right 75×6 mm carriage verticals extend upward to Z = 306 mm (255 mm long) to back the full 300 mm rails. A 6 mm 75×6 mm packer bridges the 6 mm forward shift between the nut bridge and the Z nut housing (4× M5×22 low-head).
 
-At full plunge, a 100 N load at the bit gives deflections of X 0.0031 mm, Y 0.0340 mm and Z 0.0105 mm. At 200 N these are X 0.0063 mm, Y 0.0681 mm and Z 0.0209 mm (v6.0: 0.0027 / 0.0370 / 0.0111 mm and 0.0054 / 0.0740 / 0.0222 mm).
+The 5 W diode laser mounts on a removable 110 mm 100×75×6 mm L-bracket with ±15 mm vertical focus slots (2× M4×25 low-head + washers + 12 mm sleeves) and 3× M5×10 mounting bolts at X = 424 mm that stay accessible with the laser fitted. At nominal mid-slot (lens bottom Z = 80 mm at home) and 30 mm fixed focus on Z = 0 (ΔZ = −50 mm), the router collet nut clears the workpiece by 15.0 mm (spindle nose by 31.0 mm) with the bit removed. Workflow: remove the router bit before lasering; unbolt the 3× M5 bolts to remove the laser and bracket as one unit before routing.
+
+At full plunge (−100 mm, bit at Y = 435.5 mm, Z = −75 mm), a 100 N load at the bit gives deflections of X 0.0035 mm, Y 0.0228 mm and Z 0.0062 mm (33% stiffer in Y and 41% stiffer in Z than v6.1). At 200 N these are X 0.0070 mm, Y 0.0455 mm and Z 0.0124 mm.
 
 No 100×10 mm flat is bought. Bought 20×6 mm flat remains necessary for the four X/Y rail backing strips and the two gantry shear stops.
 
@@ -93,7 +95,16 @@ No 100×10 mm flat is bought. Bought 20×6 mm flat remains necessary for the fou
   - Bought steel reduced to 3 full 6 m lengths: 50×50×3 SHS, 20×6 flat and 19×2 tube (R997.88 incl. VAT).
   - Key numbers: 235 modelled parts, 97.31 kg, and 0.034 mm deflection at the bit (Y) under a 100 N load.
 
-Later tweaks will be numbered **v6.2, v6.3, …**.
+- **v6.2 (30 Dec 2026)** — Shorter 200 mm Z slide, HGR20/HGH20CA on all axes, low removable slotted laser:
+  - Z slide angles shortened from 250 mm to 200 mm (Z 100…300 at home); saves 0.81 kg on the angles while keeping the nut bridge above the router.
+  - Z axis upgraded from HGR15/HGH15CA to HGR20/HGH20CA (300 mm rails, 94.5 mm block c/c) so all three axes share one rail and block size (12× HGH20CA total).
+  - Z rails moved to X = 436 / 584 mm (148 mm spacing, directly over the X blocks): inner M5 block bolts sit 5.25 mm clear of the 10 mm angle root fillet (16× standard M5×14 SHCS), X-block bolt counterbores clear the Z rails by 3.4 mm, and the direct load path cuts Y deflection by 33%.
+  - Left and right 75×6 mm X carriage verticals lengthened upward to Z = 306 mm (255 mm long) to back the full 300 mm Z rails; 6 mm 75×6 mm packer added behind the Z nut bridge for the +6 mm HGH20CA stack height (4× M5×22 low-head).
+  - Rail U-channel cut through block end seals so rail bolt counterbores clear cleanly with zero false overlap.
+  - Laser moved to a low, removable 110 mm 100×75×6 mm L-bracket with ±15 mm vertical focus slots and 3× M5×10 bolts at X = 424 mm (unbolts as one unit with laser fitted). Nominal lens Z = 80 mm at home → 15.0 mm collet-nut clearance at 30 mm focus on Z = 0 with bit removed; focus Z range −52.5 to +64.5 mm (up to +79.5 mm at +15 mm slot).
+  - Key numbers: 236 modelled parts, 98.85 kg total (26.39 kg gantry, 15.66 kg X carriage, 9.65 kg Z slide), 0 clashes across 27 corners, 0.0228 mm Y deflection at 100 N (0.0455 mm at 200 N), drive safety factors Z 7.19× / X 5.48× / Y 7.13×.
+
+Later tweaks will be numbered **v6.3, v6.4, …**.
 
 ## Rebuilding
 

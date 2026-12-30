@@ -491,5 +491,49 @@
       }
     },
     "note": "Beam model of Z slide B on the X carriage; excludes gantry, guides, screws and joints. Sleeves replace spacers without changing stiffness."
+  },
+  "v6_2_hgh20_short_slide": {
+    "bit_mm": [
+      510.0,
+      435.5,
+      -75.0
+    ],
+    "v6_2": {
+      "100N": {
+        "X": 0.0035,
+        "Y": 0.0228,
+        "Z": 0.0062
+      },
+      "200N": {
+        "X": 0.007,
+        "Y": 0.0455,
+        "Z": 0.0124
+      }
+    },
+    "v6_1": {
+      "100N": {
+        "X": 0.0031,
+        "Y": 0.034,
+        "Z": 0.0105
+      },
+      "200N": {
+        "X": 0.0063,
+        "Y": 0.0681,
+        "Z": 0.0209
+      }
+    },
+    "v6_0": {
+      "100N": {
+        "X": 0.0027,
+        "Y": 0.037,
+        "Z": 0.0111
+      },
+      "200N": {
+        "X": 0.0054,
+        "Y": 0.074,
+        "Z": 0.0222
+      }
+    },
+    "note": "v6.2 beam model: 200 mm Z angles, HGR20/HGH20CA at X=436/584 (148 mm spacing, 94.5 mm block c/c) on v6.1 angle carriage; excludes gantry, guides, screws and joints."
   }
 }

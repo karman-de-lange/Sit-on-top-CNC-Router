@@ -27,8 +27,8 @@ def distance(a, b):
     _, e, _ = trimesh.proximity.closest_point(a, b.vertices)
     return float(min(d.min(), e.min()))
 
-ANG_YF = 500.5
-br = B["laser_bracket_compact_L_mount_100x75x6_angle"]["mesh"]
+ANG_YF = 498.5
+br = B["laser_bracket_slotted_L_mount_100x75x6_angle"]["mesh"]
 laser = [p for p in parts if p["name"].startswith("laser_")]
 report = {
     "bracket_bounds_home_mm": np.round(br.bounds, 3).tolist(),
@@ -46,7 +46,7 @@ def dist(a, b):
     _, e, _ = trimesh.proximity.closest_point(a, sampled(b))
     return round(float(min(d.min(), e.min())), 2)
 
-targets = [n for n in B if n.startswith(("router_", "Z_slide_angle_left", "Z_router_strap", "Z_HGH15CA_block_left"))]
+targets = [n for n in B if n.startswith(("router_", "Z_slide_angle_left", "Z_router_strap", "Z_HGH20CA_block_left"))]
 report["bracket_clearances_mm"] = {}
 for n in targets:
     if n.startswith("Z_slide_angle_left"):
@@ -57,9 +57,9 @@ for n in targets:
             "intersection_mm3": round(vol(br, B[n]["mesh"]), 4),
         }
 
-ly1_l = 469.5
+ly1_l = 489.5
 ly0_l = ly1_l - 40.0
-full_laser = box(427.5, 467.5, ly0_l, ly1_l, 175.0, 295.0)
+full_laser = box(427.5, 467.5, ly0_l, ly1_l, 90.0, 210.0)
 report["nominal_40x40_laser_envelope"] = {
     "intersection_with_bracket_mm3": round(vol(full_laser, br), 4),
     "distance_to_router_mm": dist(full_laser, B["router_body_65mm_palm_router"]["mesh"]),
@@ -76,7 +76,7 @@ report["full_plunge"] = {
 # Straight 6 mm diameter driver paths, 60 mm long, in front of the bracket mounting leg.
 access = []
 dz_g = res["ctx"]["GZ0"] - 88.0
-for x, z in ((424.0, 258.0 + dz_g), (424.0, 336.0 + dz_g), (424.0, 297.0 + dz_g)):
+for x, z in ((424.0, 110.0 + dz_g), (424.0, 157.0 + dz_g), (424.0, 198.0 + dz_g)):
     tool = cyl("y", x, z, ANG_YF - 6.0 - 60.0, ANG_YF - 5.71, 3.0, 20)
     blocked = [p["name"] for p in parts if vol(tool, p["mesh"]) > 0.5]
     access.append({
@@ -88,8 +88,8 @@ report["m5_driver_access"] = access
 
 # Bracket bolts tap into the left Z-angle back leg (6 mm): probe the tapped hole.
 taps = []
-leg = B["Z_slide_angle_left_100x75x6_250mm"]["mesh"]
-for x, z in ((424.0, 258.0 + dz_g), (424.0, 336.0 + dz_g), (424.0, 297.0 + dz_g)):
+leg = B["Z_slide_angle_left_100x75x6_200mm"]["mesh"]
+for x, z in ((424.0, 110.0 + dz_g), (424.0, 157.0 + dz_g), (424.0, 198.0 + dz_g)):
     probe = cyl("y", x, z, ANG_YF + 0.3, ANG_YF + 5.2, 1.9, 16)
     taps.append({"x": x, "z": z, "tapped_hole_obstruction_mm3": round(vol(probe, leg), 4),
                  "depth_mm": 5.5, "engagement_mm": 5.0})
@@ -97,19 +97,19 @@ report["tapped_holes"] = taps
 
 # Z-block M4 bolts through the back legs: driver access from the front (bracket fitted).
 blk_access = []
-for side, xr in (("left", 450.0), ("right", 570.0)):
+for side, xr in (("left", 436.0), ("right", 584.0)):
     for zc in res["ctx"]["ZB_Z"]:
-        for sx in (-13.0, 13.0):
-            for sz in (-15.0, 15.0):
+        for sx in (-16.0, 16.0):
+            for sz in (-18.0, 18.0):
                 x, z = xr + sx, zc + sz
-                tool = cyl("y", x, z, ANG_YF - 4.0 - 60.0, ANG_YF - 4.01, 1.75, 20)   # 3 mm hex key for M4 socket
+                tool = cyl("y", x, z, ANG_YF - 5.0 - 60.0, ANG_YF - 5.01, 2.25, 20)   # 3 mm hex key for M4 socket
                 blk_access.append({"side": side, "x": x, "z": z,
                                    "blocked_by": [p["name"] for p in parts if vol(tool, p["mesh"]) > 0.5]})
 report["z_block_bolt_driver_access"] = blk_access
 
 side = []
 laser_sy = (ly0_l + ly1_l) / 2.0
-for z in (275.0 + dz_g, 315.0 + dz_g):
+for z in (146.0 + dz_g, 186.0 + dz_g):
     tool = cyl("x", laser_sy, z, 409.5 - 4.0 - 60.0, 409.5 - 4.0 - 0.01, 3.0, 20)
     side.append({"y": laser_sy, "z": z, "blocked_by": [p["name"] for p in parts if vol(tool, p["mesh"]) > 0.5]})
 report["laser_m4_driver_access"] = side

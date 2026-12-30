@@ -450,3 +450,119 @@ if __name__ == "__main__":
     _data["v6_1_angle_carriage"] = V61_ANGLE_CARRIAGE
     _p.write_text(json.dumps(_data, indent=2))
     print("v6.1 angle carriage", json.dumps(V61_ANGLE_CARRIAGE["v6_1"]))
+
+
+# ---------------------------------------------------------------------------------------------
+# v6.2: 200 mm Z-slide angles (Z 0..200 at -100 mm plunge), HGR20/HGH20CA rails at X=436/584
+# (148 mm spacing directly over X blocks), block centres at Z_home = 146.75 / 241.25 (94.5 mm c/c,
+# Z_plunge = 46.75 / 141.25), 100x75x6 angle carriage horizontal bars, bit at (510, 435.5, -75.0).
+# ---------------------------------------------------------------------------------------------
+def _angle_props_x(face, ret, t, back=546.5, lo=51.0, upper=False):
+    parts = [(t, face, back - t / 2.0, lo + face / 2.0)]
+    depth = ret - t
+    y = back + depth / 2.0
+    z = lo + face - t / 2.0 if upper else lo + t / 2.0
+    parts.append((depth, t, y, z))
+    A = sum(w * h for w, h, y_, z_ in parts)
+    cy = sum(w * h * y_ for w, h, y_, z_ in parts) / A
+    cz = sum(w * h * z_ for w, h, y_, z_ in parts) / A
+    Iy = sum(h * w**3 / 12.0 + w * h * (y_ - cy)**2 for w, h, y_, z_ in parts)
+    Iz = sum(w * h**3 / 12.0 + w * h * (z_ - cz)**2 for w, h, y_, z_ in parts)
+    J = (face + ret - t) * t**3 / 3.0
+    return dict(A=A, cy=cy, cz=cz, prop=(Iy, Iz, A, J))
+
+def v62_deflection(F=100.0, d=1):
+    # Coordinates at -100 mm plunge:
+    # X carriage: two 100x75x6 horizontal angles (back face Y=546.5, 75 mm leg +Y), 75x6 verticals at Y_c=537.5
+    # Z slide: two 200 mm 100x75x6 angles (Z=0..200), back leg midplane YB=501.5 (Y=498.5..504.5), forward leg Y=404.5..498.5
+    # HGH20CA blocks at X=436, 584 and Z=46.75, 141.25 (bolt pattern +-16 mm in X)
+    YB, YF, DZ = 501.5, 498.5, -100.0
+    YC_V = 537.5
+    m = _M()
+    STIFF = (1e7, 1e7, 1e7, 1e7)
+
+    # Horizontal 100x75x6 angles on X carriage (X=395..625), fixed at X blocks (436, 584)
+    ranges = ((51.0, 151.0), (153.0, 253.0))
+    conns = {436.0: [], 510.0: [], 584.0: []}
+    for k, (lo, hi) in enumerate(ranges):
+        ap = _angle_props_x(100.0, 75.0, 6.0, back=546.5, lo=lo, upper=bool(k))
+        hy, hz, hp = ap["cy"], ap["cz"], ap["prop"]
+        xs = [395.0, 436.0, 510.0, 584.0, 625.0]
+        for a_, b_ in zip(xs, xs[1:]):
+            m.beam((a_, hy, hz), (b_, hy, hz), hp)
+        for xb in (436.0, 584.0):
+            m.fr.fixed[m.n((xb, hy, hz))] = range(6)
+        zc = (lo + hi) / 2.0
+        for xk in conns:
+            conns[xk].append((zc, hy, hz))
+
+    bz = [146.75 + DZ, 241.25 + DZ]   # 46.75, 141.25
+    # 75x6 verticals: left & right at X=436, 584 (Z=2..306), center at X=510 (Z=51..458)
+    for xv, (zlo, zhi) in ((436.0, (2.0, 306.0)), (584.0, (2.0, 306.0)), (510.0, (51.0, 458.0))):
+        zs = {zlo, zhi} | {c[0] for c in conns[xv]}
+        if xv != 510.0:
+            zs.update(bz)
+            zs.add(51.0)
+        zs = sorted(zs)
+        for a_, b_ in zip(zs, zs[1:]):
+            m.beam((xv, YC_V, a_), (xv, YC_V, b_), rect(75.0, 6.0))
+        for zc, hy, hz in conns[xv]:
+            m.beam((xv, hy, hz), (xv, YC_V, zc), STIFF)
+
+    # Z slide: two 200 mm 100x75x6 angles (Z=0..200)
+    z0, z1 = 0.0, 200.0
+    ties = [(114.0, 20.0), (269.0, 46.0)]  # lower tie Z=104..124, upper tie/nut bridge Z=246..292
+    clamp_zs = (156.0, 194.0)              # router front strap Z=156..194
+    ez = tuple(bz) + tuple(z + DZ for z in [t for t, _ in ties] + list(clamp_zs))
+    _plate(m, 402.5, 471.5, z0, z1, YB, ex=(420.0, 436.0, 452.0), ez=ez)
+    _plate(m, 548.5, 617.5, z0, z1, YB, ex=(568.0, 584.0, 600.0), ez=ez)
+    yl, zs = _leg(m, 474.5, 404.5, YF, z0, z1, ez=ez)
+    yr, _ = _leg(m, 545.5, 404.5, YF, z0, z1, ez=ez)
+    for z in zs:
+        m.rigid((471.5, YB, z), (474.5, yl, z))
+        m.rigid((548.5, YB, z), (545.5, yr, z))
+    for zt, wt in ties:
+        z = zt + DZ
+        m.beam((474.5, 480.5, z), (545.5, 480.5, z), rect(wt, 6.0))
+        m.rigid((474.5, yl, z), (474.5, 480.5, z))
+        m.rigid((545.5, yr, z), (545.5, 480.5, z))
+    # Front strap across toes at Z=156..194 (56..94 at plunge)
+    for zc in clamp_zs:
+        z = zc + DZ
+        m.beam((474.5, 401.5, z), (545.5, 401.5, z), rect(19.0, 6.0))
+        m.rigid((474.5, yl, z), (474.5, 401.5, z))
+        m.rigid((545.5, yr, z), (545.5, 401.5, z))
+
+    # HGH20CA block rigid links from carriage verticals (X=436, 584) to angle back legs (bolt lines +-16 mm)
+    for xr in (436.0, 584.0):
+        for z in bz:
+            for xb in (xr - 16.0, xr + 16.0):
+                m.rigid((xr, YC_V, z), (xb, YB, z))
+
+    clamp_pts = [(474.5, yl, zc + DZ) for zc in clamp_zs] + [(545.5, yr, zc + DZ) for zc in clamp_zs]
+    master = clamp_pts[0]
+    for p in clamp_pts[1:]:
+        m.beam(master, p, STIFF)
+    bit = (510.0, 435.5, -75.0)
+    m.beam(master, bit, STIFF)
+    u = m.fr.solve([((m.n(bit), d), F)])
+    return abs(float(u[6 * m.n(bit) + d]))
+
+def v62_results():
+    out = {}
+    for F in (100.0, 200.0):
+        out[f"{F:g}N"] = {ax: round(v62_deflection(F, dd), 4) for dd, ax in enumerate("XYZ")}
+    return dict(
+        bit_mm=[510.0, 435.5, -75.0],
+        v6_2=out,
+        v6_1=V61_ANGLE_CARRIAGE["v6_1"],
+        v6_0=V61_ANGLE_CARRIAGE["v6_0"],
+        note="v6.2 beam model: 200 mm Z angles, HGR20/HGH20CA at X=436/584 (148 mm spacing, 94.5 mm block c/c) on v6.1 angle carriage; excludes gantry, guides, screws and joints.",
+    )
+
+if __name__ == "__main__":
+    _p = Path(__file__).with_name("steel-calcs.json")
+    _data = json.loads(_p.read_text())
+    _data["v6_2_hgh20_short_slide"] = v62_results()
+    _p.write_text(json.dumps(_data, indent=2))
+    print("v6.2 HGH20 short slide", json.dumps(_data["v6_2_hgh20_short_slide"]["v6_2"]))

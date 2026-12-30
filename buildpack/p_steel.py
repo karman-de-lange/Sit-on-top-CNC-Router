@@ -52,38 +52,38 @@ def page_steel(num,total):
 
  fig.text(.515,.55,'',fontsize=1)
  # Place heading independently above right table by using matching spacing.
- v6=d['v6_1_angle_carriage']; b100=v6['v6_1']['100N']; b200=v6['v6_1']['200N']
- o100=v6['v6_0']['100N']; o200=v6['v6_0']['200N']
+ v62=d['v6_2_hgh20_short_slide']; b100=v62['v6_2']['100N']; b200=v62['v6_2']['200N']
+ o100=v62['v6_1']['100N']; o200=v62['v6_1']['200N']
  rows=[]
- for name,data in [('v6.1 angle carriage (BUILD), ',v6['v6_1']),('v6.0 100×10 bars, ',v6['v6_0'])]:
+ for name,data in [('v6.2 HGH20 + 200 mm (BUILD), ',v62['v6_2']),('v6.1 HGH15 + 250 mm, ',v62['v6_1'])]:
   for force in ('100N','200N'):
    vals=[name+force.replace('N',' N')]+[f"{data[force][ax]:.4f}" for ax in 'XYZ']
-   if name.startswith('v6.1'): vals=[(x,'#1d6b2f') for x in vals]
+   if name.startswith('v6.2'): vals=[(x,'#1d6b2f') for x in vals]
    rows.append(vals)
- fig.text(.515,.310,'v6.1 ANGLE CARRIAGE + Z SLIDE B — DEFLECTION AT THE BIT (mm)',fontsize=8.6,fontweight='bold',color=NAVY,va='top')
- table(fig,[.515,.175,.455,.12],['Load at the bit','X (mm)','Y (mm)','Z (mm)'],rows,[.46,.18,.18,.18],fs=7.2)
+ fig.text(.515,.310,'v6.2 HGH20 + 200 mm Z SLIDE B — DEFLECTION AT THE BIT (mm)',fontsize=8.6,fontweight='bold',color=NAVY,va='top')
+ table(fig,[.515,.175,.455,.12],['Load at the bit','X (mm)','Y (mm)','Z (mm)'],rows,[.48,.173,.173,.174],fs=7.0)
 
- block(fig,.03,.30,'v6.1 MODEL',[ 
- 'Beam model of Z slide B on the angle X carriage; bit at (510, 441.5, −75).',
- f"Y at 100 N: {b100['Y']:.4f} mm (v6.0 with 100×10 bars {o100['Y']:.4f} mm).",
- f"Z at 100 N: {b100['Z']:.4f} mm (v6.0 {o100['Z']:.4f} mm).",
- f"X at 100 N: {b100['X']:.4f} mm (v6.0 {o100['X']:.4f} mm).",
- f"Y stays within the 0.05 mm target up to about {100*0.05/b100['Y']:.0f} N (v6.0 about {100*0.05/o100['Y']:.0f} N).",
+ block(fig,.03,.30,'v6.2 MODEL',[ 
+ '200 mm Z angles, HGR20/HGH20CA at X=436/584 (over X blocks); bit at (510, 435.5, −75).',
+ f"Y at 100 N: {b100['Y']:.4f} mm (v6.1 {o100['Y']:.4f} mm — 33% stiffer).",
+ f"Z at 100 N: {b100['Z']:.4f} mm (v6.1 {o100['Z']:.4f} mm — 41% stiffer).",
+ f"X at 100 N: {b100['X']:.4f} mm (v6.1 {o100['X']:.4f} mm).",
+ f"Y stays within the 0.05 mm target up to about {100*0.05/b100['Y']:.0f} N (v6.1 about {100*0.05/o100['Y']:.0f} N).",
  'Excludes flex of gantry beam, guides, bearings, screws and router.',
- ],fs=7.3,step=.025)
+ ],fs=7.1,step=.025)
 
  block(fig,.515,.163,'STEEL MASS',[
- 'X carriage steel (2 angles, 3 verticals, 2 extensions, 16 sleeves): 7.020 kg',
- 'Z slide B: 2×100×75×6×250 angles = 4.037 kg',
- 'Z slide B with 75×6 strap and two ties: 4.521 kg',
- 'Previous Z slide + backing stacks: about 5.6 kg.',
- ],fs=7.3,step=.024)
+ 'X carriage steel (2 angles, 3 verticals, 2 extensions, 16 sleeves): 7.391 kg',
+ f'Z slide B: 2×100×75×6×200 angles = 3.224 kg (0.81 kg lighter than 250 mm)',
+ f'Z slide B with strap, ties & 6 mm packer: 3.816 kg (+0.60 kg laser bracket)',
+ 'Bought steel: still 3 × 6 m lengths only (50×50×3 SHS, 20×6 flat, 19×2 tube).',
+ ],fs=7.1,step=.024)
 
  ax=fig.add_axes([.03,.040,.46,.085]);ax.axis('off')
  ax.add_patch(plt.Rectangle((0,0),1,1,fc='#eef6ee',ec='#8eae8e',lw=.6,transform=ax.transAxes))
- ax.text(.03,.86,'BUILD v6.1: angle X carriage + Z slide B',fontsize=9,fontweight='bold',color='#1d6b2f',va='top')
- ax.text(.03,.48,'X carriage: two own 100×75×6 angles + 16 tube sleeves.\n'
-'No 100×10 flat is bought in v6.1.',fontsize=7.3,va='top',linespacing=1.4)
+ ax.text(.03,.86,'BUILD v6.2: HGR20/HGH20CA on Z + 200 mm angles',fontsize=9,fontweight='bold',color='#1d6b2f',va='top')
+ ax.text(.03,.48,'Z rails at 148 mm directly over X blocks; 300 mm HGR20 on 255 mm verticals.\n'
+'No 100×10 flat bought; all 3 axes share HGR20 / HGH20CA.',fontsize=7.1,va='top',linespacing=1.4)
  return fig
 
 def page_drive(num,total):
@@ -97,7 +97,7 @@ def page_drive(num,total):
    ps.append(p)
    if n.startswith('X_carriage_vertical'):colors[n]=[70,120,170,255]
    elif n.startswith('X_carriage_horizontal'):colors[n]=[160,168,178,255]
-   elif n.startswith(('Z_slide_angle','Z_router_strap_75','Z_lower_tie_75','Z_upper_tie_nut')):colors[n]=[222,184,60,255]
+   elif n.startswith(('Z_slide_angle','Z_router_strap_75','Z_lower_tie_75','Z_upper_tie_nut','Z_nut_bridge_6mm')):colors[n]=[222,184,60,255]
    elif n.startswith('Z_rail_backing'):colors[n]=[205,145,65,255]
  # Two isometric views.
  for i,(az,title) in enumerate([(-55,'FRONT-LEFT ISOMETRIC'),(125,'REAR-RIGHT ISOMETRIC')]):

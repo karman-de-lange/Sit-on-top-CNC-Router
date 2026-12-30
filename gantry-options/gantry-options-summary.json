@@ -1,8 +1,8 @@
 {
   "A": {
-    "version": "v6.1-audited-option-A",
+    "version": "v6.2-audited-option-A",
     "label": "Option A: Monolithic 100x75x6 Angle + 4x M8 Tie Rods + Bolted Outrigger",
-    "parts_count": 235,
+    "parts_count": 236,
     "machine_bbox_mm": {
       "min": [
         -100.0,
@@ -27,13 +27,13 @@
     },
     "under_gantry_clearance_mm": 86.0,
     "alignment_check": {
-      "spindle_Y": 441.5,
+      "spindle_Y": 435.5,
       "front_Y_block_Y": 443.5,
-      "spindle_to_front_Y_block_offset_mm": -2.0,
+      "spindle_to_front_Y_block_offset_mm": -8.0,
       "Z_screw_X": 510.0,
       "spindle_X": 510.0,
       "Z_screw_to_spindle_X_offset_mm": 0.0,
-      "Z_motor_Y_behind_spindle_mm": 68.0
+      "Z_motor_Y_behind_spindle_mm": 74.0
     },
     "usable_travel_mm": {
       "Y_minus": 341.8,
@@ -42,18 +42,18 @@
       "X_minus": 341.0,
       "X_plus": 341.0,
       "X_total": 682.0,
-      "Z_minus": 100.0,
-      "Z_plus": 0.0,
-      "Z_total": 100.0,
+      "Z_minus": 102.5,
+      "Z_plus": 14.5,
+      "Z_total": 117.0,
       "bit_tip_home_Z": 25.0,
-      "bit_tip_min_Z": -75.0
+      "bit_tip_min_Z": -77.5
     },
     "mass_kg": {
-      "total": 97.31,
-      "gantry_group": 26.45,
+      "total": 98.85,
+      "gantry_group": 26.39,
       "by_material": {
-        "steel": 70.71,
-        "bearing_steel": 16.99,
+        "steel": 70.46,
+        "bearing_steel": 18.79,
         "alu": 1.19,
         "motor": 6.52,
         "pu": 0.03,
@@ -63,14 +63,14 @@
       }
     },
     "intra_group_clashes": [],
-    "thread_engagement_pairs_verified": 58,
+    "thread_engagement_pairs_verified": 56,
     "collisions_27_corners": [],
-    "elapsed_s": 15.32
+    "elapsed_s": 15.79
   },
   "B": {
-    "version": "v6.1-audited-option-B",
+    "version": "v6.2-audited-option-B",
     "label": "Option B: Beam-on-Top Saddle + Vertical M10 Through-Bolts/Crush Sleeves",
-    "parts_count": 237,
+    "parts_count": 238,
     "machine_bbox_mm": {
       "min": [
         -100.0,
@@ -95,13 +95,13 @@
     },
     "under_gantry_clearance_mm": 90.0,
     "alignment_check": {
-      "spindle_Y": 441.5,
+      "spindle_Y": 435.5,
       "front_Y_block_Y": 443.5,
-      "spindle_to_front_Y_block_offset_mm": -2.0,
+      "spindle_to_front_Y_block_offset_mm": -8.0,
       "Z_screw_X": 510.0,
       "spindle_X": 510.0,
       "Z_screw_to_spindle_X_offset_mm": 0.0,
-      "Z_motor_Y_behind_spindle_mm": 68.0
+      "Z_motor_Y_behind_spindle_mm": 74.0
     },
     "usable_travel_mm": {
       "Y_minus": 341.8,
@@ -110,18 +110,18 @@
       "X_minus": 341.0,
       "X_plus": 341.0,
       "X_total": 682.0,
-      "Z_minus": 100.0,
-      "Z_plus": 0.0,
-      "Z_total": 100.0,
+      "Z_minus": 102.5,
+      "Z_plus": 14.5,
+      "Z_total": 117.0,
       "bit_tip_home_Z": 25.0,
-      "bit_tip_min_Z": -75.0
+      "bit_tip_min_Z": -77.5
     },
     "mass_kg": {
-      "total": 101.55,
-      "gantry_group": 30.69,
+      "total": 103.09,
+      "gantry_group": 30.63,
       "by_material": {
-        "steel": 74.95,
-        "bearing_steel": 16.99,
+        "steel": 74.7,
+        "bearing_steel": 18.79,
         "alu": 1.19,
         "motor": 6.52,
         "pu": 0.03,
@@ -131,14 +131,14 @@
       }
     },
     "intra_group_clashes": [],
-    "thread_engagement_pairs_verified": 55,
+    "thread_engagement_pairs_verified": 53,
     "collisions_27_corners": [],
-    "elapsed_s": 15.19
+    "elapsed_s": 15.38
   },
   "C": {
-    "version": "v6.1-audited-option-C",
+    "version": "v6.2-audited-option-C",
     "label": "Option C: Deep 10 mm Side Plate + Twin 100x75x6 Cleats + 4x M8 Tie Rods",
-    "parts_count": 235,
+    "parts_count": 236,
     "machine_bbox_mm": {
       "min": [
         -100.0,
@@ -163,13 +163,13 @@
     },
     "under_gantry_clearance_mm": 90.0,
     "alignment_check": {
-      "spindle_Y": 441.5,
+      "spindle_Y": 435.5,
       "front_Y_block_Y": 443.5,
-      "spindle_to_front_Y_block_offset_mm": -2.0,
+      "spindle_to_front_Y_block_offset_mm": -8.0,
       "Z_screw_X": 510.0,
       "spindle_X": 510.0,
       "Z_screw_to_spindle_X_offset_mm": 0.0,
-      "Z_motor_Y_behind_spindle_mm": 68.0
+      "Z_motor_Y_behind_spindle_mm": 74.0
     },
     "usable_travel_mm": {
       "Y_minus": 341.8,
@@ -178,18 +178,18 @@
       "X_minus": 341.0,
       "X_plus": 341.0,
       "X_total": 682.0,
-      "Z_minus": 100.0,
-      "Z_plus": 0.0,
-      "Z_total": 100.0,
+      "Z_minus": 102.5,
+      "Z_plus": 14.5,
+      "Z_total": 117.0,
       "bit_tip_home_Z": 25.0,
-      "bit_tip_min_Z": -75.0
+      "bit_tip_min_Z": -77.5
     },
     "mass_kg": {
-      "total": 105.8,
-      "gantry_group": 34.94,
+      "total": 107.34,
+      "gantry_group": 34.88,
       "by_material": {
-        "steel": 79.2,
-        "bearing_steel": 16.99,
+        "steel": 78.95,
+        "bearing_steel": 18.79,
         "alu": 1.19,
         "motor": 6.52,
         "pu": 0.03,
@@ -199,8 +199,8 @@
       }
     },
     "intra_group_clashes": [],
-    "thread_engagement_pairs_verified": 58,
+    "thread_engagement_pairs_verified": 56,
     "collisions_27_corners": [],
-    "elapsed_s": 15.02
+    "elapsed_s": 14.93
   }
 }

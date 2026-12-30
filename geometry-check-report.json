@@ -1,7 +1,7 @@
 {
-  "version": "v6.1-audited-option-A",
+  "version": "v6.2-audited-option-A",
   "label": "Option A: Monolithic 100x75x6 Angle + 4x M8 Tie Rods + Bolted Outrigger",
-  "parts_count": 235,
+  "parts_count": 236,
   "machine_bbox_mm": {
     "min": [
       -100.0,
@@ -26,13 +26,13 @@
   },
   "under_gantry_clearance_mm": 86.0,
   "alignment_check": {
-    "spindle_Y": 441.5,
+    "spindle_Y": 435.5,
     "front_Y_block_Y": 443.5,
-    "spindle_to_front_Y_block_offset_mm": -2.0,
+    "spindle_to_front_Y_block_offset_mm": -8.0,
     "Z_screw_X": 510.0,
     "spindle_X": 510.0,
     "Z_screw_to_spindle_X_offset_mm": 0.0,
-    "Z_motor_Y_behind_spindle_mm": 68.0
+    "Z_motor_Y_behind_spindle_mm": 74.0
   },
   "usable_travel_mm": {
     "Y_minus": 341.8,
@@ -41,18 +41,18 @@
     "X_minus": 341.0,
     "X_plus": 341.0,
     "X_total": 682.0,
-    "Z_minus": 100.0,
-    "Z_plus": 0.0,
-    "Z_total": 100.0,
+    "Z_minus": 102.5,
+    "Z_plus": 14.5,
+    "Z_total": 117.0,
     "bit_tip_home_Z": 25.0,
-    "bit_tip_min_Z": -75.0
+    "bit_tip_min_Z": -77.5
   },
   "mass_kg": {
-    "total": 97.31,
-    "gantry_group": 26.45,
+    "total": 98.85,
+    "gantry_group": 26.39,
     "by_material": {
-      "steel": 70.71,
-      "bearing_steel": 16.99,
+      "steel": 70.46,
+      "bearing_steel": 18.79,
       "alu": 1.19,
       "motor": 6.52,
       "pu": 0.03,
@@ -62,9 +62,9 @@
     }
   },
   "intra_group_clashes": [],
-  "thread_engagement_pairs_verified": 58,
+  "thread_engagement_pairs_verified": 56,
   "collisions_27_corners": [],
-  "elapsed_s": 15.32,
+  "elapsed_s": 15.79,
   "combined_angle_check": {
     "angles": [
       {
@@ -233,7 +233,7 @@
           "xz_clearance_mm": 1.6
         },
         {
-          "part": "Z_slide_angle_left_100x75x6_250mm",
+          "part": "Z_slide_angle_left_100x75x6_200mm",
           "xz_clearance_mm": 3.1
         },
         {
@@ -245,8 +245,8 @@
           "xz_clearance_mm": 6.0
         },
         {
-          "part": "Y_nut_drive_4x_M5_bolts_left",
-          "xz_clearance_mm": 13.982
+          "part": "laser_module_2x_M4_bolts",
+          "xz_clearance_mm": 6.879
         }
       ],
       "hold_down_M10_fasteners_right_front": [
@@ -255,7 +255,7 @@
           "xz_clearance_mm": 1.6
         },
         {
-          "part": "Z_slide_angle_right_100x75x6_250mm",
+          "part": "Z_slide_angle_right_100x75x6_200mm",
           "xz_clearance_mm": 3.1
         },
         {
@@ -285,12 +285,12 @@
           "xz_clearance_mm": 6.0
         },
         {
-          "part": "Y_nut_drive_4x_M5_bolts_left",
-          "xz_clearance_mm": 13.982
+          "part": "laser_module_2x_M4_bolts",
+          "xz_clearance_mm": 6.879
         },
         {
-          "part": "Y_HGH20CA_block_left_rear",
-          "xz_clearance_mm": 15.297
+          "part": "Y_nut_drive_4x_M5_bolts_left",
+          "xz_clearance_mm": 13.982
         }
       ],
       "hold_down_M10_fasteners_right_rear": [
@@ -311,8 +311,8 @@
           "xz_clearance_mm": 13.982
         },
         {
-          "part": "Y_HGH20CA_block_right_rear",
-          "xz_clearance_mm": 15.297
+          "part": "Z_HGH20CA_block_right_lower",
+          "xz_clearance_mm": 14.6
         }
       ]
     },
@@ -425,112 +425,124 @@
     "bracket_bounds_home_mm": [
       [
         409.5,
-        429.5,
-        245.0
+        423.5,
+        100.0
       ],
       [
-        459.5,
-        504.5,
-        345.0
+        460.5,
+        498.5,
+        210.0
       ]
     ],
     "bracket_watertight": true,
     "bracket_solids": 1,
     "bracket_clearances_mm": {
-      "Z_HGH15CA_block_left_lower": {
-        "distance_mm": 70.95,
+      "Z_HGH20CA_block_left_lower": {
+        "distance_mm": 6.0,
         "intersection_mm3": 0.0
       },
-      "Z_HGH15CA_block_left_upper": {
-        "distance_mm": 6.01,
+      "Z_HGH20CA_block_left_upper": {
+        "distance_mm": 6.0,
         "intersection_mm3": 0.0
       },
       "router_endmill_6mm": {
-        "distance_mm": 194.24,
+        "distance_mm": 80.35,
         "intersection_mm3": 0.0
       },
       "router_collet_nut_ER11": {
-        "distance_mm": 177.11,
+        "distance_mm": 68.86,
         "intersection_mm3": 0.0
       },
       "router_spindle_nose": {
-        "distance_mm": 159.84,
+        "distance_mm": 54.78,
         "intersection_mm3": 0.0
       },
       "router_body_65mm_palm_router": {
-        "distance_mm": 43.97,
+        "distance_mm": 43.02,
         "intersection_mm3": 0.0
       },
       "router_top_cap": {
-        "distance_mm": 47.18,
+        "distance_mm": 55.35,
         "intersection_mm3": 0.0
       },
       "router_power_cord_stub": {
-        "distance_mm": 72.16,
+        "distance_mm": 84.49,
         "intersection_mm3": 0.0
       },
       "Z_router_strap_75x6_front_bent_ears": {
-        "distance_mm": 71.32,
+        "distance_mm": 49.75,
         "intersection_mm3": 0.0
       },
       "Z_router_strap_4x_M5x12_bolts": {
-        "distance_mm": 73.61,
+        "distance_mm": 45.0,
         "intersection_mm3": 0.0
       },
-      "Z_slide_angle_left_100x75x6_250mm": {
+      "Z_slide_angle_left_100x75x6_200mm": {
         "contact_allowed": true,
         "intersection_mm3": 0.0
       }
     },
     "nominal_40x40_laser_envelope": {
       "intersection_with_bracket_mm3": 0.0,
-      "distance_to_router_mm": 10.0,
-      "distance_to_bit_mm": 116.82
+      "distance_to_router_mm": 12.27,
+      "distance_to_bit_mm": 48.52
     },
     "full_plunge": {
-      "bracket_min_z_mm": 145.0,
-      "laser_assembly_min_z_mm": 123.0,
+      "bracket_min_z_mm": 0.0,
+      "laser_assembly_min_z_mm": -20.0,
       "bit_tip_z_mm": -75.0,
-      "bracket_to_bit_distance_mm": 194.24
+      "bracket_to_bit_distance_mm": 80.35
     },
     "m5_driver_access": [
       {
         "x": 424.0,
-        "z": 256.0,
-        "blocked_with_laser_fitted": [],
-        "blocked_before_fitting_laser": []
+        "z": 108.0,
+        "blocked_with_laser_fitted": [
+          "laser_bracket_3x_M5_bolts"
+        ],
+        "blocked_before_fitting_laser": [
+          "laser_bracket_3x_M5_bolts"
+        ]
       },
       {
         "x": 424.0,
-        "z": 334.0,
-        "blocked_with_laser_fitted": [],
-        "blocked_before_fitting_laser": []
+        "z": 155.0,
+        "blocked_with_laser_fitted": [
+          "laser_bracket_3x_M5_bolts"
+        ],
+        "blocked_before_fitting_laser": [
+          "laser_bracket_3x_M5_bolts"
+        ]
       },
       {
         "x": 424.0,
-        "z": 295.0,
-        "blocked_with_laser_fitted": [],
-        "blocked_before_fitting_laser": []
+        "z": 196.0,
+        "blocked_with_laser_fitted": [
+          "laser_bracket_3x_M5_bolts"
+        ],
+        "blocked_before_fitting_laser": [
+          "laser_bracket_3x_M5_bolts"
+        ]
       }
     ],
     "tapped_holes": [
       {
         "x": 424.0,
-        "z": 256.0,
+        "z": 108.0,
         "tapped_hole_obstruction_mm3": 0.0,
         "depth_mm": 5.5,
         "engagement_mm": 5.0
       },
       {
         "x": 424.0,
-        "z": 334.0,
+        "z": 155.0,
         "tapped_hole_obstruction_mm3": 0.0,
         "depth_mm": 5.5,
         "engagement_mm": 5.0
       },
       {
         "x": 424.0,
-        "z": 295.0,
+        "z": 196.0,
         "tapped_hole_obstruction_mm3": 0.0,
         "depth_mm": 5.5,
         "engagement_mm": 5.0
@@ -539,110 +551,114 @@
     "z_block_bolt_driver_access": [
       {
         "side": "left",
-        "x": 437.0,
-        "z": 121.0,
+        "x": 420.0,
+        "z": 128.75,
         "blocked_by": []
       },
       {
         "side": "left",
-        "x": 437.0,
-        "z": 151.0,
+        "x": 420.0,
+        "z": 164.75,
         "blocked_by": []
       },
       {
         "side": "left",
-        "x": 463.0,
-        "z": 121.0,
+        "x": 452.0,
+        "z": 128.75,
+        "blocked_by": [
+          "laser_module_5W_diode_40x40x120"
+        ]
+      },
+      {
+        "side": "left",
+        "x": 452.0,
+        "z": 164.75,
+        "blocked_by": [
+          "laser_module_5W_diode_40x40x120"
+        ]
+      },
+      {
+        "side": "left",
+        "x": 420.0,
+        "z": 223.25,
         "blocked_by": []
       },
       {
         "side": "left",
-        "x": 463.0,
-        "z": 151.0,
+        "x": 420.0,
+        "z": 259.25,
         "blocked_by": []
       },
       {
         "side": "left",
-        "x": 437.0,
-        "z": 199.0,
+        "x": 452.0,
+        "z": 223.25,
         "blocked_by": []
       },
       {
         "side": "left",
-        "x": 437.0,
-        "z": 229.0,
-        "blocked_by": []
-      },
-      {
-        "side": "left",
-        "x": 463.0,
-        "z": 199.0,
-        "blocked_by": []
-      },
-      {
-        "side": "left",
-        "x": 463.0,
-        "z": 229.0,
+        "x": 452.0,
+        "z": 259.25,
         "blocked_by": []
       },
       {
         "side": "right",
-        "x": 557.0,
-        "z": 121.0,
+        "x": 568.0,
+        "z": 128.75,
         "blocked_by": []
       },
       {
         "side": "right",
-        "x": 557.0,
-        "z": 151.0,
+        "x": 568.0,
+        "z": 164.75,
         "blocked_by": []
       },
       {
         "side": "right",
-        "x": 583.0,
-        "z": 121.0,
+        "x": 600.0,
+        "z": 128.75,
         "blocked_by": []
       },
       {
         "side": "right",
-        "x": 583.0,
-        "z": 151.0,
+        "x": 600.0,
+        "z": 164.75,
         "blocked_by": []
       },
       {
         "side": "right",
-        "x": 557.0,
-        "z": 199.0,
+        "x": 568.0,
+        "z": 223.25,
         "blocked_by": []
       },
       {
         "side": "right",
-        "x": 557.0,
-        "z": 229.0,
+        "x": 568.0,
+        "z": 259.25,
         "blocked_by": []
       },
       {
         "side": "right",
-        "x": 583.0,
-        "z": 199.0,
+        "x": 600.0,
+        "z": 223.25,
         "blocked_by": []
       },
       {
         "side": "right",
-        "x": 583.0,
-        "z": 229.0,
+        "x": 600.0,
+        "z": 259.25,
         "blocked_by": []
       }
     ],
     "laser_m4_driver_access": [
       {
-        "y": 449.5,
-        "z": 273.0,
+        "y": 469.5,
+        "z": 144.0,
         "blocked_by": []
       },
       {
-        "y": 449.5,
-        "z": 313.0,
+        "y": 469.5,
+        "z": 184.0,
         "blocked_by": []
       }
     ],

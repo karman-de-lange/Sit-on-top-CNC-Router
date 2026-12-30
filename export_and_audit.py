@@ -1,4 +1,4 @@
-"""Export v6.1 main model (Option A) + all 3 gantry variants, and run FULL intra-group & 27-corner inter-group audit."""
+"""Export v6.2 main model (Option A) + all 3 gantry variants, and run FULL intra-group & 27-corner inter-group audit."""
 import csv, json, os, time
 import numpy as np
 import trimesh
@@ -76,10 +76,10 @@ def is_thread_engagement(n1, n2):
         # Verify same region/axis
         if ("Y_HGR20_rail" in a and "Y_rail_internal_backing_strip" in b) or            ("X_HGR20_rail" in a and "X_rail_internal_backing_strip" in b) or            ("X_BF12_BK12" in a and "internal_backing_plate" in b) or            ("Y_BF12" in a and "Y_screw_bracket" in b) or            ("Y_BK12" in a and "Y_screw_bracket" in b) or            ("Y_block" in a and "Y_HGH20CA_block" in b) or            ("X_carriage_plate_16x" in a and "X_HGH20CA_block" in b) or            ("Z_blocks_16x" in a and "Z_HGH15CA_block" in b) or            ("Z_HGR15_rail" in a and "Z_rail_backing_bar" in b) or            ("Z_backing_bars" in a and "Z_rail_backing_bar" in b) or            ("nut_drive" in a and "Y_SFU16_nut_housing" in b) or            ("X_nut_housing" in a and "X_SFU16_nut_housing" in b) or            ("Z_nut_housing" in a and "Z_SFU16_nut_housing" in b) or            ("router_clamp" in a and "router_clamp" in b) or            ("laser_bracket" in a and "Z_rail_backing_bar" in b) or            ("gantry_cleats" in a and "gantry_deep_side_plate" in b) or ("gantry_rear_shear_stop_M6_bolts" in a and "gantry_monolithic_upright" in b):
             return True
-    # Z slide B: bolts tapping into the carriage verticals / horizontal bars, the angle legs, ties and strap
-    if a.startswith("Z_rail_8x_M4x16") and (b.startswith("X_carriage_vertical_") or b.startswith("X_carriage_horizontal_") or b.endswith("lower_extension")):
+    # Z slide B (v6.2 HGR20/HGH20CA): bolts tapping into the carriage verticals / horizontal bars, the angle legs, ties and strap
+    if a.startswith("Z_rail_10x_M5x16") and (b.startswith("X_carriage_vertical_") or b.startswith("X_carriage_horizontal_") or b.endswith("lower_extension")):
         return True
-    if a.startswith("Z_blocks_16x_M4x12") and "HGH15CA_block" in b:
+    if a.startswith("Z_blocks_16x_M5x14") and "HGH20CA_block" in b:
         return True
     if a.startswith(("Z_router_strap_4x", "laser_bracket_3x")) and b.startswith("Z_slide_angle_"):
         return True
@@ -122,9 +122,9 @@ def compute_limits(B, option):
 
     # Z slide B: rails are fixed on the X carriage (lowered 100 mm); the blocks ride with the slide.
     # Down travel ends when the lower block reaches the bottom of the rail; up travel ends at the rail top.
-    z_rail = B["Z_HGR15_rail_left_250mm"]["mesh"].bounds
-    z_ub = B["Z_HGH15CA_block_left_upper"]["mesh"].bounds
-    z_lb = B["Z_HGH15CA_block_left_lower"]["mesh"].bounds
+    z_rail = B["Z_HGR20_rail_left_300mm"]["mesh"].bounds
+    z_ub = B["Z_HGH20CA_block_left_upper"]["mesh"].bounds
+    z_lb = B["Z_HGH20CA_block_left_lower"]["mesh"].bounds
     z_minus_rail = float(z_lb[0, 2] - z_rail[0, 2])
     z_plus_rail = float(z_rail[1, 2] - z_ub[1, 2])
     z_nh = B["Z_SFU16_nut_housing"]["mesh"].bounds
@@ -244,7 +244,7 @@ for opt in ("A", "B", "C"):
                             for p in parts if p["group"] == "gantry"), 2)
 
     rep = dict(
-        version=f"v6.1-audited-option-{opt}",
+        version=f"v6.2-audited-option-{opt}",
         label=label,
         parts_count=len(parts),
         machine_bbox_mm=dict(min=mmin, max=mmax, size=msize),
@@ -281,7 +281,7 @@ for opt in ("A", "B", "C"):
         for p in parts:
             mats.setdefault(p["material"], p["color"])
         with open(os.path.join(OUT, "open-bottom-cnc-router.mtl"), "w") as f:
-            f.write("# open-bottom CNC router v6.1 materials\n")
+            f.write("# open-bottom CNC router v6.2 materials\n")
             for k, c in mats.items():
                 f.write(f"newmtl {k}\nKd {c[0]/255:.4f} {c[1]/255:.4f} {c[2]/255:.4f}\nKa 0.1 0.1 0.1\nKs 0.3 0.3 0.3\nd {c[3]/255:.3f}\nillum 2\n\n")
         with open(os.path.join(OUT, "geometry-check-report.json"), "w") as f:

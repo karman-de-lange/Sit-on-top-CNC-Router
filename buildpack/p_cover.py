@@ -7,7 +7,7 @@ from raster import render_ortho, project_point
 def page_cover(num, total):
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'geometry-check-report.json')) as fh:
         report = json.load(fh)
-    fig = new_page('Open-Bottom Sit-on-Top CNC Router — Build Pack', 'v6.1 audited bolted rebuild · angle X carriage · Z slide B · gantry option A: monolithic 100×75×6 (own stock) angle uprights + 4× M8 tie rods', num, total)
+    fig = new_page('Open-Bottom Sit-on-Top CNC Router — Build Pack', 'v6.2 audited bolted rebuild · 200 mm Z slide B on HGR20/HGH20CA · low slotted removable laser · gantry option A: 100×75×6 uprights + 4× M8 tie rods', num, total)
     parts = [p for p in PARTS if p['group'] != 'reference']
     img, proj = render(parts, elev=27, azim=-125, width=2200)
     ax = fig.add_axes([0.01, 0.20, 0.70, 0.72])
@@ -24,8 +24,8 @@ def page_cover(num, total):
         ('Inside opening', '920 × 1020'),
         ('Usable travel X', '682.0'),
         ('Usable travel Y', '738.5'),
-        ('Usable travel Z', '100.0'),
-        ('Bit tip, home → plunge', '+25.0 → −75.0'),
+        ('Usable travel Z', f"{report['usable_travel_mm']['Z_total']:.1f}"),
+        ('Bit tip, home → plunge', f"+{report['usable_travel_mm']['bit_tip_home_Z']:.1f} → {report['usable_travel_mm']['bit_tip_min_Z']:.1f}"),
         ('Under-gantry clearance', f"{report['under_gantry_clearance_mm']:.1f}"),
         ('Max height (Z)', f"{report['machine_bbox_mm']['max'][2]:g}"),
         ('Total mass', f"{report['mass_kg']['total']:.2f} kg"),

@@ -1,4 +1,10 @@
-"""Open-bottom sit-on-top CNC router — v6.1 Audited Bolted Rebuild (1:1 mm).
+"""Open-bottom sit-on-top CNC router — v6.2 Audited Bolted Rebuild (1:1 mm).
+
+v6.2: Z slide angles shortened from 250 to 200 mm (Z 100..300 at home); Z axis upgraded to HGR20/HGH20CA (300 mm rails
+at 148 mm spacing X=436/584 directly over X blocks, 94.5 mm block c/c, left/right 75x6 carriage uprights extended to
+Z=306 to back full rail, 6 mm 75x6 packer behind Z nut bridge, inner M5 block bolts 5.25 mm clear of angle root fillet);
+laser moved to a low, removable, ±15 mm slotted 100x75x6 L-bracket (nominal lens bottom Z=80 at home -> 30 mm focus on
+Z=0 gives 15.0 mm collet-nut clearance with bit removed; laser+bracket unbolts as one unit via 3x M5 for routing).
 
 v6.1: X carriage horizontal bars -> two own 100x75x6 angles (100 mm faces at Z 51..151 / 153..253, 75 mm return legs
 back toward the gantry, below and above the beam); 4 solid 75x15 X spacers -> 16x 15 mm sleeves from 19x2 tube;
@@ -195,8 +201,7 @@ def block_mesh(size, axis, c_lat, base, c_along, normal="+z"):
     lo, hi = sorted([base, top])
     body = box(-W / 2, W / 2, c_along - L / 2, c_along + L / 2, lo, hi)
     zl, zh = sorted([base - sgn * 1.0, base + sgn * r["H"]])
-    chan = box(-rw / 2 - 0.6, rw / 2 + 0.6, c_along - L / 2 - 1, c_along + L / 2 + 1, zl, zh)
-    body = diff(body, chan)
+    chan = box(-rw / 2 - 0.6, rw / 2 + 0.6, c_along - L / 2 - b["end_t"] - 1.0, c_along + L / 2 + b["end_t"] + 1.0, zl, zh)
     d = 4.2 if size == 20 else 3.3
     px = 16.0 if size == 20 else 13.0
     py = 18.0 if size == 20 else 15.0
@@ -214,7 +219,7 @@ def block_mesh(size, axis, c_lat, base, c_along, normal="+z"):
     nip_base = c_along + L / 2 + b["end_t"]
     nip_z = base + sgn * (r["H"] + (H - r["H"]) / 2)
     extras.append(cyl("y", 0, nip_z, nip_base, nip_base + 5.0, b["nip_d"] / 2, 12))
-    m = union([body] + extras)
+    m = diff(union([body] + extras), chan)
     V = m.vertices.copy()
     if axis == "y" and nax == "z":
         Vw = np.c_[V[:, 0] + c_lat, V[:, 1], V[:, 2]]
@@ -246,7 +251,7 @@ def build_router(gantry_option="A"):
         RAIL_Y0=60.0, RAIL_LEN=1000.0,
         XRAIL_X0=10.0,
         SCREW_LEN=1000.0,
-        ZRAIL_LEN=250.0,
+        ZRAIL_LEN=300.0,
         Z_SCREW_LEN=300.0,
         ROUTER_BODY_TOP_ABOVE_BIT=230.0,
         BIT_TIP_AT_Z0=25.0,
@@ -851,11 +856,11 @@ def build_router(gantry_option="A"):
     ZS_BACK = ZS_Y - 20.0            # 485.5
     ZS_FRONT = ZS_BACK - ZT          # 475.5
     Z_BAR_T = 21.0                   # 15 mm (owned 75x15) + 6 mm (owned 75x6)
-    Z_RAIL_BASE = ZS_BACK + Z_BAR_T  # 506.5 (= XC_FRONT - 24.0)
-    ZRAIL_X = {"left": P["XHOME"] - 60.0, "right": P["XHOME"] + 60.0}   # 450, 570
+    Z_RAIL_BASE = XC_FRONT - 30.0    # 504.5 (HGR20 + HGH20CA = 30 mm)
+    ZRAIL_X = {"left": P["XHOME"] - 74.0, "right": P["XHOME"] + 74.0}   # 436, 584 (148 mm spacing, directly over X blocks!)
     dz_g = GZ0 - 88.0                # -2.0 (Option A) or 2.0 (Options B & C)
-    ZB_Z = (138.0 + dz_g, 216.0 + dz_g)   # 78 mm c/c -> 100.0 mm Z travel & all 16 M4 bolts clear of 38 mm X spacers!
-    ZR0, ZR1 = 104.5 + dz_g, 354.5 + dz_g  # 250 mm rails -> 100.0 mm exact Z travel!
+    ZB_Z = (148.75 + dz_g, 243.25 + dz_g) # 94.5 mm c/c (146.75, 241.25 for Opt A) -> lower block on angle at full plunge
+    ZR0, ZR1 = 104.5 + dz_g, 404.5 + dz_g # 300 mm rails -> lowered 100 mm to Z = 2.5..302.5 (Opt A)
     ZBAR_X = {"left": (404.5, 479.5), "right": (540.5, 615.5)}        # 75 mm wide owned bars — ZERO ripping, ZERO notching!
     ZS_X = (404.5, 615.5)            # 211 mm wide Z slide (fits inside 230 mm X carriage, clears flipped corner M10 heads!)
 
@@ -864,7 +869,7 @@ def build_router(gantry_option="A"):
     d = dz_g
     xc_lower = (53.0 + d, 153.0 + d)       # 100 mm wide (from bought 100x10)
     xc_upper = (155.0 + d, 255.0 + d)      # 100 mm wide (from bought 100x10)
-    zside = (53.0 + d, 255.0 + d)         # 202 mm long (owned 75x6); separate lower extension continues down to Z = 2
+    zside = (53.0 + d, 308.0 + d)         # 255 mm long (owned 75x6, Z 51..306 Opt A) to fully back 300 mm Z rail (top 302.5); lower extension Z 2..51
     XV_BOUNDS = {"left": (395.0, 470.0), "center": (472.5, 547.5), "right": (550.0, 625.0)}
     hcuts, vcuts = [], {"left": [], "center": [], "right": []}
     xc_xblock_bolts = []
@@ -938,8 +943,8 @@ def build_router(gantry_option="A"):
     # Additional M5 low-head through-bolts tying the 75x6 vertical members to both 100x10 horizontal bars.
     tie_bolts = []
     tie_holes = []
-    # Side tie bolts moved off the Z-rail centre lines (rails now sit on the front of these verticals): X = 426 / 594.
-    for nm, hx in (("left", 426.0), ("right", 594.0)):
+    # Side tie bolts clear of Z rails (426..446 / 574..594) and X-block bolts (418, 454 / 566, 602): X = 410 / 610.
+    for nm, hx in (("left", 410.0), ("right", 610.0)):
         for hz in (138.0 + d, 216.0 + d):
             tie_holes.append((nm, hx, hz))
     for sx in (-20.0, 20.0):
@@ -957,16 +962,17 @@ def build_router(gantry_option="A"):
             nyloc_axis("y", hx, hz, XC_BACK + 1.0, XC_BACK + 6.0, 5.0),
         ]
 
-    # Z HGR15 rails bolt onto the front of the 75x6 verticals (M4 tapped). Holes shifted 4 mm down from the centred pattern.
+    # Z HGR20 rails (300 mm, 5 holes/rail) bolt onto front of 75x6 verticals (M5 tapped, 4.2 mm pilot).
+    # Holes shifted 4 mm down (28.5, 88.5, 148.5, 208.5, 268.5 Opt A) so Z=148.5 misses the 151..153 gap between horizontal angles.
     _zr_lo, _zr_hi = ZR0 - 100.0, ZR1 - 100.0
-    _r = RAIL[15]
+    _r = RAIL[20]
     _n = int(math.floor(((_zr_hi - _zr_lo) - 2 * _r["end"]) / _r["pitch"])) + 1
     _st = _zr_lo + ((_zr_hi - _zr_lo) - (_n - 1) * _r["pitch"]) / 2
     Z_RAIL_HOLES = [_st + i * _r["pitch"] - 4.0 for i in range(_n)]
     for nm, xr in ZRAIL_X.items():
         for hz in Z_RAIL_HOLES:
-            vcuts[nm].append(through_y(xr, hz, XC_FRONT, XH_FRONT, 1.65, 14))
-            hcuts.append(cyl("y", xr, hz, XH_FRONT - 0.5, XH_FRONT + 4.5, 1.65, 14))
+            vcuts[nm].append(through_y(xr, hz, XC_FRONT, XH_FRONT, 2.1, 14))
+            hcuts.append(cyl("y", xr, hz, XH_FRONT - 0.5, XH_FRONT + 3.0, 2.1, 14))
 
     # v6.1 Layout A: two own 100x75x6 angles, 230 mm long. 100 mm faces at the old bar positions (Z 51..151, 153..253),
     # back face at XC_BACK (546.5). 75 mm return legs point back toward the gantry (to Y 615.5): lower angle leg at
@@ -1003,9 +1009,9 @@ def build_router(gantry_option="A"):
     # Two own 100x75x6 angles, 250 mm long: 75 mm back legs bolted onto the block faces, running outward;
     # 100 mm legs point forward, one on each side of the router (65 mm apart). Front strap clamps the router;
     # lower tie behind the router; upper tie = bridge for the Z nut housing. All bolted.
-    ANG_YB = XC_FRONT - 24.0                  # 506.5 = block mounting face
-    ANG_YF = ANG_YB - 6.0                    # 500.5 = front face of the back legs
-    ANG_Z0, ANG_Z1 = 102.0 + d, 352.0 + d    # 250 mm; bottom at Z = 0 at full plunge
+    ANG_YB = XC_FRONT - 30.0                  # 504.5 = HGH20CA block mounting face (6 mm further forward than HGH15)
+    ANG_YF = ANG_YB - 6.0                    # 498.5 = front face of the back legs
+    ANG_Z0, ANG_Z1 = 102.0 + d, 302.0 + d    # 200 mm (Z 100..300 Opt A); bottom at Z = 0 at 100 mm plunge
     FWD_LEN = 100.0                          # full 100 mm forward legs, no trimming
     TOE_Y = ANG_YB - FWD_LEN                 # 406.5; strap ears span the 1.5 mm gap to the front strap at Y = 405
     ZR_LO, ZR_HI = ZR0 - 100.0, ZR1 - 100.0
@@ -1027,19 +1033,19 @@ def build_router(gantry_option="A"):
         pts2 = [(xc + bx * b, ANG_YB - a) for a, b in pts]
         return extrude_poly(pts2, ANG_Z0, ANG_Z1, "xy")
 
-    # rails on the carriage, blocks flipped onto the slide
+    # rails on the carriage, blocks flipped onto the slide (v6.2: HGR20 300 mm + HGH20CA)
     z_rail_bolts = []
     z_rail_holes = {}
     for nm, xr in ZRAIL_X.items():
         for j, zc in enumerate(ZB_Z):
-            blk = mirror_y(block_mesh(15, "z", xr, Z_RAIL_BASE, zc, "+y"), Z_RAIL_BASE + 12.0)
-            add(f"Z_HGH15CA_block_{nm}_{'lower' if j == 0 else 'upper'}", blk, COL["block"], "zslide", "bearing_steel")
-        m, b, hp = rail_mesh(15, "z", xr, XC_FRONT, ZR_LO, ZR_HI, "-y", shank_len=16.0, hole_shift=RAIL_HOLE_SHIFT)
+            blk = mirror_y(block_mesh(20, "z", xr, Z_RAIL_BASE, zc, "+y"), Z_RAIL_BASE + 15.0)
+            add(f"Z_HGH20CA_block_{nm}_{'lower' if j == 0 else 'upper'}", blk, COL["block"], "zslide", "bearing_steel")
+        m, b, hp = rail_mesh(20, "z", xr, XC_FRONT, ZR_LO, ZR_HI, "-y", shank_len=15.0, hole_shift=RAIL_HOLE_SHIFT)
         z_rail_holes[nm] = hp
-        add(f"Z_HGR15_rail_{nm}_250mm", m, COL["rail"], "xcar", "bearing_steel")
-        # M4x16 from the rail counterbore: 6 mm through the 75x6 vertical + up to 4 mm into the 100x10 bar behind (tapped)
+        add(f"Z_HGR20_rail_{nm}_300mm", m, COL["rail"], "xcar", "bearing_steel")
+        # M5x15 (or M5x16 w/ washer) from rail counterbore (cb_bottom 9 mm from base -> 6.0 mm full thread in 6 mm vertical, flush rear)
         z_rail_bolts.append(b)
-    add("Z_rail_8x_M4x16_bolts", union(z_rail_bolts), COL["bolt"], "xcar", "steel")
+    add("Z_rail_10x_M5x16_bolts", union(z_rail_bolts), COL["bolt"], "xcar", "steel")
 
     # centred Z SFU1605 ballscrew (300 mm) -- unchanged
     zx = P["XHOME"]
@@ -1064,8 +1070,8 @@ def build_router(gantry_option="A"):
     bf_z = bf_block_topmount("z", zx, ZS_Y, tip_fixed_z - P["Z_SCREW_LEN"] - 4.0, "+y", 20.0, 25.0)
     add("Z_BF12_floating_support", bf_z, COL["black"], "xcar", "steel")
 
-    # -------------------------------------------------------------- router (v6.1: whole Z assembly 4 mm closer to the gantry, bit Y = 441.5)
-    ZDY = 4.0
+    # -------------------------------------------------------------- router (v6.2: HGH20CA shifts Z slide 6 mm forward vs v6.1, bit Y = 435.5)
+    ZDY = -2.0
     RT_X = P["XHOME"]
     RT_Y = 437.5 + ZDY
     tip = P["BIT_TIP_AT_Z0"]
@@ -1087,21 +1093,17 @@ def build_router(gantry_option="A"):
     angles = {"left": z_angle(477.5, +1), "right": z_angle(542.5, -1)}
     angle_cuts = {"left": [], "right": []}
 
-    # 16x M4 block bolts through the 75 mm back legs into the tapped block holes (4 per block)
+    # 16x M5x14 block bolts through the 75 mm back legs into tapped HGH20CA holes (4 per block; 8 mm thread engagement).
+    # With rails at X=436/584, inner bolts sit at X=452/568 (head edge 456.25/563.75 -> 5.25 mm clear of r1=10 root fillet!).
     zblk_bolts = []
     for nm, xr in ZRAIL_X.items():
         for zc in ZB_Z:
-            for sx in (-13.0, 13.0):
-                for sz in (-15.0, 15.0):
+            for sx in (-16.0, 16.0):
+                for sz in (-18.0, 18.0):
                     hx, hz = xr + sx, zc + sz
-                    angle_cuts[nm].append(cyl("y", hx, hz, ANG_YF - 1.0, ANG_YB + 1.0, 2.25, 14))
-                    if abs(hx - P["XHOME"]) < 50.0:
-                        # inner bolts sit next to the angle root fillet: M4 low-head recessed 2.5 mm
-                        angle_cuts[nm].append(cyl("y", hx, hz, ANG_YF - 0.5, ANG_YF + 2.5, 3.9, 18))
-                        zblk_bolts.append(socket_screw("y", hx, hz, ANG_YF + 2.5, +1, 4.0, 9.5, head_d=7.0, head_h=2.2))
-                    else:
-                        zblk_bolts.append(socket_screw("y", hx, hz, ANG_YF, +1, 4.0, 12.0))
-    add("Z_blocks_16x_M4x12_bolts", union(zblk_bolts), COL["bolt"], "zslide", "steel")
+                    angle_cuts[nm].append(cyl("y", hx, hz, ANG_YF - 1.0, ANG_YB + 1.0, 2.75, 14))
+                    zblk_bolts.append(socket_screw("y", hx, hz, ANG_YF, +1, 5.0, 14.0))
+    add("Z_blocks_16x_M5x14_bolts", union(zblk_bolts), COL["bolt"], "zslide", "steel")
 
     # front strap 75x6 (trimmed to 45 wide) across the toes, with ends bent back 90 deg along the outside of the side legs
     strap = box(465.5, 554.5, 399.0 + ZDY, 405.0 + ZDY, *STRAP_Z)
@@ -1128,7 +1130,7 @@ def build_router(gantry_option="A"):
         xo = SIDE_OUT[nm]
         angle_cuts[nm].append(cyl("x", 479.0 + ZDY, hz, xo - sgn * 1.0, xo + sgn * 6.5, 2.75, 14))
         lower_cuts.append(cyl("x", 479.0 + ZDY, hz, SIDE_IN[nm] - sgn * 0.5, SIDE_IN[nm] + sgn * 12.0, 2.1, 14))
-        lower_bolts.append(socket_screw("x", 479.0 + ZDY, hz, xo, sgn, 5.0, 16.0))
+        lower_bolts.append(socket_screw("x", 479.0 + ZDY, hz, xo, sgn, 5.0, 16.0, head_h=3.0))
     add("Z_lower_tie_75x6_behind_router", diff(lower, lower_cuts), COL["brass"], "zslide", "steel")
     add("Z_lower_tie_2x_M5x16_bolts", union(lower_bolts), COL["bolt"], "zslide", "steel")
 
@@ -1141,57 +1143,71 @@ def build_router(gantry_option="A"):
             angle_cuts[nm].append(cyl("x", 482.5 + ZDY, hz, xo - sgn * 1.0, xo + sgn * 6.5, 2.75, 14))
             upper_cuts.append(cyl("x", 482.5 + ZDY, hz, SIDE_IN[nm] - sgn * 0.5, SIDE_IN[nm] + sgn * 12.0, 2.1, 14))
             upper_bolts.append(socket_screw("x", 482.5 + ZDY, hz, xo, sgn, 5.0, 16.0))
-    # Z nut housing: 4x M5x16 low-head through the bridge into the housing base (Y = 485.5)
+    # 6 mm packer (owned 75x6 flat bar, 52x46 mm) bridges the 6 mm forward shift from HGH20CA (Y = 483.5..489.5)
+    packer = box(484.0, 536.0, 485.5 + ZDY, 485.5 + ZDY + 6.0, *UP_TIE_Z)
+    packer_cuts = []
+    # Z nut housing: 4x M5x22 low-head through bridge + 6 mm packer into the housing base (Y = 489.5, 13.5 mm thread engagement)
     z_nh_bolts = []
     for sx in (-20.0, 20.0):
         for sz in (8.0, 32.0):
             hx, hz = zx + sx, (nut_c_z - 29.0) + sz
             upper_cuts.append(cyl("y", hx, hz, 479.5 + ZDY - 1.0, 485.5 + ZDY + 1.0, 2.75, 14))
             upper_cuts.append(cyl("y", hx, hz, 479.5 + ZDY - 0.5, 479.5 + ZDY + 3.5, 4.6, 16))
-            z_nh_bolts.append(socket_screw("y", hx, hz, 479.5 + ZDY + 3.5, +1, 5.0, 16.0, head_h=3.5))
+            packer_cuts.append(cyl("y", hx, hz, 485.5 + ZDY - 1.0, 485.5 + ZDY + 7.0, 2.75, 14))
+            z_nh_bolts.append(socket_screw("y", hx, hz, 479.5 + ZDY + 3.5, +1, 5.0, 22.0, head_h=3.5))
     add("Z_upper_tie_nut_bridge_75x6", diff(upper, upper_cuts), COL["brass"], "zslide", "steel")
+    add("Z_nut_bridge_6mm_packer_75x6", diff(packer, packer_cuts), COL["steel"], "zslide", "steel")
     add("Z_upper_tie_4x_M5x16_bolts", union(upper_bolts), COL["bolt"], "zslide", "steel")
     add("Z_nut_housing_4x_M5_bolts", union(z_nh_bolts), COL["bolt"], "zslide", "steel")
 
-    # -------------------------------------------------------------- laser bracket on the left back leg
-    # One 100 mm piece of own 100x75x6 angle. Mounting leg lies on the front of the left back leg;
-    # the other leg runs forward on the left of the laser. Laser stays where it was.
+    # -------------------------------------------------------------- v6.2: low, slotted (±15 mm), removable laser bracket
+    # One 100 mm piece of own 100x75x6 angle bolted to the lower left Z-angle back leg via 3x M5 at X=424 (accessible
+    # with laser fitted -> unbolt 3x M5 to remove laser+bracket as one unit for routing; bit out for lasering).
+    # Nominal mid-slot lens bottom at Z=80.0 (home Opt A): at 30 mm focus on Z=0 (dZ=-50 mm), collet nut clears by 15.0 mm.
     lx0, lx1 = 427.5, 467.5
-    ly1 = 469.5 + ZDY
-    ly0 = ly1 - 40.0
-    lz0, lz1 = 235.0 + d, 355.0 + d   # raised 60 mm so the upper Z-block M4 bolts stay reachable
-    LASER_SIDE_GAP = 12.0
+    ly1 = 489.5                       # 3.0 mm clear in front of bracket mounting leg (Y=492.5); ly0=449.5 -> 6.5 mm behind strap ears (443.0)
+    ly0 = ly1 - 40.0                  # 449.5
+    lz0, lz1 = 92.0 + d, 212.0 + d    # 90..210 (Opt A) -> lens housing Z=80..90 (nominal mid-slot)
+    LASER_SIDE_GAP = 12.0             # forward leg at X=409.5..415.5 -> M4 bolt head at X=405.7 clears corner M10 bolts by 2.3 mm at full X-
     lb_x0 = lx0 - LASER_SIDE_GAP - 6.0       # 409.5
-    LB_Z = (247.0 + d, 347.0 + d)
-    # profile: outer corner at (lb_x0, ANG_YF); leg a along +X on the back leg (to X 471.5), leg b forward (-Y)
+    LB_Z = (102.0 + d, 212.0 + d)            # 100..210 (110 mm tall piece of own 100x75x6 angle)
+    # profile: outer corner at (lb_x0, ANG_YF); mounting leg along +X (51 mm to X=460.5, stops 1 mm short of angle fillet 461.5)
     br = extrude_poly(
-        [(lb_x0 + u, ANG_YF - v) for u, v in angle_profile_2d(50.0, 75.0, 6.0, 10.0, n_arc=16)],
-        LB_Z[0], LB_Z[1], "xy")   # 100 leg trimmed to 50: stops short of the Z-angle root fillet
+        [(lb_x0 + u, ANG_YF - v) for u, v in angle_profile_2d(51.0, 75.0, 6.0, 10.0, n_arc=16)],
+        LB_Z[0], LB_Z[1], "xy")
     lb_bolts, lb_holes = [], []
-    LB_BOLTS = [(424.0, 258.0 + d), (424.0, 336.0 + d), (424.0, 297.0 + d)]
+    # 3x M5 at X=424.0 (clear of laser at X=427.5 and clear of lower Z-block bolts at X=420, Z=128.75/164.75)
+    # Counterbored 2 mm so M5x10 sits flush with ANG_YB (504.5) and never touches the HGH20CA block behind.
+    LB_BOLTS = [(424.0, 110.0 + d), (424.0, 157.0 + d), (424.0, 198.0 + d)]
     for hx, hz in LB_BOLTS:
         lb_holes.append(cyl("y", hx, hz, ANG_YF - 7.0, ANG_YF + 1.0, 2.75, 14))
-        lb_holes.append(cyl("y", hx, hz, ANG_YF - 6.5, ANG_YF - 2.5, 4.5, 16))
+        lb_holes.append(cyl("y", hx, hz, ANG_YF - 16.0, ANG_YF - 4.0, 4.6, 16))
         angle_cuts["left"].append(cyl("y", hx, hz, ANG_YF - 0.5, ANG_YB + 0.5, 2.1, 14))   # M5 tapped in back leg
-        lb_bolts.append(socket_screw("y", hx, hz, ANG_YF - 2.5, +1, 5.0, 10.0, head_d=8.5, head_h=3.2))
-    # access windows over the upper-left Z-block M4 bolts so they stay reachable with the bracket fitted
-    for hx in (437.0, 463.0):
-        for hz in (ZB_Z[1] - 15.0, ZB_Z[1] + 15.0):
-            lb_holes.append(cyl("y", hx, hz, ANG_YF - 7.0, ANG_YF + 1.0, 5.5, 24))
+        lb_bolts.append(socket_screw("y", hx, hz, ANG_YF - 4.0, +1, 5.0, 10.0, head_d=8.5, head_h=3.2))
+    # Ø10.5 mm access windows over the 4 lower-left Z-block M5 bolts (X=420, 452; Z=128.75, 164.75 Opt A)
+    for hx in (ZRAIL_X["left"] - 16.0, ZRAIL_X["left"] + 16.0):
+        for hz in (ZB_Z[0] - 18.0, ZB_Z[0] + 18.0):
+            lb_holes.append(cyl("y", hx, hz, ANG_YF - 17.0, ANG_YF + 1.0, 5.25, 24))
 
+    # ±15 mm vertical focus slots on the forward leg (2x M4 low-head bolts + washers + 12 mm sleeves)
     side_inner = lb_x0 + 6.0
     laser_side_y = (ly0 + ly1) / 2.0
-    laser_side_zs = (277.0 + d, 317.0 + d)
+    laser_side_zs = (146.0 + d, 186.0 + d)    # 144, 184 (Opt A); ±15 mm slots span 129..159 and 169..199 inside 100..210
+    SLOT_HALF = 15.0
     laser_sleeves, laser_screws, laser_module_cuts = [], [], []
     for hz in laser_side_zs:
-        lb_holes.append(cyl("x", laser_side_y, hz, lb_x0 - 1.0, side_inner + 1.0, 2.25, 16))
+        # 4.5 mm wide pill slot spanning hz - 15 .. hz + 15
+        lb_holes.append(box(lb_x0 - 1.0, side_inner + 1.0, laser_side_y - 2.25, laser_side_y + 2.25, hz - SLOT_HALF, hz + SLOT_HALF))
+        lb_holes.append(cyl("x", laser_side_y, hz - SLOT_HALF, lb_x0 - 1.0, side_inner + 1.0, 2.25, 16))
+        lb_holes.append(cyl("x", laser_side_y, hz + SLOT_HALF, lb_x0 - 1.0, side_inner + 1.0, 2.25, 16))
         laser_sleeves.append(diff(
             cyl("x", laser_side_y, hz, side_inner, lx0, 4.0, 24),
             cyl("x", laser_side_y, hz, side_inner - 1.0, lx0 + 1.0, 2.25, 16)))
-        laser_screws.append(socket_screw("x", laser_side_y, hz, lb_x0, +1, 4.0, 22.0, head_d=7.0, head_h=4.0))
+        laser_screws.append(washer_axis("x", laser_side_y, hz, lb_x0 - 0.8, lb_x0, 4.0, od=9.0))
+        laser_screws.append(socket_screw("x", laser_side_y, hz, lb_x0 - 0.8, +1, 4.0, 25.0, head_d=7.0, head_h=3.0))
         laser_module_cuts.append(cyl("x", laser_side_y, hz, lx0 - 1.0, lx0 + 8.0, 1.65, 16))
     br = diff(br, lb_holes)
-    add("laser_bracket_compact_L_mount_100x75x6_angle", br, COL["plate_steel"], "zslide", "steel")
+    add("laser_bracket_slotted_L_mount_100x75x6_angle", br, COL["plate_steel"], "zslide", "steel")
     add("laser_bracket_3x_M5_bolts", union(lb_bolts), COL["bolt"], "zslide", "steel")
     add("laser_module_2x_12mm_spacer_sleeves", union(laser_sleeves), COL["sleeve"], "zslide", "steel")
     add("laser_module_2x_M4_bolts", union(laser_screws), COL["bolt"], "zslide", "steel")
@@ -1207,7 +1223,7 @@ def build_router(gantry_option="A"):
     add("laser_focus_lens_housing", cyl("z", (lx0 + lx1) / 2, (ly0 + ly1) / 2, lz0 - 10.0, lz0, 8.0, 24), COL["laser_accent"], "zslide", "alu", 2700)
 
     for nm, col in (("left", COL["angle"]), ("right", COL["plate_steel"])):
-        add(f"Z_slide_angle_{nm}_100x75x6_250mm", diff(angles[nm], angle_cuts[nm]), col, "zslide", "steel")
+        add(f"Z_slide_angle_{nm}_100x75x6_200mm", diff(angles[nm], angle_cuts[nm]), col, "zslide", "steel")
 
     # Reference 18 mm workpiece board under frame
     add("REFERENCE_workpiece_18mm_board", box(-150.0, FX + 150.0, -150.0, FY + 150.0, -18.0, 0.0), COL["work"], "reference", "wood", 700)
@@ -1231,4 +1247,4 @@ ZB_Z = _DEF["ctx"]["ZB_Z"]; ZR0 = _DEF["ctx"]["ZR0"]; ZR1 = _DEF["ctx"]["ZR1"]
 if __name__ == "__main__":
     opt = sys.argv[1] if len(sys.argv) > 1 else "A"
     res = _DEF if opt == "A" else build_router(opt)
-    print(f"v6.1 Option {opt} built: {len(res['PARTS'])} parts | GZ=[{res['ctx']['GZ0']}, {res['ctx']['GZ1']}] | YS_Z={res['ctx']['YS_Z']}")
+    print(f"v6.2 Option {opt} built: {len(res['PARTS'])} parts | GZ=[{res['ctx']['GZ0']}, {res['ctx']['GZ1']}] | YS_Z={res['ctx']['YS_Z']}")

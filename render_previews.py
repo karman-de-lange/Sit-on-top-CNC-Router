@@ -1,4 +1,4 @@
-"""Render all v6.1 audited previews + individual gantry option close-ups + 3-option comparison sheet."""
+"""Render all v6.2 audited previews + individual gantry option close-ups + 3-option comparison sheet."""
 import os
 import json
 import numpy as np
@@ -83,9 +83,9 @@ canvas = Image.new("RGB", (W, H + 150), (255, 255, 255))
 canvas.paste(iso_img, (0, 100))
 d = ImageDraw.Draw(canvas)
 d.rectangle((0, 0, W, 96), fill=(20, 35, 58))
-d.text((32, 18), "Open-Bottom Sit-on-Top CNC Router — v6.1 Audited Bolted Model (Option A Main)", fill=(255, 255, 255), font=F_TITLE)
+d.text((32, 18), "Open-Bottom Sit-on-Top CNC Router — v6.2 Audited Bolted Model (Option A Main)", fill=(255, 255, 255), font=F_TITLE)
 d.text((32, 60), f"Monolithic Owned 100x75x6 Angle Gantry + 4x M8 Tie Rods + Internal Rail Backing Strips + Outboard Hold-Downs | {MASS['A']:.1f} kg", fill=(205, 220, 240), font=F_SUB)
-d.text((32, H + 112), f"{len(PARTS_A)} parts (1:1)  |  Travel: 682.0 X x 738.5 Y x 100.0 Z mm  |  Flush Z=0 bottom  |  {len(SUMMARY['A']['intra_group_clashes'])} intra-group & {len(SUMMARY['A']['collisions_27_corners'])} 27-corner clashes", fill=(45, 55, 70), font=F_SM)
+d.text((32, H + 112), f"{len(PARTS_A)} parts (1:1)  |  Travel: 682.0 X x 738.5 Y x 117.0 Z mm  |  Flush Z=0 bottom  |  {len(SUMMARY['A']['intra_group_clashes'])} intra-group & {len(SUMMARY['A']['collisions_27_corners'])} 27-corner clashes", fill=(45, 55, 70), font=F_SM)
 canvas.save(os.path.join(OUT, "preview-isometric.png"))
 print("Saved preview-isometric.png")
 
@@ -119,8 +119,8 @@ SW, SH = TW + RW + 40, max(TH, front_im.height + right_im.height + 24) + 120
 sheet = Image.new("RGB", (SW, SH), (255, 255, 255))
 ds = ImageDraw.Draw(sheet)
 ds.rectangle((0, 0, SW, 88), fill=(20, 35, 58))
-ds.text((28, 16), "Orthographic Engineering Sheet — Open-Bottom CNC Router v6.1 (Option A)", fill=(255, 255, 255), font=F_TITLE)
-ds.text((28, 56), f"Travel: 682.0 X x 738.5 Y x 100.0 Z mm  |  Bit tip: +25 -> -75 mm  |  Under-gantry: 88 mm  |  {MASS['A']:.1f} kg", fill=(205, 220, 240), font=F_SUB)
+ds.text((28, 16), "Orthographic Engineering Sheet — Open-Bottom CNC Router v6.2 (Option A)", fill=(255, 255, 255), font=F_TITLE)
+ds.text((28, 56), f"Travel: 682.0 X x 738.5 Y x 117.0 Z mm  |  Bit tip: +25 -> -75 mm  |  Under-gantry: 88 mm  |  {MASS['A']:.1f} kg", fill=(205, 220, 240), font=F_SUB)
 sheet.paste(top_im, (16, 100))
 sheet.paste(front_im, (TW + 28, 100))
 sheet.paste(right_im, (TW + 28, 100 + front_im.height + 20))
@@ -146,7 +146,7 @@ CH = max(im_t.height, im_s.height, im_i.height) + 120
 closeup = Image.new("RGB", (CW, CH), (255, 255, 255))
 dc = ImageDraw.Draw(closeup)
 dc.rectangle((0, 0, CW, 88), fill=(20, 35, 58))
-dc.text((28, 16), "Steel X Carriage & Z Axis — v6.1", fill=(255, 255, 255), font=F_TITLE)
+dc.text((28, 16), "Steel X Carriage & Z Axis — v6.2", fill=(255, 255, 255), font=F_TITLE)
 dc.text((28, 56), "100x75x6 angle X carriage + 19x2 tube sleeves | Z slide B: two 100x75x6 angles on the Z blocks | Spine trimmed to Z=460 | 100.0 mm Z travel", fill=(205, 220, 240), font=F_SM)
 closeup.paste(im_t, (12, 100)); closeup.paste(im_s, (im_t.width + 24, 100)); closeup.paste(im_i, (im_t.width + im_s.width + 36, 100))
 closeup.save(os.path.join(OUT, "preview-xz-closeup.png"))
@@ -164,7 +164,7 @@ YH = max(im_y1.height, im_y2.height) + 120
 ysh = Image.new("RGB", (YW, YH), (255, 255, 255))
 dy = ImageDraw.Draw(ysh)
 dy.rectangle((0, 0, YW, 88), fill=(20, 35, 58))
-dy.text((24, 16), "Combined Y Screw & Hold-Down Angle — 4 x M10 Through-Bolts (v6.1)", fill=(255, 255, 255), font=F_TITLE)
+dy.text((24, 16), "Combined Y Screw & Hold-Down Angle — 4 x M10 Through-Bolts (v6.2)", fill=(255, 255, 255), font=F_TITLE)
 dy.text((24, 56), "Y screw X=-48, Z=31 | Real r1=10 mm fillet | BF12/BK12 tapped into 6 mm foot (flush Z=0) | Hold-down slot X=-89 (outboard)", fill=(205, 220, 240), font=F_SM)
 ysh.paste(im_y1, (12, 100)); ysh.paste(im_y2, (im_y1.width + 24, 100))
 ysh.save(os.path.join(OUT, "preview-y-bracket-closeup.png"))
@@ -219,8 +219,8 @@ PH = max(im.height for _, im in comp_panels) + 235
 comp = Image.new("RGB", (PW, PH), (255, 255, 255))
 dc2 = ImageDraw.Draw(comp)
 dc2.rectangle((0, 0, PW, 92), fill=(20, 35, 58))
-dc2.text((28, 16), "Bolted Gantry Alternatives — Side-by-Side Comparison (v6.1 Audited, 0 Clashes)", fill=(255, 255, 255), font=F_TITLE)
-dc2.text((28, 56), "All 3 options share identical travel (682 x 738.5 x 100 mm), flush Z=0 bottom, internal rail backing strips & 0 collisions", fill=(205, 220, 240), font=F_SUB)
+dc2.text((28, 16), "Bolted Gantry Alternatives — Side-by-Side Comparison (v6.2 Audited, 0 Clashes)", fill=(255, 255, 255), font=F_TITLE)
+dc2.text((28, 56), "All 3 options share identical travel (682 x 738.5 x 117 mm), flush Z=0 bottom, internal rail backing strips & 0 collisions", fill=(205, 220, 240), font=F_SUB)
 
 x_cur = 12
 SHORT = {
@@ -249,7 +249,7 @@ for p in PARTS_A:
     n = p["name"]
     if n.startswith(("laser_", "Z_slide_angle", "router_")):
         q = dict(p)
-        if n.startswith("laser_bracket_compact"):
+        if n.startswith("laser_bracket_slotted"):
             q["color"] = [75, 125, 180, 255]
         laser_close.append(q)
 
@@ -267,14 +267,14 @@ ls = Image.new("RGB", (LW, LH), (255, 255, 255))
 dl = ImageDraw.Draw(ls)
 dl.rectangle((0, 0, LW, 88), fill=(20, 35, 58))
 dl.text((24, 16), "Laser Bracket - One Piece of 100x75x6 Angle", fill=(255, 255, 255), font=F_TITLE)
-dl.text((24, 56), "100 mm long | Mounting leg trimmed to 50 mm, forward leg 75 mm | 10 mm root fillet retained | 3 x M5 bolts into the left Z angle back leg", fill=(205, 220, 240), font=F_SUB)
+dl.text((24, 56), "110 mm long | Removable via 3x M5 at X=424 | ±15 mm vertical focus slots (2x M4 + 12 mm sleeves) | Nominal lens Z=80 home", fill=(205, 220, 240), font=F_SUB)
 ls.paste(l1, (12, 140)); ls.paste(l2, (l1.width + 24, 140))
 dl.text((24, 104), "1. BRACKET BOLTED TO LEFT Z-ANGLE BACK LEG (LASER REMOVED)", fill=(20, 35, 58), font=F_DIM)
 dl.text((l1.width + 36, 104), "2. 40 x 40 LASER AND ROUTER FITTED", fill=(20, 35, 58), font=F_DIM)
 ls.save(os.path.join(OUT, "preview-laser-bracket.png"))
 print("Saved preview-laser-bracket.png")
 
-# ------------------------------------------------------------------ REAR CLOSE-UP: v6.1 ANGLE X CARRIAGE
+# ------------------------------------------------------------------ REAR CLOSE-UP: v6.2 ANGLE X CARRIAGE
 # Viewed from behind (gantry side). The beam is left out so the return legs, sleeves and X blocks are visible.
 rear_all = [p for p in PARTS_A if (p["group"] == "xcar" and not p["name"].startswith("Z_NEMA")) or p["name"].startswith(("X_HGR20_rail", "X_SFU1605_ballscrew"))]
 rear_bare = [p for p in rear_all if not p["name"].startswith(("X_HGR20_rail", "X_SFU1605_ballscrew"))]
@@ -287,8 +287,135 @@ RH = max(im_r1.height, im_r2.height) + 160
 rs = Image.new("RGB", (RW, RH), (255, 255, 255))
 dr = ImageDraw.Draw(rs)
 dr.rectangle((0, 0, RW, 88), fill=(20, 35, 58))
-dr.text((24, 16), "Angle X Carriage from Behind - v6.1", fill=(255, 255, 255), font=F_TITLE)
+dr.text((24, 16), "Angle X Carriage from Behind - v6.2", fill=(255, 255, 255), font=F_TITLE)
 dr.text((24, 56), "Two own 100x75x6 angles, 230 long, 75 return legs pointing back | 16 x 19x2 tube sleeves, 15 long, one per X-block M5 bolt | Gantry beam hidden for clarity", fill=(205, 220, 240), font=F_SM)
 rs.paste(im_r1, (12, 140)); rs.paste(im_r2, (im_r1.width + 24, 140))
 rs.save(os.path.join(OUT, "preview-x-carriage-rear-closeup.png"))
 print("Saved preview-x-carriage-rear-closeup.png")
+
+
+# ------------------------------------------------------------------ 7. LABELLED ISO: v6.2 Z SLIDE + HGR20/HGH20CA + LOW SLOTTED LASER
+ziso_parts = []
+for p in PARTS_A:
+    if p["group"] in ("xcar", "zslide"):
+        q = dict(p)
+        n = p["name"]
+        if n.startswith("Z_slide_angle"):
+            q["color"] = [222, 184, 60, 255]
+        elif n.startswith(("Z_router_strap_75", "Z_lower_tie_75", "Z_upper_tie_nut", "Z_nut_bridge_6mm")):
+            q["color"] = [190, 140, 50, 255]
+        elif n.startswith("laser_bracket_slotted"):
+            q["color"] = [75, 125, 180, 255]
+        elif n.startswith("X_carriage_vertical"):
+            q["color"] = [82, 108, 138, 255]
+        ziso_parts.append(q)
+
+arr_z1, proj_z1 = render_ortho(ziso_parts, elev=22, azim=-128, width=1200, margin=0.10)
+arr_z2, proj_z2 = render_ortho(ziso_parts, elev=18, azim=-45, width=1200, margin=0.10)
+im_z1, im_z2 = Image.fromarray(arr_z1), Image.fromarray(arr_z2)
+
+def callout(draw, proj, pt3, tx, ty, label, col=(20, 45, 105)):
+    px, py = project_point(pt3, proj)
+    draw.line([(px, py), (tx, ty)], fill=col, width=3)
+    draw.ellipse((px - 5, py - 5, px + 5, py + 5), fill=col)
+    bb = draw.textbbox((tx, ty), label, font=F_SM, anchor="lm")
+    draw.rectangle((bb[0] - 5, bb[1] - 3, bb[2] + 5, bb[3] + 3), fill=(255, 255, 255), outline=col, width=2)
+    draw.text((tx, ty), label, fill=col, font=F_SM, anchor="lm")
+
+dz1 = ImageDraw.Draw(im_z1)
+dz1.text((16, 12), "FRONT-LEFT ISO — 200 mm ANGLES, HGR20/HGH20CA & LOW SLOTTED LASER", fill=(20, 35, 58), font=F_DIM)
+callout(dz1, proj_z1, (409.5, 469.5, 165.0), 25, int(im_z1.height * 0.56), "Removable 110 mm L-bracket\n±15 mm slots (3x M5 at X=424)")
+callout(dz1, proj_z1, (447.5, 469.5, 85.0), 25, int(im_z1.height * 0.78), "5W laser lens Z=80 home\n(30 mm focus -> 15 mm collet clear)")
+callout(dz1, proj_z1, (436.0, 526.0, 290.0), 25, int(im_z1.height * 0.30), "300 mm HGR20 rails @ 148 mm\n(X=436/584 over X blocks)")
+callout(dz1, proj_z1, (584.0, 504.5, 241.0), int(im_z1.width * 0.66), int(im_z1.height * 0.40), "4x HGH20CA (94.5 mm c/c)\n16x M5x14 clear of r1=10 fillet")
+callout(dz1, proj_z1, (545.5, 450.0, 280.0), int(im_z1.width * 0.66), int(im_z1.height * 0.56), "200 mm 100x75x6 angles\n(Z 100..300 home)")
+
+dz2 = ImageDraw.Draw(im_z2)
+dz2.text((16, 12), "FRONT-RIGHT ISO — 6 mm NUT PACKER, FRONT STRAP & EXTENDED UPRIGHTS", fill=(20, 35, 58), font=F_DIM)
+callout(dz2, proj_z2, (510.0, 486.5, 270.0), int(im_z2.width * 0.60), int(im_z2.height * 0.36), "6 mm 75x6 packer behind\nnut bridge (4x M5x22)")
+callout(dz2, proj_z2, (584.0, 537.5, 290.0), int(im_z2.width * 0.60), int(im_z2.height * 0.22), "75x6 uprights lengthened\nto Z=306 (255 mm)")
+callout(dz2, proj_z2, (510.0, 397.0, 175.0), int(im_z2.width * 0.58), int(im_z2.height * 0.66), "75x6 front strap + bent ears\n(bit Y=435.5; Y=0.0228 mm @ 100N)")
+
+ZW = im_z1.width + im_z2.width + 36
+ZH = max(im_z1.height, im_z2.height) + 125
+zsheet = Image.new("RGB", (ZW, ZH), (255, 255, 255))
+dzs = ImageDraw.Draw(zsheet)
+dzs.rectangle((0, 0, ZW, 92), fill=(20, 35, 58))
+dzs.text((24, 16), "v6.2 Z Slide B — 200 mm Angles, HGR20/HGH20CA & Low Slotted Laser", fill=(255, 255, 255), font=F_TITLE)
+dzs.text((24, 56), "All axes HGR20/HGH20CA | 148 mm Z rail spacing directly over X blocks | 98.85 kg total | 0 clashes | 33% stiffer in Y (0.0228 mm @ 100 N)", fill=(205, 220, 240), font=F_SUB)
+zsheet.paste(im_z1, (12, 108)); zsheet.paste(im_z2, (im_z1.width + 24, 108))
+zsheet.save(os.path.join(OUT, "preview-z-slide-v62-iso.png"))
+print("Saved preview-z-slide-v62-iso.png")
+
+# ------------------------------------------------------------------ 8. LASER-FOCUS POSITION & CLEARANCE DIMENSION (dZ = -50 mm, BIT REMOVED)
+from cad_lib import box as _box
+focus_parts = []
+for p in PARTS_A:
+    n = p["name"]
+    if n == "router_endmill_6mm":
+        continue   # bit removed for lasering!
+    if p["group"] == "zslide":
+        q = dict(p)
+        m = p["mesh"].copy()
+        m.apply_translation([0.0, 0.0, -50.0])
+        q["mesh"] = m
+        if n.startswith("Z_slide_angle"):
+            q["color"] = [222, 184, 60, 255]
+        elif n.startswith("laser_bracket_slotted"):
+            q["color"] = [75, 125, 180, 255]
+        focus_parts.append(q)
+    elif p["group"] == "xcar" and not n.startswith(("Z_NEMA23", "Z_coupler")):
+        q = dict(p)
+        if n.startswith("X_carriage_vertical"):
+            q["color"] = [82, 108, 138, 255]
+        focus_parts.append(q)
+
+# Add local workpiece top slab (Z = -18..0) and 30 mm laser beam cone (Z = 0..30)
+work_slab = dict(name="work_slab", mesh=_box(340.0, 660.0, 350.0, 560.0, -18.0, 0.0), color=[214, 184, 136, 255], group="ref", material="wood")
+from cad_lib import cyl as _cyl
+beam_cyl = dict(name="laser_beam", mesh=_cyl("z", 447.5, 469.5, 0.0, 30.0, 1.5, 16), color=[220, 40, 200, 255], group="ref", material="laser")
+focus_parts += [work_slab, beam_cyl]
+
+arr_f, proj_f = render_ortho(focus_parts, elev=5, azim=-90, width=1500, margin=0.10)
+im_f = Image.fromarray(arr_f)
+df = ImageDraw.Draw(im_f)
+
+# Draw explicit clearance dimension lines on the front elevation (elev=5, azim=-90)
+p_work_l = project_point((447.5, 469.5, 0.0), proj_f)
+p_lens   = project_point((447.5, 469.5, 30.0), proj_f)
+p_work_c = project_point((510.0, 435.5, 0.0), proj_f)
+p_collet = project_point((510.0, 435.5, 15.0), proj_f)
+p_nose   = project_point((510.0, 435.5, 31.0), proj_f)
+p_ang    = project_point((545.5, 435.5, 50.0), proj_f)
+
+# Left side: 30.0 mm focus distance
+x_dim_l = p_lens[0] - 95
+df.line([(p_lens[0] - 10, p_lens[1]), (x_dim_l - 8, p_lens[1])], fill=(160, 25, 145), width=2)
+df.line([(p_work_l[0] - 10, p_work_l[1]), (x_dim_l - 8, p_work_l[1])], fill=(160, 25, 145), width=2)
+dim_line(df, (x_dim_l, p_lens[1]), (x_dim_l, p_work_l[1]), "30.0 mm focus", color=(160, 25, 145), offset=(-95, 0))
+
+# Centre-right: 15.0 mm collet nut clearance
+x_dim_c = p_collet[0] + 105
+df.line([(p_collet[0] + 12, p_collet[1]), (x_dim_c + 8, p_collet[1])], fill=(15, 110, 45), width=2)
+df.line([(p_work_c[0] + 12, p_work_c[1]), (x_dim_c + 8, p_work_c[1])], fill=(15, 110, 45), width=2)
+dim_line(df, (x_dim_c, p_collet[1]), (x_dim_c, p_work_c[1]), "15.0 mm collet clearance (bit out)", color=(15, 110, 45), offset=(165, 0))
+
+# Far right: 31.0 mm spindle nose clearance
+x_dim_n = p_nose[0] + 165
+df.line([(p_nose[0] + 24, p_nose[1]), (x_dim_n + 8, p_nose[1])], fill=(20, 60, 140), width=2)
+dim_line(df, (x_dim_n, p_nose[1]), (x_dim_n, p_work_c[1]), "31.0 mm spindle nose", color=(20, 60, 140), offset=(135, -18))
+
+# Callout for work top Z=0
+callout(df, proj_f, (380.0, 435.5, 0.0), 30, int(im_f.height * 0.90), "Workpiece top (Z = 0.0 mm)", col=(120, 75, 25))
+callout(df, proj_f, (409.5, 469.5, 110.0), 30, int(im_f.height * 0.50), "±15 mm focus slots\n(lens Z=65..95 at home)")
+
+FW, FH = im_f.size[0], im_f.size[1] + 145
+fsheet = Image.new("RGB", (FW, FH), (255, 255, 255))
+dfs = ImageDraw.Draw(fsheet)
+dfs.rectangle((0, 0, FW, 92), fill=(20, 35, 58))
+dfs.text((24, 16), "v6.2 Laser-Focus Position (dZ = -50 mm, Bit Removed) — Clearance Check", fill=(255, 255, 255), font=F_TITLE)
+dfs.text((24, 56), "Nominal mid-slot lens Z=80 home -> Z=30 at focus on Z=0 | Collet nut clears work by 15.0 mm | Focus Z range: -52.5 to +64.5 mm (up to +79.5 mm at +15 slot)", fill=(205, 220, 240), font=F_SM)
+fsheet.paste(im_f, (0, 96))
+dfs.text((24, FH - 38), "Workflow: remove router bit before lasering; unbolt 3x M5 (X=424) to remove laser+bracket as one unit before routing (preserves focus slot setting).", fill=(40, 50, 65), font=F_SM)
+fsheet.save(os.path.join(OUT, "preview-laser-focus-clearance.png"))
+print("Saved preview-laser-focus-clearance.png")
