@@ -39,9 +39,9 @@ def page_upright(num, total):
     dh(ax, 395, 665, 200, '270', ext_from=180)
     chain_h(ax, [395, 506, 532, 608.5, 630.5, 665], 62, ext_from=80, fs=5.4, above=False)
     dv(ax, 80, 180, 365, '100', ext_from=395)
-    dv(ax, 108, 138, 700, '30', ext_from=665, right=True, fs=6)
+    dv(ax, 106, 136, 700, '30', ext_from=665, right=True, fs=6)
     dv(ax, 112, 160, 730, '48', ext_from=665, right=True, fs=6)
-    ld(ax, (506, 138), (395, 235), '4× Ø8.5 M8 outrigger bolts', fs=6.2)
+    ld(ax, (506, 136), (395, 235), '4× Ø8.5 M8 outrigger bolts\nY = 506, 532; Z = 106, 136', fs=6.2)
     ld(ax, (630.5, 160), (535, 245), '4× Ø9 M8 tie rods\nY = 608.5, 630.5; Z = 112, 160', fs=6.2)
     ld(ax, (430, 112), (346, 40), '1× Ø50 lightening hole\ncentre Y 448.5, Z 130', fs=6.0)
 

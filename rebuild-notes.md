@@ -1,3 +1,36 @@
+## v6.3 — Lowered Y-Nut Outrigger (30 Dec 2026)
+
+### Approved change implemented
+- **Y-nut outrigger flipped and lowered onto nut housing; 8 × 29 mm sleeves deleted.** Each side uses the same 52 mm piece of owned 100×75×6 angle (Y 493…545).
+  - The 75 mm leg is now horizontal and lies directly on the DSG16H nut housing top: Z 51…57, X −81…−6 (left). It was previously modelled 78 mm wide; 100×75 stock gives 75 mm, so the true width is used. The outer corner is at (−6, 51), so the root fillet is on the inside top corner and the underside of the leg is flat on the housing.
+  - The 100 mm leg is vertical against the outside face of the upright web: X −12…−6, Z 51…151.
+  - Right side is the mirror (X 1026…1101).
+- **Nut housing bolts:** 8× M5×16 (was M5×42). Head underside at Z 57, tip at Z 41: 6 mm through the leg + **10 mm engagement** in the DSG16H. The modelled housing holes are 12 mm deep (Z 51…39), leaving 2 mm at the bottom of each hole.
+- **Outrigger-to-upright bolts:** 4× M8×25 per side with washer and nyloc inside, moved from Z 108 / 138 to **Z 106 / 136** (Y 506 / 532 unchanged).
+  - Lower row Z 106: hole bottom Z 101.75, above the foot top (Z 86) plus the r10 root fillet (top Z 96). The inside M8 washer (OD 16) reaches down to Z 98.0, **2.0 mm above** the fillet.
+  - Upper row Z 136: **15 mm** to the top of the vertical leg (Z 151).
+  - Y edge distances: 506 − 493 = **13 mm** and 545 − 532 = **13 mm** (1.5d = 12 mm for M8).
+  - The inside nylocs are reachable with a socket from the inside: a Ø20 mm socket envelope from X 10 outward is clear at all four bolts on both sides.
+- **Flat-leg hole coverage (M5, 1.5d = 7.5 mm):** holes at X −68 / −28 and Y 509 / 533. Centre-to-edge distances: 13 mm to the outer tip (X −81), 16 mm to the front end (Y 493), 12 mm to the rear end (Y 545), 16 mm to the inside face of the vertical leg (X −12). The M5 heads (Ø7.5) at X −28 clear the root fillet, which ends at X −22, by 2.25 mm.
+
+### Checks (v6.3, Option A)
+- **Audit:** 0 intra-group clashes (56 verified thread-engagement pairs), 0 collisions at all 27 travel corners, continuous-travel merged-angle check and laser check unchanged, flush Z = 0 bottom. 234 modelled parts.
+- **Minimum clearances around the new bracket** (exact mesh distances, Y travel −341.8…+396.8 mm, X and Z extremes included):
+  - Outrigger to the 50×50 frame side tube: **6.08 mm** (6 mm horizontally to the tube outer face, 1 mm vertically from Z 51 to the tube top Z 50).
+  - Outrigger to the front/rear combined Y screw angles at the ends of Y travel: **3.00 mm** vertically (leg underside Z 51, angle top Z 48).
+  - Outrigger to the right X BK12 mount: **3.50 mm** (unchanged Y extent, rear end Y 545).
+  - Outrigger to the Y HGH20CA front block: 12.65 mm; to the Y ball screw: 12.15 mm.
+  - M5 bolts to the Y ball nut: 5.50 mm; to the hold-down M10 fasteners: 11.56 mm.
+  - The ball-nut flange behind the housing (Y 541…551) is flush with the housing top at Z 51 and touches the underside of the leg over Y 541…545, with 0 mm³ overlap.
+- **Bolt access:** the M5×16 heads are open from above. As in v6.2, the rear outer right M5 (X 1088, Y 533) sits under the X BK12 mount and motor (bottom Z 101); the head top is now at Z 62 instead of Z 91, so the free height under the mount is 39 mm instead of 10 mm.
+- **Mass:** 98.85 → **98.73 kg** (−0.12 kg). Removed sleeves 2 × 0.098 kg; outriggers 0.354 → 0.408 kg each (longer vertical leg); M5 bolts shorter. Groups: frame 47.15, gantry 26.27, X carriage 15.66, Z slide 9.65 kg.
+- **Stiffness:** steel carriage/Z slide deflection unchanged (100 N: X 0.0035, Y 0.0228, Z 0.0062 mm). Whole-system deflection at the bit unchanged: 100 N X 0.114, Y 0.130, Z 0.062 mm. The deleted sleeve term was only 0.000017 mm.
+- **Drives:** Z 7.19×, X 5.48×, Y 7.13× (Y moving mass 51.70 → 51.58 kg).
+- **Bought steel:** unchanged, 3 full 6 m lengths (50×50×3 SHS, 20×6 flat, 19×2.0 tube), R997.88 incl. VAT. 19×2 tube: 24×44 + 16×15 = 40 cuts, 1,416 mm incl. 3 mm kerf (was 1,672 mm). Owned 100×75×6 angle unchanged at 2,985 mm.
+- Gantry options B and C are unchanged and keep their 29 mm Y-nut sleeves.
+
+---
+
 ## v6.2 — 200 mm Z Slide, HGR20/HGH20CA on Z & Low Removable Slotted Laser (30 Dec 2026)
 
 ### Approved changes implemented

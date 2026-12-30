@@ -1,8 +1,8 @@
 {
   "A": {
-    "version": "v6.2-audited-option-A",
+    "version": "v6.3-audited-option-A",
     "label": "Option A: Monolithic 100x75x6 Angle + 4x M8 Tie Rods + Bolted Outrigger",
-    "parts_count": 236,
+    "parts_count": 234,
     "machine_bbox_mm": {
       "min": [
         -100.0,
@@ -49,10 +49,10 @@
       "bit_tip_min_Z": -77.5
     },
     "mass_kg": {
-      "total": 98.85,
-      "gantry_group": 26.39,
+      "total": 98.73,
+      "gantry_group": 26.27,
       "by_material": {
-        "steel": 70.46,
+        "steel": 70.34,
         "bearing_steel": 18.79,
         "alu": 1.19,
         "motor": 6.52,
@@ -65,10 +65,10 @@
     "intra_group_clashes": [],
     "thread_engagement_pairs_verified": 56,
     "collisions_27_corners": [],
-    "elapsed_s": 15.79
+    "elapsed_s": 15.93
   },
   "B": {
-    "version": "v6.2-audited-option-B",
+    "version": "v6.3-audited-option-B",
     "label": "Option B: Beam-on-Top Saddle + Vertical M10 Through-Bolts/Crush Sleeves",
     "parts_count": 238,
     "machine_bbox_mm": {
@@ -133,10 +133,10 @@
     "intra_group_clashes": [],
     "thread_engagement_pairs_verified": 53,
     "collisions_27_corners": [],
-    "elapsed_s": 15.38
+    "elapsed_s": 16.08
   },
   "C": {
-    "version": "v6.2-audited-option-C",
+    "version": "v6.3-audited-option-C",
     "label": "Option C: Deep 10 mm Side Plate + Twin 100x75x6 Cleats + 4x M8 Tie Rods",
     "parts_count": 236,
     "machine_bbox_mm": {
@@ -201,6 +201,6 @@
     "intra_group_clashes": [],
     "thread_engagement_pairs_verified": 56,
     "collisions_27_corners": [],
-    "elapsed_s": 14.93
+    "elapsed_s": 15.77
   }
 }

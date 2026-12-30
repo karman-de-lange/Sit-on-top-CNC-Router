@@ -4,7 +4,7 @@ from views import *
 from dim import *
 
 def page_outrig(num, total):
-    fig = new_page('Y-Nut Outriggers, Rear Shear Stops and Gantry Beam', 'Outrigger: 100×75×6 angle, 52 long, 2 off. Shear stop: 20×6 flat, 52 long, 2 off. Beam: 100×50×2 RHS, 1020 long.', num, total)
+    fig = new_page('Y-Nut Outriggers, Rear Shear Stops and Gantry Beam', 'Outrigger: 100×75×6 angle, 52 long, 2 off, v6.3 flipped and lowered onto the Y nut housing (75 leg flat, Z 51…57; 100 leg vertical, Z 51…151). Shear stop: 20×6 flat, 52 long, 2 off. Beam: 100×50×2 RHS, 1020 long.', num, total)
 
     ax = fig.add_axes([0.02, 0.52, 0.30, 0.37]); clean(ax)
     viewlabel(ax, 'OUTRIGGER — plan of horizontal leg')
@@ -12,18 +12,18 @@ def page_outrig(num, total):
     ax.set_xlim(455, 585); ax.set_ylim(-110, 30)
     dh(ax, 493, 545, 12, '52', ext_from=-8)
     chain_h(ax, [493, 509, 533, 545], -98, ext_from=-80, fs=6, above=False)
-    dv(ax, -84, -6, 470, '78', ext_from=493)
+    dv(ax, -81, -6, 470, '75', ext_from=493)
     dv(ax, -68, -28, 565, '40', ext_from=545, right=True, fs=6)
-    note(ax, 521, -48, '4× Ø5.5\nfor M5×42', fs=5.8, ha='center', va='center')
+    note(ax, 521, -48, '4× Ø5.5\nfor M5×16', fs=5.8, ha='center', va='center')
 
     ax = fig.add_axes([0.34, 0.52, 0.30, 0.37]); clean(ax)
     viewlabel(ax, 'OUTRIGGER — vertical leg, outside face')
     fill(ax, outline(['gantry_Y_nut_outrigger_left_100x75x6_angle'], 'y', 'z', (-14, -8), 'x'), fc='#c9a36a')
-    ax.set_xlim(470, 575); ax.set_ylim(55, 185)
-    chain_h(ax, [493, 506, 532, 545], 66, ext_from=80, fs=6, above=False)
-    dv(ax, 80, 155, 480, '75', ext_from=493)
-    dv(ax, 108, 138, 558, '30', ext_from=545, right=True, fs=6)
-    ld(ax, (532, 138), (540, 168), '4× Ø8.5', fs=6.2)
+    ax.set_xlim(470, 575); ax.set_ylim(40, 185)
+    chain_h(ax, [493, 506, 532, 545], 60, ext_from=51, fs=6, above=False)
+    dv(ax, 51, 151, 480, '100', ext_from=493)
+    dv(ax, 106, 136, 558, '30', ext_from=545, right=True, fs=6)
+    ld(ax, (532, 136), (540, 168), '4× Ø8.5\nZ = 106, 136', fs=6.2)
 
     # iso outrigger + upright
     ps = [PM[n] for n in PM if n.startswith('gantry_monolithic_upright_left') or n.startswith('gantry_Y_nut_outrigger_left') or n.startswith('gantry_rear_shear_stop_left') or n.startswith('gantry_outrigger_4x_M8_bolts_left') or n.startswith('gantry_rear_shear_stop_M8_bolts_left')]

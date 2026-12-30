@@ -1,4 +1,4 @@
-"""Open-bottom sit-on-top CNC router — v6.2 Audited Bolted Rebuild (1:1 mm).
+"""Open-bottom sit-on-top CNC router — v6.3 Audited Bolted Rebuild (1:1 mm).
 
 v6.2: Z slide angles shortened from 250 to 200 mm (Z 100..300 at home); Z axis upgraded to HGR20/HGH20CA (300 mm rails
 at 148 mm spacing X=436/584 directly over X blocks, 94.5 mm block c/c, left/right 75x6 carriage uprights extended to
@@ -499,8 +499,10 @@ def build_router(gantry_option="A"):
     yb_rear_c = P["YHOME"] + P["YB_SPAN"] / 2.0                 # 616.5
     nh_holes_l = [(YAX["left"] + sx, P["YHOME"] - 29.0 + sy) for sx in (-20.0, 20.0) for sy in (8.0, 32.0)]
 
-    # Y nut drive spacer (same for all 3 options: spans Z=51.0..80.0, 29 mm tall)
-    for side in ("left", "right"):
+    # Y nut drive spacer (Options B & C only: spans Z=51.0..80.0, 29 mm tall).
+    # v6.3 Option A: the Y-nut outrigger is flipped and lowered so its 75 mm leg sits directly on the
+    # DSG16H nut housing top (Z 51); the 8 x 29 mm sleeves are deleted.
+    for side in (("left", "right") if gantry_option != "A" else ()):
         xa = YAX[side]
         hls = [(xa + sx, P["YHOME"] - 29.0 + sy) for sx in (-20.0, 20.0) for sy in (8.0, 32.0)]
         # v6.1: four 29 mm sleeves per side cut from bought 19x2.0 tube (OD 19.05, ID 15.05), one per M5 bolt.
@@ -530,7 +532,10 @@ def build_router(gantry_option="A"):
         rod_pts = add_tie_rods(-6.0, FX + 6.0)
         LIGHT_HOLES = [(448.5, 130.0)]
         outrig_y0, outrig_y1 = 493.0, 545.0   # 52 mm long -> clears right X BK12 neck (Y=548.5) by 3.5 mm!
-        outrig_bolts_yz = [(506.0, 108.0), (506.0, 138.0), (532.0, 108.0), (532.0, 138.0)]
+        # v6.3: outrigger lowered, so the 4x M8 move down to Z 106 / 136 (was 108 / 138).
+        # Lower row Z 106: hole bottom 101.75 >= 96 (foot top 86 + r10 root fillet); inside M8 washer
+        # (OD 16) bottom Z 98.0 -> 2.0 mm above the fillet. Upper row Z 136: 15 mm to the leg top Z 151.
+        outrig_bolts_yz = [(506.0, 106.0), (506.0, 136.0), (532.0, 106.0), (532.0, 136.0)]
         stop_bolts_xy = [(32.0, GY1 + 10.0), (56.0, GY1 + 10.0)]
 
         for side in ("left", "right"):
@@ -587,10 +592,12 @@ def build_router(gantry_option="A"):
                             fb.append(socket_screw("z", YRAIL_C[side] + sx, yc + sy, 83.2, -1, 5.0, 9.2, head_d=9.8, head_h=2.8))
             add(f"gantry_Y_block_8x_M5_bolts_{side}", union(fb), COL["bolt"], "gantry", "steel")
 
-            # Bolted Y-nut outrigger (100x75x6 angle, r1=10 mm, horiz leg X=-84..-6 Z=80..86, vert leg X=-12..-6 Z=80..155)
-            out = angle_along_y(-6.0, 80.0, -1.0, +1.0, 78.0, 75.0, 6.0, 10.0, outrig_y0, outrig_y1)
+            # v6.3 Bolted Y-nut outrigger: same 52 mm piece of owned 100x75x6 angle, flipped and lowered.
+            # 75 mm leg horizontal, lying ON the DSG16H top: X=-81..-6, Z=51..57 (true 75 mm leg, was modelled 78).
+            # 100 mm leg vertical against the upright outer face: X=-12..-6, Z=51..151. Outer corner (-6, 51).
+            out = angle_along_y(-6.0, 51.0, -1.0, +1.0, 75.0, 100.0, 6.0, 10.0, outrig_y0, outrig_y1)
             ocuts = [cyl("x", yy, zz, -13.0, -5.0, 4.25, 20) for yy, zz in outrig_bolts_yz]
-            ocuts += [cyl("z", xx, yy, 79.0, 87.0, 2.75, 16) for xx, yy in nh_holes_l]
+            ocuts += [cyl("z", xx, yy, 50.0, 58.0, 2.75, 16) for xx, yy in nh_holes_l]
             out = diff(out, ocuts)
             # Outrigger -> upright 4x M8x25 SHCS + washers + nylocs inside (X=0..10, open in front of beam!)
             ob = []
@@ -598,8 +605,9 @@ def build_router(gantry_option="A"):
                 ob.append(socket_screw("x", yy, zz, -12.0, +1, 8.0, 24.0))
                 ob.append(washer_axis("x", yy, zz, 0.0, 1.6, 8.0))
                 ob.append(nyloc_axis("x", yy, zz, 1.6, 9.6, 8.0))
-            # Outrigger -> spacer -> Y DSG16H nut housing: 4x M5x42 SHCS from Z=86 down to Z=44 (7 mm into DSG16H)
-            db = [socket_screw("z", xx, yy, 86.0, -1, 5.0, 42.0) for xx, yy in nh_holes_l]
+            # v6.3 outrigger 75 leg -> Y DSG16H nut housing: 4x M5x16 SHCS from Z=57 down to Z=41
+            # -> 10 mm into the DSG16H (modelled M5 holes are 12 mm deep from the housing top Z 51).
+            db = [socket_screw("z", xx, yy, 57.0, -1, 5.0, 16.0) for xx, yy in nh_holes_l]
             # Rear shear stop cleat (52x20x6 from bought 20x6 flat, 2x M6x12 tapped into 6 mm leg — flush at Z=80!)
             st_blk = box(16.0, 68.0, GY1, GY1 + 20.0, 86.0, 92.0)
             st_blk = diff(st_blk, [cyl("z", xx, yy, 85.0, 93.0, 3.25, 18) for xx, yy in stop_bolts_xy])
@@ -1247,4 +1255,4 @@ ZB_Z = _DEF["ctx"]["ZB_Z"]; ZR0 = _DEF["ctx"]["ZR0"]; ZR1 = _DEF["ctx"]["ZR1"]
 if __name__ == "__main__":
     opt = sys.argv[1] if len(sys.argv) > 1 else "A"
     res = _DEF if opt == "A" else build_router(opt)
-    print(f"v6.2 Option {opt} built: {len(res['PARTS'])} parts | GZ=[{res['ctx']['GZ0']}, {res['ctx']['GZ1']}] | YS_Z={res['ctx']['YS_Z']}")
+    print(f"v6.3 Option {opt} built: {len(res['PARTS'])} parts | GZ=[{res['ctx']['GZ0']}, {res['ctx']['GZ1']}] | YS_Z={res['ctx']['YS_Z']}")

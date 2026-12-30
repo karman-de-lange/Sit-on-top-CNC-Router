@@ -4,7 +4,7 @@ from views import *
 from dim import *
 
 def page_carriage(num, total):
-    fig = new_page('Steel X Carriage Angles, Tube Sleeves and Y-Nut Drive Sleeves', 'Two own 100×75×6 angles (230 long) replace the 100×10 bars; three own 75×6 vertical bars on the front. All dimensions at the X home position.', num, total)
+    fig = new_page('Steel X Carriage Angles and Tube Sleeves', 'Two own 100×75×6 angles (230 long) replace the 100×10 bars; three own 75×6 vertical bars on the front. All dimensions at the X home position.', num, total)
 
     ax = fig.add_axes([0.02, 0.06, 0.46, 0.85]); clean(ax)
     viewlabel(ax, 'X CARRIAGE — front face')
@@ -60,12 +60,14 @@ def page_carriage(num, total):
     note(ax, 527, 40, 'orange: own 100×75×6 angle, 6 thick', fs=5.6, va='bottom')
 
     ax = fig.add_axes([0.75, 0.55, 0.23, 0.36]); clean(ax)
-    viewlabel(ax, 'Y-NUT DRIVE SLEEVES — 8× (19×2 × 29)')
-    fill(ax, outline(['Y_nut_drive_spacer_left_4x_29mm_sleeves_19x2_tube'], 'y', 'x'), fc='#d8c27a')
-    ax.set_xlim(480, 565); ax.set_ylim(-95, -5)
-    dh(ax, 501, 541, -12, '40', ext_from=-22)
-    dv(ax, -74, -22, 490, '52', ext_from=501)
-    note(ax, 521, -48, '4 sleeves per side\nØ19.05 × Ø15.05 × 29\nbolt pattern unchanged', fs=6.0, ha='center')
+    viewlabel(ax, 'Y-NUT OUTRIGGER — section, left side (v6.3)')
+    fill(ax, outline(['Y_SFU16_nut_housing_left'], 'x', 'z'), fc='#cfd6df')
+    fill(ax, outline(['gantry_Y_nut_outrigger_left_100x75x6_angle'], 'x', 'z'), fc='#c9a36a')
+    fill(ax, outline(['gantry_monolithic_upright_left_100x75x6_angle'], 'x', 'z', (519, 520), 'y'), fc='#aeb6c2')
+    ax.set_xlim(-95, 60); ax.set_ylim(0, 190)
+    dh(ax, -81, -6, 64, '75', ext_from=57, fs=6)
+    dv(ax, 51, 151, -90, '100', ext_from=-81, fs=6)
+    note(ax, -18, 8, '75 leg lies on nut housing top (Z 51)\n4× M5×16 per side, 10 mm into DSG16H\n8× 29 mm sleeves deleted', fs=5.6, ha='center')
 
     prefixes=('X_carriage_horizontal','X_carriage_vertical','X_carriage_spacer_sleeves')
     colors={}
@@ -156,7 +158,7 @@ def page_z(num, total):
     ld(ax, (435, 20), (478, 25), 'lower extensions', fs=5.8)
 
     txt = [
-        'v6.2: Two own 100×75×6 angles, 200 mm long',
+        'v6.2/v6.3: Two own 100×75×6 angles, 200 mm long',
         '(Z 100…300 home). 75 mm back legs bolt to 4×',
         'HGH20CA blocks (94.5 mm c/c): 16× M5×14 SHCS.',
         'Z HGR20 rails (300 mm) at X=436/584 (148 mm,',

@@ -1,7 +1,7 @@
 {
-  "version": "v6.2-audited-option-A",
+  "version": "v6.3-audited-option-A",
   "label": "Option A: Monolithic 100x75x6 Angle + 4x M8 Tie Rods + Bolted Outrigger",
-  "parts_count": 236,
+  "parts_count": 234,
   "machine_bbox_mm": {
     "min": [
       -100.0,
@@ -48,10 +48,10 @@
     "bit_tip_min_Z": -77.5
   },
   "mass_kg": {
-    "total": 98.85,
-    "gantry_group": 26.39,
+    "total": 98.73,
+    "gantry_group": 26.27,
     "by_material": {
-      "steel": 70.46,
+      "steel": 70.34,
       "bearing_steel": 18.79,
       "alu": 1.19,
       "motor": 6.52,
@@ -64,7 +64,7 @@
   "intra_group_clashes": [],
   "thread_engagement_pairs_verified": 56,
   "collisions_27_corners": [],
-  "elapsed_s": 15.79,
+  "elapsed_s": 15.93,
   "combined_angle_check": {
     "angles": [
       {
@@ -141,6 +141,10 @@
     "nearest_moving_parts": {
       "Y_screw_bracket_and_hold_down_left_front_100x75x6_angle": [
         {
+          "part": "gantry_Y_nut_outrigger_left_100x75x6_angle",
+          "xz_clearance_mm": 3.0
+        },
+        {
           "part": "Y_HGH20CA_block_left_front",
           "xz_clearance_mm": 3.606
         },
@@ -153,15 +157,15 @@
           "xz_clearance_mm": 5.0
         },
         {
-          "part": "Y_nut_drive_spacer_left_4x_29mm_sleeves_19x2_tube",
-          "xz_clearance_mm": 12.831
-        },
-        {
           "part": "Y_nut_drive_4x_M5_bolts_left",
           "xz_clearance_mm": 19.5
         }
       ],
       "Y_screw_bracket_and_hold_down_right_front_100x75x6_angle": [
+        {
+          "part": "gantry_Y_nut_outrigger_right_100x75x6_angle",
+          "xz_clearance_mm": 3.0
+        },
         {
           "part": "Y_HGH20CA_block_right_front",
           "xz_clearance_mm": 3.606
@@ -175,15 +179,15 @@
           "xz_clearance_mm": 5.0
         },
         {
-          "part": "Y_nut_drive_spacer_right_4x_29mm_sleeves_19x2_tube",
-          "xz_clearance_mm": 12.831
-        },
-        {
           "part": "Y_nut_drive_4x_M5_bolts_right",
           "xz_clearance_mm": 19.5
         }
       ],
       "Y_screw_bracket_and_hold_down_left_rear_100x75x6_angle": [
+        {
+          "part": "gantry_Y_nut_outrigger_left_100x75x6_angle",
+          "xz_clearance_mm": 3.0
+        },
         {
           "part": "Y_HGH20CA_block_left_rear",
           "xz_clearance_mm": 3.606
@@ -197,15 +201,15 @@
           "xz_clearance_mm": 5.0
         },
         {
-          "part": "Y_nut_drive_spacer_left_4x_29mm_sleeves_19x2_tube",
-          "xz_clearance_mm": 12.831
-        },
-        {
           "part": "Y_nut_drive_4x_M5_bolts_left",
           "xz_clearance_mm": 19.5
         }
       ],
       "Y_screw_bracket_and_hold_down_right_rear_100x75x6_angle": [
+        {
+          "part": "gantry_Y_nut_outrigger_right_100x75x6_angle",
+          "xz_clearance_mm": 3.0
+        },
         {
           "part": "Y_HGH20CA_block_right_rear",
           "xz_clearance_mm": 3.606
@@ -217,10 +221,6 @@
         {
           "part": "Y_SFU1605_ballnut_right",
           "xz_clearance_mm": 5.0
-        },
-        {
-          "part": "Y_nut_drive_spacer_right_4x_29mm_sleeves_19x2_tube",
-          "xz_clearance_mm": 12.831
         },
         {
           "part": "Y_nut_drive_4x_M5_bolts_right",
@@ -268,7 +268,7 @@
         },
         {
           "part": "Y_nut_drive_4x_M5_bolts_right",
-          "xz_clearance_mm": 13.982
+          "xz_clearance_mm": 11.562
         }
       ],
       "hold_down_M10_fasteners_left_rear": [
@@ -290,7 +290,7 @@
         },
         {
           "part": "Y_nut_drive_4x_M5_bolts_left",
-          "xz_clearance_mm": 13.982
+          "xz_clearance_mm": 11.562
         }
       ],
       "hold_down_M10_fasteners_right_rear": [
@@ -308,7 +308,7 @@
         },
         {
           "part": "Y_nut_drive_4x_M5_bolts_right",
-          "xz_clearance_mm": 13.982
+          "xz_clearance_mm": 11.562
         },
         {
           "part": "Z_HGH20CA_block_right_lower",

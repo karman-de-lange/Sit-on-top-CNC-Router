@@ -1,4 +1,4 @@
-"""Export v6.2 main model (Option A) + all 3 gantry variants, and run FULL intra-group & 27-corner inter-group audit."""
+"""Export v6.3 main model (Option A) + all 3 gantry variants, and run FULL intra-group & 27-corner inter-group audit."""
 import csv, json, os, time
 import numpy as np
 import trimesh
@@ -244,7 +244,7 @@ for opt in ("A", "B", "C"):
                             for p in parts if p["group"] == "gantry"), 2)
 
     rep = dict(
-        version=f"v6.2-audited-option-{opt}",
+        version=f"v6.3-audited-option-{opt}",
         label=label,
         parts_count=len(parts),
         machine_bbox_mm=dict(min=mmin, max=mmax, size=msize),
@@ -281,7 +281,7 @@ for opt in ("A", "B", "C"):
         for p in parts:
             mats.setdefault(p["material"], p["color"])
         with open(os.path.join(OUT, "open-bottom-cnc-router.mtl"), "w") as f:
-            f.write("# open-bottom CNC router v6.2 materials\n")
+            f.write("# open-bottom CNC router v6.3 materials\n")
             for k, c in mats.items():
                 f.write(f"newmtl {k}\nKd {c[0]/255:.4f} {c[1]/255:.4f} {c[2]/255:.4f}\nKa 0.1 0.1 0.1\nKs 0.3 0.3 0.3\nd {c[3]/255:.3f}\nillum 2\n\n")
         with open(os.path.join(OUT, "geometry-check-report.json"), "w") as f:

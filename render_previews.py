@@ -1,4 +1,4 @@
-"""Render all v6.2 audited previews + individual gantry option close-ups + 3-option comparison sheet."""
+"""Render all v6.3 audited previews + individual gantry option close-ups + 3-option comparison sheet."""
 import os
 import json
 import numpy as np
@@ -83,7 +83,7 @@ canvas = Image.new("RGB", (W, H + 150), (255, 255, 255))
 canvas.paste(iso_img, (0, 100))
 d = ImageDraw.Draw(canvas)
 d.rectangle((0, 0, W, 96), fill=(20, 35, 58))
-d.text((32, 18), "Open-Bottom Sit-on-Top CNC Router — v6.2 Audited Bolted Model (Option A Main)", fill=(255, 255, 255), font=F_TITLE)
+d.text((32, 18), "Open-Bottom Sit-on-Top CNC Router — v6.3 Audited Bolted Model (Option A Main)", fill=(255, 255, 255), font=F_TITLE)
 d.text((32, 60), f"Monolithic Owned 100x75x6 Angle Gantry + 4x M8 Tie Rods + Internal Rail Backing Strips + Outboard Hold-Downs | {MASS['A']:.1f} kg", fill=(205, 220, 240), font=F_SUB)
 d.text((32, H + 112), f"{len(PARTS_A)} parts (1:1)  |  Travel: 682.0 X x 738.5 Y x 117.0 Z mm  |  Flush Z=0 bottom  |  {len(SUMMARY['A']['intra_group_clashes'])} intra-group & {len(SUMMARY['A']['collisions_27_corners'])} 27-corner clashes", fill=(45, 55, 70), font=F_SM)
 canvas.save(os.path.join(OUT, "preview-isometric.png"))
@@ -119,7 +119,7 @@ SW, SH = TW + RW + 40, max(TH, front_im.height + right_im.height + 24) + 120
 sheet = Image.new("RGB", (SW, SH), (255, 255, 255))
 ds = ImageDraw.Draw(sheet)
 ds.rectangle((0, 0, SW, 88), fill=(20, 35, 58))
-ds.text((28, 16), "Orthographic Engineering Sheet — Open-Bottom CNC Router v6.2 (Option A)", fill=(255, 255, 255), font=F_TITLE)
+ds.text((28, 16), "Orthographic Engineering Sheet — Open-Bottom CNC Router v6.3 (Option A)", fill=(255, 255, 255), font=F_TITLE)
 ds.text((28, 56), f"Travel: 682.0 X x 738.5 Y x 117.0 Z mm  |  Bit tip: +25 -> -75 mm  |  Under-gantry: 88 mm  |  {MASS['A']:.1f} kg", fill=(205, 220, 240), font=F_SUB)
 sheet.paste(top_im, (16, 100))
 sheet.paste(front_im, (TW + 28, 100))
@@ -146,7 +146,7 @@ CH = max(im_t.height, im_s.height, im_i.height) + 120
 closeup = Image.new("RGB", (CW, CH), (255, 255, 255))
 dc = ImageDraw.Draw(closeup)
 dc.rectangle((0, 0, CW, 88), fill=(20, 35, 58))
-dc.text((28, 16), "Steel X Carriage & Z Axis — v6.2", fill=(255, 255, 255), font=F_TITLE)
+dc.text((28, 16), "Steel X Carriage & Z Axis — v6.3", fill=(255, 255, 255), font=F_TITLE)
 dc.text((28, 56), "100x75x6 angle X carriage + 19x2 tube sleeves | Z slide B: two 100x75x6 angles on the Z blocks | Spine trimmed to Z=460 | 100.0 mm Z travel", fill=(205, 220, 240), font=F_SM)
 closeup.paste(im_t, (12, 100)); closeup.paste(im_s, (im_t.width + 24, 100)); closeup.paste(im_i, (im_t.width + im_s.width + 36, 100))
 closeup.save(os.path.join(OUT, "preview-xz-closeup.png"))
@@ -164,7 +164,7 @@ YH = max(im_y1.height, im_y2.height) + 120
 ysh = Image.new("RGB", (YW, YH), (255, 255, 255))
 dy = ImageDraw.Draw(ysh)
 dy.rectangle((0, 0, YW, 88), fill=(20, 35, 58))
-dy.text((24, 16), "Combined Y Screw & Hold-Down Angle — 4 x M10 Through-Bolts (v6.2)", fill=(255, 255, 255), font=F_TITLE)
+dy.text((24, 16), "Combined Y Screw & Hold-Down Angle — 4 x M10 Through-Bolts (v6.3)", fill=(255, 255, 255), font=F_TITLE)
 dy.text((24, 56), "Y screw X=-48, Z=31 | Real r1=10 mm fillet | BF12/BK12 tapped into 6 mm foot (flush Z=0) | Hold-down slot X=-89 (outboard)", fill=(205, 220, 240), font=F_SM)
 ysh.paste(im_y1, (12, 100)); ysh.paste(im_y2, (im_y1.width + 24, 100))
 ysh.save(os.path.join(OUT, "preview-y-bracket-closeup.png"))
@@ -219,7 +219,7 @@ PH = max(im.height for _, im in comp_panels) + 235
 comp = Image.new("RGB", (PW, PH), (255, 255, 255))
 dc2 = ImageDraw.Draw(comp)
 dc2.rectangle((0, 0, PW, 92), fill=(20, 35, 58))
-dc2.text((28, 16), "Bolted Gantry Alternatives — Side-by-Side Comparison (v6.2 Audited, 0 Clashes)", fill=(255, 255, 255), font=F_TITLE)
+dc2.text((28, 16), "Bolted Gantry Alternatives — Side-by-Side Comparison (v6.3 Audited, 0 Clashes)", fill=(255, 255, 255), font=F_TITLE)
 dc2.text((28, 56), "All 3 options share identical travel (682 x 738.5 x 117 mm), flush Z=0 bottom, internal rail backing strips & 0 collisions", fill=(205, 220, 240), font=F_SUB)
 
 x_cur = 12
@@ -287,7 +287,7 @@ RH = max(im_r1.height, im_r2.height) + 160
 rs = Image.new("RGB", (RW, RH), (255, 255, 255))
 dr = ImageDraw.Draw(rs)
 dr.rectangle((0, 0, RW, 88), fill=(20, 35, 58))
-dr.text((24, 16), "Angle X Carriage from Behind - v6.2", fill=(255, 255, 255), font=F_TITLE)
+dr.text((24, 16), "Angle X Carriage from Behind - v6.3", fill=(255, 255, 255), font=F_TITLE)
 dr.text((24, 56), "Two own 100x75x6 angles, 230 long, 75 return legs pointing back | 16 x 19x2 tube sleeves, 15 long, one per X-block M5 bolt | Gantry beam hidden for clarity", fill=(205, 220, 240), font=F_SM)
 rs.paste(im_r1, (12, 140)); rs.paste(im_r2, (im_r1.width + 24, 140))
 rs.save(os.path.join(OUT, "preview-x-carriage-rear-closeup.png"))
@@ -341,7 +341,7 @@ ZH = max(im_z1.height, im_z2.height) + 125
 zsheet = Image.new("RGB", (ZW, ZH), (255, 255, 255))
 dzs = ImageDraw.Draw(zsheet)
 dzs.rectangle((0, 0, ZW, 92), fill=(20, 35, 58))
-dzs.text((24, 16), "v6.2 Z Slide B — 200 mm Angles, HGR20/HGH20CA & Low Slotted Laser", fill=(255, 255, 255), font=F_TITLE)
+dzs.text((24, 16), "v6.3 Z Slide B — 200 mm Angles, HGR20/HGH20CA & Low Slotted Laser", fill=(255, 255, 255), font=F_TITLE)
 dzs.text((24, 56), "All axes HGR20/HGH20CA | 148 mm Z rail spacing directly over X blocks | 98.85 kg total | 0 clashes | 33% stiffer in Y (0.0228 mm @ 100 N)", fill=(205, 220, 240), font=F_SUB)
 zsheet.paste(im_z1, (12, 108)); zsheet.paste(im_z2, (im_z1.width + 24, 108))
 zsheet.save(os.path.join(OUT, "preview-z-slide-v62-iso.png"))
@@ -413,9 +413,39 @@ FW, FH = im_f.size[0], im_f.size[1] + 145
 fsheet = Image.new("RGB", (FW, FH), (255, 255, 255))
 dfs = ImageDraw.Draw(fsheet)
 dfs.rectangle((0, 0, FW, 92), fill=(20, 35, 58))
-dfs.text((24, 16), "v6.2 Laser-Focus Position (dZ = -50 mm, Bit Removed) — Clearance Check", fill=(255, 255, 255), font=F_TITLE)
+dfs.text((24, 16), "v6.3 Laser-Focus Position (dZ = -50 mm, Bit Removed) — Clearance Check", fill=(255, 255, 255), font=F_TITLE)
 dfs.text((24, 56), "Nominal mid-slot lens Z=80 home -> Z=30 at focus on Z=0 | Collet nut clears work by 15.0 mm | Focus Z range: -52.5 to +64.5 mm (up to +79.5 mm at +15 slot)", fill=(205, 220, 240), font=F_SM)
 fsheet.paste(im_f, (0, 96))
 dfs.text((24, FH - 38), "Workflow: remove router bit before lasering; unbolt 3x M5 (X=424) to remove laser+bracket as one unit before routing (preserves focus slot setting).", fill=(40, 50, 65), font=F_SM)
 fsheet.save(os.path.join(OUT, "preview-laser-focus-clearance.png"))
 print("Saved preview-laser-focus-clearance.png")
+
+# ------------------------------------------------------------------ 10. v6.3 CLOSE-UP: LOWERED Y-NUT OUTRIGGER (left side)
+yn_parts = clip_mesh_xy(filter_bbox(PARTS_A, -120, 90, 380, 680, 0, 200), -120, 90, 380, 680)
+yn_parts = [p for p in yn_parts if p['mesh'].bounds[0, 2] < 200]
+arr_a, proj_a = render_ortho(yn_parts, elev=28, azim=-140, width=1100, margin=0.07)
+arr_b, proj_b = render_ortho(yn_parts, elev=12, azim=-100, width=1100, margin=0.07)
+im_a, im_b = Image.fromarray(arr_a), Image.fromarray(arr_b)
+ImageDraw.Draw(im_a).text((16, 12), "OUTSIDE, FROM FRONT-LEFT AND ABOVE", fill=(20, 35, 58), font=F_DIM)
+ImageDraw.Draw(im_b).text((16, 12), "OUTSIDE, FROM THE LEFT, LOW ANGLE", fill=(20, 35, 58), font=F_DIM)
+callout_yn = callout
+callout_yn(ImageDraw.Draw(im_a), proj_a, (-45.0, 519.0, 57.0), 25, int(im_a.height * 0.80),
+           "75 leg flat on nut housing\n(Z 51..57), 4x M5x16")
+callout_yn(ImageDraw.Draw(im_a), proj_a, (-12.0, 500.0, 125.0), 25, int(im_a.height * 0.30),
+           "100 leg vertical\n(Z 51..151), 4x M8 at Z 106/136")
+callout_yn(ImageDraw.Draw(im_a), proj_a, (-60.0, 541.0, 30.0), int(im_a.width * 0.62), int(im_a.height * 0.86),
+           "DSG16H nut housing\non Y SFU1605 screw")
+callout_yn(ImageDraw.Draw(im_b), proj_b, (-6.0, 448.5, 130.0), int(im_b.width * 0.05), int(im_b.height * 0.30),
+           "Upright 100x75x6\nwith dia 50 lightening hole")
+callout_yn(ImageDraw.Draw(im_b), proj_b, (-81.0, 519.0, 54.0), int(im_b.width * 0.05), int(im_b.height * 0.82),
+           "No 29 mm sleeves:\nleg sits directly on housing")
+YW = im_a.width + im_b.width + 36
+YH = max(im_a.height, im_b.height) + 125
+yns = Image.new("RGB", (YW, YH), (255, 255, 255))
+dyn = ImageDraw.Draw(yns)
+dyn.rectangle((0, 0, YW, 92), fill=(20, 35, 58))
+dyn.text((24, 16), "v6.3 Lowered Y-Nut Outrigger - Left Side", fill=(255, 255, 255), font=F_TITLE)
+dyn.text((24, 56), "Same 52 mm own 100x75x6 angle, flipped and lowered | 75 leg on housing top Z=51 | 100 leg Z 51..151 | 8x 29 mm sleeves deleted | M5x16 (10 mm into DSG16H)", fill=(205, 220, 240), font=F_SUB)
+yns.paste(im_a, (12, 108)); yns.paste(im_b, (im_a.width + 24, 108))
+yns.save(os.path.join(OUT, "preview-y-nut-bracket-v63.png"))
+print("Saved preview-y-nut-bracket-v63.png")

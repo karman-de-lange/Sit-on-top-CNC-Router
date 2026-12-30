@@ -55,15 +55,15 @@ def page_steel(num,total):
  v62=d['v6_2_hgh20_short_slide']; b100=v62['v6_2']['100N']; b200=v62['v6_2']['200N']
  o100=v62['v6_1']['100N']; o200=v62['v6_1']['200N']
  rows=[]
- for name,data in [('v6.2 HGH20 + 200 mm (BUILD), ',v62['v6_2']),('v6.1 HGH15 + 250 mm, ',v62['v6_1'])]:
+ for name,data in [('v6.3 (v6.2 Z slide, BUILD), ',v62['v6_2']),('v6.1 HGH15 + 250 mm, ',v62['v6_1'])]:
   for force in ('100N','200N'):
    vals=[name+force.replace('N',' N')]+[f"{data[force][ax]:.4f}" for ax in 'XYZ']
-   if name.startswith('v6.2'): vals=[(x,'#1d6b2f') for x in vals]
+   if 'BUILD' in name: vals=[(x,'#1d6b2f') for x in vals]
    rows.append(vals)
- fig.text(.515,.310,'v6.2 HGH20 + 200 mm Z SLIDE B — DEFLECTION AT THE BIT (mm)',fontsize=8.6,fontweight='bold',color=NAVY,va='top')
+ fig.text(.515,.310,'v6.3 (v6.2 Z SLIDE B, HGH20 + 200 mm) — DEFLECTION AT THE BIT (mm)',fontsize=8.6,fontweight='bold',color=NAVY,va='top')
  table(fig,[.515,.175,.455,.12],['Load at the bit','X (mm)','Y (mm)','Z (mm)'],rows,[.48,.173,.173,.174],fs=7.0)
 
- block(fig,.03,.30,'v6.2 MODEL',[ 
+ block(fig,.03,.30,'v6.3 MODEL',[ 
  '200 mm Z angles, HGR20/HGH20CA at X=436/584 (over X blocks); bit at (510, 435.5, −75).',
  f"Y at 100 N: {b100['Y']:.4f} mm (v6.1 {o100['Y']:.4f} mm — 33% stiffer).",
  f"Z at 100 N: {b100['Z']:.4f} mm (v6.1 {o100['Z']:.4f} mm — 41% stiffer).",
@@ -81,7 +81,7 @@ def page_steel(num,total):
 
  ax=fig.add_axes([.03,.040,.46,.085]);ax.axis('off')
  ax.add_patch(plt.Rectangle((0,0),1,1,fc='#eef6ee',ec='#8eae8e',lw=.6,transform=ax.transAxes))
- ax.text(.03,.86,'BUILD v6.2: HGR20/HGH20CA on Z + 200 mm angles',fontsize=9,fontweight='bold',color='#1d6b2f',va='top')
+ ax.text(.03,.86,'BUILD v6.3: HGR20/HGH20CA on Z + 200 mm angles',fontsize=9,fontweight='bold',color='#1d6b2f',va='top')
  ax.text(.03,.48,'Z rails at 148 mm directly over X blocks; 300 mm HGR20 on 255 mm verticals.\n'
 'No 100×10 flat bought; all 3 axes share HGR20 / HGH20CA.',fontsize=7.1,va='top',linespacing=1.4)
  return fig

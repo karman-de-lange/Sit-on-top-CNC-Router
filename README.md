@@ -1,6 +1,6 @@
 # Sit-on-Top CNC Router
 
-An open-bottom, sit-on-top CNC router of the 600×900 class. The frame stands directly on the workpiece, so the machine can be moved along a large sheet instead of holding the work inside a bed. The current design is **v6.2 with gantry option A**. All fabricated parts are steel, and every joint is bolted.
+An open-bottom, sit-on-top CNC router of the 600×900 class. The frame stands directly on the workpiece, so the machine can be moved along a large sheet instead of holding the work inside a bed. The current design is **v6.3 with gantry option A**. All fabricated parts are steel, and every joint is bolted.
 
 ![Isometric view](preview-isometric.png)
 
@@ -13,8 +13,8 @@ An open-bottom, sit-on-top CNC router of the 600×900 class. The frame stands di
 | Usable travel | X 682 mm × Y 738.5 mm × Z 117 mm |
 | Under-gantry clearance | 86 mm |
 | Bit tip | +25 mm at home to −77.5 mm at full plunge (Z = 0 is the frame bottom) |
-| Modelled mass | 98.85 kg total; 26.39 kg gantry group |
-| Modelled parts | 236 (some fastener sets are grouped as one part) |
+| Modelled mass | 98.73 kg total; 26.27 kg gantry group |
+| Modelled parts | 234 (some fastener sets are grouped as one part) |
 | Gantry A | Two owned 100×75×6 mm angle uprights (100 mm vertical, 75 mm horizontal); 100×50×2 mm beam clamped by four full-length M8 class 8.8 tie rods, torqued to 18 N·m |
 | Corner angles | Four continuous 282 mm 100×75×6 mm angles, each carrying a Y screw support and a hold-down clamp slot |
 | Linear motion | HGR20 rails and HGH20CA blocks on all three axes (4× 1000 mm + 2× 300 mm rails, 12 blocks); SFU1605 ballscrews |
@@ -29,7 +29,7 @@ The latest geometry check found no unintended clashes within assemblies or at an
 
 The two 100×10 mm X carriage bars are replaced by two owned 100×75×6 mm angles, 230 mm long. The 100 mm faces stay at the old bar positions and keep the same holes; the 75 mm return legs point back toward the gantry, one below and one above the beam. The four solid 75×15 mm spacers are replaced by sixteen 15 mm sleeves cut from 19×2 mm tube, one per X-block M5 bolt (now M5×30). The X nut housing is backed directly by the angle face and bolted with 4× M5×16. The Z assembly sits 4 mm closer to the gantry, so the bit is at Y 441.5.
 
-On the gantry, the Y nut drive spacer stacks are eight 29 mm sleeves from 19×2 mm tube, the front web of each upright has one Ø50 mm lightening hole, and the four tie rods are M8 class 8.8 instead of M10.
+On the gantry, the Y nut drive spacer stacks were eight 29 mm sleeves from 19×2 mm tube (removed in v6.3, see below), the front web of each upright has one Ø50 mm lightening hole, and the four tie rods are M8 class 8.8 instead of M10.
 
 ## Z slide B and low slotted laser (v6.2)
 
@@ -50,7 +50,7 @@ No 100×10 mm flat is bought. Bought 20×6 mm flat remains necessary for the fou
 - `open-bottom-cnc-router.glb` — main 3D model, gantry A, in metres. Viewable directly on GitHub and in Blender.
 - `open-bottom-cnc-router.obj`, `open-bottom-cnc-router.mtl` — the same model as an OBJ mesh in millimetres, with its materials.
 - `gantry-options/` — GLB models and close-up renders of gantry options A, B and C, plus a comparison image and `gantry-options-summary.json`. B is a beam-on-top saddle; C uses deep side plates. All three share the combined corner angles.
-- `preview-*.png` — current isometric view, orthographic views and close-ups, including `preview-laser-bracket.png` and `preview-x-carriage-rear-closeup.png` (v6.1 angle carriage from behind).
+- `preview-*.png` — current isometric view, orthographic views and close-ups, including `preview-laser-bracket.png`, `preview-x-carriage-rear-closeup.png` (v6.1 angle carriage from behind) and `preview-y-nut-bracket-v63.png` (v6.3 lowered Y-nut outrigger).
 - `geometry-check-report.json` — dimensions, travel, mass and clash results for the main model.
 - `mass-by-part.csv` — mass, material and moving group of every modelled part.
 
@@ -104,7 +104,15 @@ No 100×10 mm flat is bought. Bought 20×6 mm flat remains necessary for the fou
   - Laser moved to a low, removable 110 mm 100×75×6 mm L-bracket with ±15 mm vertical focus slots and 3× M5×10 bolts at X = 424 mm (unbolts as one unit with laser fitted). Nominal lens Z = 80 mm at home → 15.0 mm collet-nut clearance at 30 mm focus on Z = 0 with bit removed; focus Z range −52.5 to +64.5 mm (up to +79.5 mm at +15 mm slot).
   - Key numbers: 236 modelled parts, 98.85 kg total (26.39 kg gantry, 15.66 kg X carriage, 9.65 kg Z slide), 0 clashes across 27 corners, 0.0228 mm Y deflection at 100 N (0.0455 mm at 200 N), drive safety factors Z 7.19× / X 5.48× / Y 7.13×.
 
-Later tweaks will be numbered **v6.3, v6.4, …**.
+- **v6.3 (30 Dec 2026)** — Y-nut outrigger flipped and lowered onto nut housing; 8 × 29 mm sleeves deleted:
+  - Each Y-nut outrigger is the same 52 mm piece of owned 100×75×6 angle, turned so the 75 mm leg lies flat directly on top of the DSG16H nut housing (Z 51…57) and the 100 mm leg stands vertically against the outside of the upright (Z 51…151). The flat leg is modelled at its true 75 mm width (X −81…−6 on the left).
+  - The eight 29 mm sleeves (four per side) between the outrigger and the nut housing are deleted.
+  - The nut housings are bolted with 8× M5×16 instead of M5×42: 6 mm through the leg plus 10 mm into the DSG16H, whose modelled M5 holes are 12 mm deep.
+  - The 4× M8×25 outrigger-to-upright bolts per side move from Z 108 / 138 to Z 106 / 136 (Y 506 / 532 unchanged). The lower row keeps the inside washers 2.0 mm above the upright root fillet (top Z 96); edge distances are at least 13 mm in Y and 15 mm to the top of the leg.
+  - Key numbers: 234 modelled parts, 98.73 kg total (gantry 26.27 kg), 0 clashes across 27 corners. Steel carriage/Z slide deflection unchanged (Y 0.0228 mm at 100 N); whole-system Y deflection 0.130 mm at 100 N, unchanged to 0.0001 mm. Drive safety factors Z 7.19× / X 5.48× / Y 7.13×.
+  - Bought steel unchanged: 3 full 6 m lengths, R997.88 incl. VAT. The 19×2 tube now yields 40 cuts instead of 48 (1,416 mm instead of 1,672 mm incl. kerf). Owned 100×75×6 angle unchanged at 2,985 mm.
+
+Later tweaks will be numbered **v6.4, v6.5, …**.
 
 ## Rebuilding
 
